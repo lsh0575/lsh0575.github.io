@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>승률 계산기 | 상대전적 우세·목표 승률 연승·요일별 승률</title>
+<meta name="description" content="승무패로 승률을 계산하고, 두 팀 상대전적으로 어느 팀이 강한지 확인하세요. 목표 승률까지 필요한 연승과 요일별 승률까지 한 번에 계산합니다.">
+<meta name="keywords" content="승률 계산기, 승률 계산, 상대전적, 요일별 승률, 연승 계산, KBO 승률">
+<meta name="author" content="돈되는 생활정보">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="승률 계산기 | 상대전적 우세·목표 승률 연승·요일별 승률">
+<meta property="og:description" content="승무패로 승률을 계산하고, 두 팀 상대전적으로 어느 팀이 강한지 확인하세요. 목표 승률까지 필요한 연승과 요일별 승률까지 한 번에 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는 생활정보 계산기">
+<link rel="canonical" href="https://lsh0575.github.io/winrate-calculator/">
+<meta property="og:url" content="https://lsh0575.github.io/winrate-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182F6'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%8A%B9%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "승률·상대전적 계산기",
+      "url": "https://lsh0575.github.io/winrate-calculator/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "승무패 승률, 상대전적 우세, 목표 승률까지 필요한 연승, 요일별 승률을 계산하는 무료 스포츠 계산기.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": "승률 계산, 상대전적 우세 게이지, 목표 승률 연승, 요일별 승률"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "승률은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무승부를 제외하는 방식은 승/(승+패), 무승부를 0.5승으로 치는 방식은 (승+무×0.5)/(승+무+패)입니다. KBO는 무승부 제외 기준을 쓰고, 축구처럼 승점제를 쓰는 리그는 승점(승 3점, 무 1점)으로도 순위를 매깁니다. 이 계산기는 두 기준을 모두 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상대전적 우세는 어떻게 판단하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 팀이 맞붙은 경기에서 무승부를 제외한 A팀 승리 비율로 판단합니다. 55% 이상이면 우세, 60% 이상이면 확실한 우세로 봅니다. 다만 표본이 적으면(예: 5경기 이하) 한 경기로 비율이 크게 흔들리니 통산 전적과 올 시즌 전적을 함께 보는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "목표 승률까지 필요한 연승은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현재 승패에 연승을 더해 (승+연승)/(승+패+연승)이 목표 승률 이상이 되는 최소 연승 수를 구합니다. 목표가 100%인데 이미 패배가 있으면 도달할 수 없고, 남은 경기가 부족하면 그 시즌 안에는 불가능하다고 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "요일별 승률은 왜 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "팀마다 홈 경기가 몰리는 요일, 이동 거리, 선발 로테이션 같은 요인으로 요일별 성적이 갈리는 경우가 있습니다. 다만 요일별 표본은 시즌 전체로도 20경기 안팎이라 우연의 영향이 큽니다. 재미로 보되, 경기 수가 적은 요일의 극단적인 승률은 과신하지 않는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "최근 10경기 흐름은 어떻게 해석하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시즌 승률보다 최근 10경기 승률이 높으면 상승세, 낮으면 하락세로 볼 수 있습니다. 다만 상대 팀 전력과 홈/원정 비중에 따라 달라지므로, 상대전적과 함께 보면 다음 경기를 더 입체적으로 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--blue:#3182F6;--blue-dark:#1B64DA;--blue-weak:#E8F1FE;--text:#191F28;--sub:#6B7684;--sub2:#8B95A1;--line:#EDEFF2;--bg:#F2F4F6;--green:#0E9F6E;--green-weak:#E7F8F0;--amber:#C77700;--amber-weak:#FFF4E0;--red:#E03131;--red-weak:#FDECEC;--radius:20px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hubnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .hubnav::-webkit-scrollbar{display:none}
+  .hubnav a{flex:none;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .hero{padding:6px 4px 18px}
+  .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .tagline i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{font-size:26px;line-height:1.34;letter-spacing:-0.035em;margin:12px 0 8px;font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:14px}
+  .updated{margin:8px 0 0;font-size:11.5px;color:#A0A9B4}
+  .card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{font-size:17px;letter-spacing:-0.025em;margin:0 0 14px;font-weight:800}
+  .card h2 .h2-sub{display:block;font-size:12.5px;font-weight:500;color:var(--sub2);letter-spacing:-0.01em;margin-top:4px}
+  .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .card p.body:last-child{margin-bottom:0}
+  .label{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 8px}
+  .label small{font-weight:500;color:var(--sub2);font-size:12px}
+  .field{margin-top:20px}
+  .field:first-of-type{margin-top:0}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg.cols3{grid-template-columns:repeat(3,1fr)}
+  .seg button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:13.5px;font-weight:700;padding:11px 0;border-radius:12px;cursor:pointer}
+  .seg button small{display:block;font-size:10.5px;font-weight:600;margin-top:1px;opacity:.85}
+  .seg button[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F8FA;border:1px solid var(--line);border-radius:14px;padding:4px 14px 4px 4px}
+  .input-row:focus-within{background:#fff;border-color:#BBD5FB;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .input-row input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;font-weight:800;letter-spacing:-0.02em;padding:10px 4px 10px 10px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+  .input-row input:focus{outline:none}
+  .unit{font-size:14px;font-weight:600;color:var(--sub2);flex:none}
+  .team-box{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+  .team-box:first-of-type{margin-top:0}
+  .team-name{font-size:14px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+  .team-name .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+  .team-name.rival .dot{background:var(--red)}
+  .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .team-grid.has-draw{grid-template-columns:1fr 1fr 1fr}
+  .mini label{display:block;font-size:11.5px;font-weight:700;color:var(--sub2);margin:0 0 5px}
+  .mini .input-row{padding:2px 10px 2px 2px;border-radius:12px}
+  .mini .input-row input{font-size:17px;padding:8px 2px 8px 8px}
+  .mini .unit{font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .name-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .name-row input{width:100%;border:1px solid var(--line);background:#F7F8FA;border-radius:12px;font:inherit;font-size:15px;font-weight:800;padding:11px 12px;color:var(--text)}
+  .name-row input:focus{outline:none;background:#fff;border-color:#BBD5FB;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:13px;font-weight:600;padding:9px 13px;border-radius:999px;cursor:pointer}
+  .chip .ck{width:15px;height:15px;border-radius:50%;border:1.5px solid #C9D3E0;display:inline-block;position:relative;flex:none}
+  .chip[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
+  .chip[aria-pressed="true"] .ck{background:var(--blue);border-color:var(--blue)}
+  .chip[aria-pressed="true"] .ck::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .help{margin:10px 0 0;font-size:12.5px;color:var(--sub2);line-height:1.5}
+  .ratio-title{font-size:15px;font-weight:600;color:var(--sub);margin:0 0 2px}
+  .ratio-big{font-size:36px;font-weight:800;letter-spacing:-0.04em;line-height:1.2;margin:0 0 2px;font-variant-numeric:tabular-nums}
+  .ratio-big small{font-size:18px;font-weight:700;color:var(--sub)}
+  .ratio-sub{margin:0;font-size:12.5px;color:var(--sub2)}
+  .verdict{margin:14px 0 0;padding:13px 14px;border-radius:14px;background:#F7F8FA;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+  .verdict .vdot{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:7px;flex:none}
+  .verdict.is-good{background:var(--green-weak);color:#07603F}
+  .verdict.is-good .vdot{background:var(--green)}
+  .verdict.is-warn{background:var(--amber-weak);color:#7A4A00}
+  .verdict.is-warn .vdot{background:#E39A00}
+  .verdict.is-bad{background:var(--red-weak);color:#8F1D1D}
+  .verdict.is-bad .vdot{background:var(--red)}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}
+  .bcard{border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .bcard .bname{font-size:12.5px;font-weight:700;color:var(--sub);display:block}
+  .bcard .bstat{font-size:17px;font-weight:800;letter-spacing:-0.02em;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+  .bcard .blimit{font-size:11.5px;color:var(--sub2);display:block;margin-top:3px;line-height:1.45}
+  .split{margin:18px 0 4px}
+  .split-track{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#EEF1F5}
+  .split-a{background:var(--blue);height:100%;transition:width .2s}
+  .split-b{background:#F04452;height:100%;transition:width .2s}
+  .split-ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--sub);margin-top:7px}
+  .split-ends .num{color:var(--text)}
+  .table-title{font-size:14px;font-weight:800;margin:20px 0 8px;letter-spacing:-0.02em}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ref-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .ref-table th,.ref-table td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ref-table th{font-size:11.5px;font-weight:700;color:var(--sub2);background:#FAFBFC}
+  .ref-table th:first-child,.ref-table td:first-child{text-align:left;font-weight:700}
+  .ref-table tr:last-child td{border-bottom:0}
+  .ref-table tr.hl td{background:var(--blue-weak)}
+  .foot-note{font-size:11.5px;color:var(--sub2);margin:10px 0 0;line-height:1.55}
+  .day-head,.day-row{display:grid;grid-template-columns:26px 62px 62px 1fr;gap:8px;align-items:center}
+  .day-head{font-size:11.5px;font-weight:700;color:var(--sub2);padding:0 0 6px}
+  .day-row{padding:5px 0;border-bottom:1px solid var(--line)}
+  .day-row:last-of-type{border-bottom:0}
+  .day-name{font-size:14px;font-weight:800}
+  .day-row input{width:100%;border:1px solid var(--line);background:#F7F8FA;border-radius:10px;font:inherit;font-size:15px;font-weight:700;padding:8px 6px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
+  .day-row input:focus{outline:none;background:#fff;border-color:#BBD5FB}
+  .day-bar{display:flex;align-items:center;gap:8px}
+  .day-bar .track{flex:1;height:10px;border-radius:5px;background:#EEF1F5;overflow:hidden}
+  .day-bar .fill{height:100%;background:var(--blue);border-radius:5px;transition:width .2s}
+  .day-bar .pct{font-size:12.5px;font-weight:800;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  details{border-bottom:1px solid var(--line);padding:2px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;position:relative;font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border:solid var(--sub2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details .ans{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.65}
+  .cta p{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px 16px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;text-align:center}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.ghost{background:#F7F8FA;color:var(--text);margin-top:8px}
+  .disclaimer{background:#FAFBFC;border:1px solid var(--line);box-shadow:none}
+  .disclaimer h2{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .disclaimer p{font-size:12px;color:var(--sub2);margin:0 0 6px;line-height:1.65}
+  .disclaimer p:last-child{margin-bottom:0}
+  footer{padding:8px 6px 0;font-size:11.5px;color:#9AA3AE;line-height:1.7;text-align:center}
+  footer a{color:#6B7684;text-decoration:underline}
+  .ad-slot:empty{display:none}
+  .ad-slot{margin-bottom:12px}
+  noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.badges{grid-template-columns:repeat(4,1fr)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a><a href="../magic-number-calculator/">매직넘버</a><a href="./" aria-current="page">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a></nav>
+  <header class="hero">
+    <span class="tagline"><i></i>승률 · 상대전적 · 요일별 성적</span>
+    <h1>승률·상대전적<br>계산기</h1>
+    <p class="lead">승무패를 넣으면 승률을, 두 팀 전적을 넣으면 어느 팀이 상대에게 강한지를 바로 보여 드립니다. 목표 승률까지 필요한 연승과 요일별 승률도 함께 계산합니다.</p>
+    <p class="updated">입력값은 브라우저 안에서만 계산되고 저장되지 않습니다</p>
+  </header>
+  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 45승 35패의 승률(무승부 제외)은 56.3%입니다.</noscript>
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="rate-title">
+    <h2 id="rate-title">승률 계산<span class="h2-sub">입력 즉시 결과가 바뀝니다</span></h2>
+    <div class="team-grid has-draw">
+      <div class="mini"><label for="w">승</label><div class="input-row"><input id="w" type="text" inputmode="numeric" autocomplete="off" value="45"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="d">무</label><div class="input-row"><input id="d" type="text" inputmode="numeric" autocomplete="off" value="2"><span class="unit">무</span></div></div>
+      <div class="mini"><label for="l">패</label><div class="input-row"><input id="l" type="text" inputmode="numeric" autocomplete="off" value="35"><span class="unit">패</span></div></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="mini"><label for="recent-w">최근 10경기 승 (선택)</label><div class="input-row"><input id="recent-w" type="text" inputmode="numeric" autocomplete="off" value="7"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="recent-l">최근 10경기 패 (선택)</label><div class="input-row"><input id="recent-l" type="text" inputmode="numeric" autocomplete="off" value="3"><span class="unit">패</span></div></div>
+    </div>
+    <p class="ratio-title" style="margin-top:20px">승률 (무승부 제외)</p>
+    <p class="ratio-big num" id="rate-excl">-</p>
+    <p class="ratio-sub" id="rate-sub">-</p>
+    <div class="badges">
+      <div class="bcard"><span class="bname">승률 (무 0.5승 환산)</span><span class="bstat num" id="rate-incl">-</span><span class="blimit">(승+무×0.5) ÷ 전체 경기</span></div>
+      <div class="bcard"><span class="bname">승점 (승 3점·무 1점)</span><span class="bstat num" id="points">-</span><span class="blimit" id="points-note">축구 승점제 기준</span></div>
+      <div class="bcard"><span class="bname">최근 흐름 승률</span><span class="bstat num" id="recent-rate">-</span><span class="blimit" id="recent-note">-</span></div>
+      <div class="bcard"><span class="bname">승패 마진</span><span class="bstat num" id="margin">-</span><span class="blimit">승 - 패</span></div>
+    </div>
+    <div class="verdict" id="rate-verdict"><span class="vdot"></span><span id="rate-verdict-text"></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="h2h-title">
+    <h2 id="h2h-title">상대전적 우세 계산<span class="h2-sub">어느 팀이 상대에게 강한지 확인합니다</span></h2>
+    <div class="name-row">
+      <input id="name-a" type="text" value="A팀" maxlength="12" aria-label="A팀 이름">
+      <input id="name-b" type="text" value="B팀" maxlength="12" aria-label="B팀 이름">
+    </div>
+    <p class="label">통산 상대전적</p>
+    <div class="team-grid has-draw">
+      <div class="mini"><label for="h-a" id="h-a-label">A팀 승</label><div class="input-row"><input id="h-a" type="text" inputmode="numeric" autocomplete="off" value="125"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="h-d">무</label><div class="input-row"><input id="h-d" type="text" inputmode="numeric" autocomplete="off" value="10"><span class="unit">무</span></div></div>
+      <div class="mini"><label for="h-b" id="h-b-label">B팀 승</label><div class="input-row"><input id="h-b" type="text" inputmode="numeric" autocomplete="off" value="100"><span class="unit">승</span></div></div>
+    </div>
+    <p class="label" style="margin-top:16px">올 시즌 상대전적</p>
+    <div class="team-grid has-draw">
+      <div class="mini"><label for="s-a" id="s-a-label">A팀 승</label><div class="input-row"><input id="s-a" type="text" inputmode="numeric" autocomplete="off" value="6"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="s-d">무</label><div class="input-row"><input id="s-d" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="unit">무</span></div></div>
+      <div class="mini"><label for="s-b" id="s-b-label">B팀 승</label><div class="input-row"><input id="s-b" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">승</span></div></div>
+    </div>
+    <div class="split" aria-hidden="true">
+      <div class="split-track"><div class="split-a" id="split-a" style="width:50%"></div><div class="split-b" id="split-b" style="width:50%"></div></div>
+      <div class="split-ends"><span><span id="split-a-name">A팀</span> <span class="num" id="split-a-pct">-</span></span><span><span class="num" id="split-b-pct">-</span> <span id="split-b-name">B팀</span></span></div>
+    </div>
+    <div class="verdict" id="h2h-verdict"><span class="vdot"></span><span id="h2h-verdict-text"></span></div>
+    <p class="foot-note" id="h2h-note">-</p>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="goal-title">
+    <h2 id="goal-title">목표 승률까지 필요한 연승<span class="h2-sub">위 승률 계산의 승/패를 기준으로 합니다</span></h2>
+    <div class="grid2">
+      <div class="mini"><label for="target">목표 승률</label><div class="input-row"><input id="target" type="text" inputmode="decimal" autocomplete="off" value="60"><span class="unit">%</span></div></div>
+      <div class="mini"><label for="remaining">남은 경기 (선택)</label><div class="input-row"><input id="remaining" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="제한 없음"><span class="unit">경기</span></div></div>
+    </div>
+    <div class="verdict" id="goal-verdict"><span class="vdot"></span><span id="goal-verdict-text"></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="day-title">
+    <h2 id="day-title">요일별 승률<span class="h2-sub">요일별 승/패를 넣으면 강한 요일과 약한 요일을 찾아 드립니다</span></h2>
+    <div class="day-head"><span>요일</span><span>승</span><span>패</span><span>승률</span></div>
+
+      <div class="day-row">
+        <span class="day-name">월</span>
+        <input id="day-w-0" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="월요일 승">
+        <input id="day-l-0" type="text" inputmode="numeric" autocomplete="off" value="4" aria-label="월요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-0" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-0">-</span></span>
+      </div>
+      <div class="day-row">
+        <span class="day-name">화</span>
+        <input id="day-w-1" type="text" inputmode="numeric" autocomplete="off" value="8" aria-label="화요일 승">
+        <input id="day-l-1" type="text" inputmode="numeric" autocomplete="off" value="3" aria-label="화요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-1" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-1">-</span></span>
+      </div>
+      <div class="day-row">
+        <span class="day-name">수</span>
+        <input id="day-w-2" type="text" inputmode="numeric" autocomplete="off" value="5" aria-label="수요일 승">
+        <input id="day-l-2" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="수요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-2" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-2">-</span></span>
+      </div>
+      <div class="day-row">
+        <span class="day-name">목</span>
+        <input id="day-w-3" type="text" inputmode="numeric" autocomplete="off" value="7" aria-label="목요일 승">
+        <input id="day-l-3" type="text" inputmode="numeric" autocomplete="off" value="4" aria-label="목요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-3" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-3">-</span></span>
+      </div>
+      <div class="day-row">
+        <span class="day-name">금</span>
+        <input id="day-w-4" type="text" inputmode="numeric" autocomplete="off" value="9" aria-label="금요일 승">
+        <input id="day-l-4" type="text" inputmode="numeric" autocomplete="off" value="2" aria-label="금요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-4" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-4">-</span></span>
+      </div>
+      <div class="day-row">
+        <span class="day-name">토</span>
+        <input id="day-w-5" type="text" inputmode="numeric" autocomplete="off" value="11" aria-label="토요일 승">
+        <input id="day-l-5" type="text" inputmode="numeric" autocomplete="off" value="5" aria-label="토요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-5" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-5">-</span></span>
+      </div>
+      <div class="day-row">
+        <span class="day-name">일</span>
+        <input id="day-w-6" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="일요일 승">
+        <input id="day-l-6" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="일요일 패">
+        <span class="day-bar"><span class="track"><span class="fill" id="day-fill-6" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-6">-</span></span>
+      </div>
+    <div class="verdict" id="day-verdict"><span class="vdot"></span><span id="day-verdict-text"></span></div>
+    <p class="foot-note">요일별 표본은 시즌 전체로도 20경기 안팎이라 우연의 영향이 큽니다. 경기 수가 적은 요일의 극단적인 승률은 재미로만 봐 주세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="about-title">
+    <h2 id="about-title">승률과 상대전적, 어떻게 읽나요?</h2>
+    <p class="body">승률은 리그마다 계산 방식이 다릅니다. KBO는 무승부를 제외한 승/(승+패)를 쓰고, 축구는 승점제(승 3점, 무 1점)를 씁니다. 무승부를 0.5승으로 환산하는 방식은 두 기준의 중간쯤이라 팀 간 비교에 무난합니다.</p>
+    <p class="body">상대전적은 통산 전적과 올 시즌 전적을 함께 봐야 합니다. 통산 우세는 구단 간 상성의 역사이고, 올 시즌 우세는 현재 전력과 매치업의 반영입니다. 둘이 반대 방향이면 최근 흐름 쪽에 무게를 두는 편이 낫습니다.</p>
+    <p class="body">목표 승률 연승 계산은 시즌 막판에 유용합니다. 남은 경기가 적을수록 승률 1%포인트를 올리는 데 필요한 연승이 급격히 늘어나는 것을 확인할 수 있습니다.</p>
+  </section>
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>승률은 어떻게 계산하나요?</summary><p class="ans">무승부를 제외하는 방식은 승/(승+패), 무승부를 0.5승으로 치는 방식은 (승+무×0.5)/(승+무+패)입니다. KBO는 무승부 제외 기준을 쓰고, 축구처럼 승점제를 쓰는 리그는 승점(승 3점, 무 1점)으로도 순위를 매깁니다. 이 계산기는 두 기준을 모두 보여 줍니다.</p></details><details><summary>상대전적 우세는 어떻게 판단하나요?</summary><p class="ans">두 팀이 맞붙은 경기에서 무승부를 제외한 A팀 승리 비율로 판단합니다. 55% 이상이면 우세, 60% 이상이면 확실한 우세로 봅니다. 다만 표본이 적으면(예: 5경기 이하) 한 경기로 비율이 크게 흔들리니 통산 전적과 올 시즌 전적을 함께 보는 것이 좋습니다.</p></details><details><summary>목표 승률까지 필요한 연승은 어떻게 계산하나요?</summary><p class="ans">현재 승패에 연승을 더해 (승+연승)/(승+패+연승)이 목표 승률 이상이 되는 최소 연승 수를 구합니다. 목표가 100%인데 이미 패배가 있으면 도달할 수 없고, 남은 경기가 부족하면 그 시즌 안에는 불가능하다고 표시합니다.</p></details><details><summary>요일별 승률은 왜 보나요?</summary><p class="ans">팀마다 홈 경기가 몰리는 요일, 이동 거리, 선발 로테이션 같은 요인으로 요일별 성적이 갈리는 경우가 있습니다. 다만 요일별 표본은 시즌 전체로도 20경기 안팎이라 우연의 영향이 큽니다. 재미로 보되, 경기 수가 적은 요일의 극단적인 승률은 과신하지 않는 것이 좋습니다.</p></details><details><summary>최근 10경기 흐름은 어떻게 해석하나요?</summary><p class="ans">시즌 승률보다 최근 10경기 승률이 높으면 상승세, 낮으면 하락세로 볼 수 있습니다. 다만 상대 팀 전력과 홈/원정 비중에 따라 달라지므로, 상대전적과 함께 보면 다음 경기를 더 입체적으로 볼 수 있습니다.</p></details></section>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">매직넘버·경우의 수도 계산해 보세요</h2>
+    <p>1위 확정까지 남은 매직넘버와 경우의 수 표를 계산할 수 있습니다. 경기 프리뷰와 결과는 스포이슈 노트에서 확인하세요.</p>
+    <a class="btn primary" href="../magic-number-calculator/">매직넘버 계산기 보기</a>
+    <a class="btn ghost" href="https://sportstork.tistory.com/">스포이슈 노트 스포츠 블로그 보기</a>
+    <a class="btn ghost" href="../">계산기 허브 보기</a>
+  </section>
+  <section class="card disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">이용 안내</h2>
+    <p>이 계산기는 입력한 승패 기록으로 승률과 상대전적을 계산하는 참고용 도구입니다. 실제 순위와 포스트시즌 진출 기준은 리그 규정에 따라 달라질 수 있습니다.</p><p>입력한 숫자는 서버로 전송되지 않고 사용 중인 브라우저 안에서만 계산됩니다.</p>
+  </section>
+<footer>
+    <p>돈되는 생활정보 계산기 허브<br>
+    <a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://sportstork.tistory.com/">스포이슈 노트</a> · <a href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그</a></p>
+  </footer></div>
+
+<script>
+(function(){
+  "use strict";
+  function winRates(w, d, l){
+    var excl = (w + l) > 0 ? w / (w + l) : null;
+    var incl = (w + d + l) > 0 ? (w + d * 0.5) / (w + d + l) : null;
+    return { excl: excl, incl: incl, points: w * 3 + d, margin: w - l };
+  }
+  function headToHead(aW, d, bW){
+    var g = aW + bW;
+    var shareA = g > 0 ? aW / g : null;
+    var verdict = "even";
+    if (shareA !== null){
+      if (shareA >= 0.60) verdict = "a-strong";
+      else if (shareA >= 0.55) verdict = "a";
+      else if (shareA <= 0.40) verdict = "b-strong";
+      else if (shareA <= 0.45) verdict = "b";
+    }
+    return { shareA: shareA, shareB: shareA === null ? null : 1 - shareA, games: aW + d + bW, verdict: verdict };
+  }
+  function neededStreak(w, l, targetPct, remaining){
+    var t = targetPct / 100;
+    var current = (w + l) > 0 ? w / (w + l) : null;
+    if (t <= 0) return { streak: 0, possible: true, already: true };
+    if (current !== null && current >= t) return { streak: 0, possible: true, already: true };
+    if (t >= 1) return { streak: null, possible: false, already: false };
+    var x = Math.ceil((t * (w + l) - w) / (1 - t) - 1e-9);
+    if (x < 0) x = 0;
+    if (remaining !== null && remaining !== undefined && x > remaining)
+      return { streak: x, possible: false, already: false };
+    return { streak: x, possible: true, already: false };
+  }
+  function dayStats(days){
+    var rates = days.map(function(d){ return (d.w + d.l) > 0 ? d.w / (d.w + d.l) : null; });
+    var best = -1, worst = -1;
+    rates.forEach(function(r, i){
+      if (r === null) return;
+      if (best === -1 || r > rates[best]) best = i;
+      if (worst === -1 || r < rates[worst]) worst = i;
+    });
+    return { rates: rates, best: best, worst: worst };
+  }
+  if (typeof module !== "undefined" && module.exports){
+    module.exports = { winRates: winRates, headToHead: headToHead, neededStreak: neededStreak, dayStats: dayStats };
+  }
+  if (typeof document === "undefined") return;
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseInt(String($(id).value).replace(/[^0-9]/g, ""), 10); return isNaN(v) ? 0 : Math.min(v, 9999); }
+  function pct(r){ return r === null ? "-" : (r * 100).toFixed(1) + "%"; }
+  var DAY_NAMES = ["월","화","수","목","금","토","일"];
+
+  function render(){
+    var w = num("w"), d = num("d"), l = num("l");
+    var r = winRates(w, d, l);
+    $("rate-excl").textContent = pct(r.excl);
+    $("rate-sub").textContent = w + "승 " + d + "무 " + l + "패 · 전체 " + (w + d + l) + "경기";
+    $("rate-incl").textContent = pct(r.incl);
+    $("points").textContent = r.points + "점";
+    $("margin").textContent = (r.margin > 0 ? "+" : "") + r.margin;
+    var rw = num("recent-w"), rl = num("recent-l");
+    var recent = (rw + rl) > 0 ? rw / (rw + rl) : null;
+    $("recent-rate").textContent = pct(recent);
+    var rv = $("rate-verdict"), rvt = $("rate-verdict-text");
+    rv.className = "verdict";
+    if (recent === null || r.excl === null){
+      $("recent-note").textContent = "최근 경기 승패를 넣으면 흐름을 보여 드립니다";
+      rvt.textContent = "승패를 입력하면 승률과 최근 흐름을 보여 드립니다.";
+    } else if (recent > r.excl + 0.05){
+      rv.classList.add("is-good");
+      $("recent-note").textContent = "시즌 승률보다 높습니다";
+      rvt.textContent = "상승세입니다. 최근 " + (rw + rl) + "경기 승률 " + pct(recent) + "로 시즌 승률 " + pct(r.excl) + "보다 높습니다.";
+    } else if (recent < r.excl - 0.05){
+      rv.classList.add("is-warn");
+      $("recent-note").textContent = "시즌 승률보다 낮습니다";
+      rvt.textContent = "하락세입니다. 최근 " + (rw + rl) + "경기 승률 " + pct(recent) + "로 시즌 승률 " + pct(r.excl) + "보다 낮습니다.";
+    } else {
+      $("recent-note").textContent = "시즌 승률과 비슷합니다";
+      rvt.textContent = "최근 흐름이 시즌 승률과 비슷한 수준입니다.";
+    }
+
+    var nameA = $("name-a").value.trim() || "A팀";
+    var nameB = $("name-b").value.trim() || "B팀";
+    $("h-a-label").textContent = nameA + " 승"; $("s-a-label").textContent = nameA + " 승";
+    $("h-b-label").textContent = nameB + " 승"; $("s-b-label").textContent = nameB + " 승";
+    $("split-a-name").textContent = nameA; $("split-b-name").textContent = nameB;
+    var h = headToHead(num("h-a"), num("h-d"), num("h-b"));
+    var s = headToHead(num("s-a"), num("s-d"), num("s-b"));
+    var shareA = h.shareA === null ? 0.5 : h.shareA;
+    $("split-a").style.width = (shareA * 100) + "%";
+    $("split-b").style.width = ((1 - shareA) * 100) + "%";
+    $("split-a-pct").textContent = pct(h.shareA);
+    $("split-b-pct").textContent = pct(h.shareB);
+    var hv = $("h2h-verdict"), hvt = $("h2h-verdict-text");
+    hv.className = "verdict";
+    if (h.shareA === null){
+      hvt.textContent = "통산 상대전적을 입력하면 우세 팀을 보여 드립니다.";
+    } else if (h.verdict === "a-strong" || h.verdict === "a"){
+      hv.classList.add("is-good");
+      hvt.textContent = nameA + "이(가) " + nameB + "에 강합니다. 통산 " + num("h-a") + "승 " + num("h-d") + "무 " + num("h-b") + "패, 승률 " + pct(h.shareA) + "입니다.";
+    } else if (h.verdict === "b-strong" || h.verdict === "b"){
+      hv.classList.add("is-warn");
+      hvt.textContent = nameB + "이(가) " + nameA + "에 강합니다. 통산 " + num("h-b") + "승 " + num("h-d") + "무 " + num("h-a") + "패, 승률 " + pct(h.shareB) + "입니다.";
+    } else {
+      hvt.textContent = "팽팽한 상대전적입니다. 통산 " + num("h-a") + "승 " + num("h-d") + "무 " + num("h-b") + "패로 어느 쪽도 뚜렷하게 앞서지 않습니다.";
+    }
+    $("h2h-note").textContent = s.shareA === null
+      ? "올 시즌 상대전적을 넣으면 최근 상성도 함께 보여 드립니다."
+      : "올 시즌은 " + nameA + " " + num("s-a") + "승 " + num("s-d") + "무 " + num("s-b") + "패 (승률 " + pct(s.shareA) + ")입니다. 통산 전적과 방향이 다르면 최근 흐름 쪽에 무게를 두세요.";
+
+    var target = parseFloat(String($("target").value).replace(/[^0-9.]/g, ""));
+    if (isNaN(target)) target = 0;
+    var remRaw = String($("remaining").value).replace(/[^0-9]/g, "");
+    var remaining = remRaw === "" ? null : parseInt(remRaw, 10);
+    var goal = neededStreak(w, l, target, remaining);
+    var gv = $("goal-verdict"), gvt = $("goal-verdict-text");
+    gv.className = "verdict";
+    if (goal.already){
+      gv.classList.add("is-good");
+      gvt.textContent = "이미 목표 승률 " + target + "%를 달성한 상태입니다. 현재 승률 " + pct(r.excl) + "입니다.";
+    } else if (!goal.possible && goal.streak === null){
+      gv.classList.add("is-bad");
+      gvt.textContent = "목표 승률 100%는 이미 패배가 있어 도달할 수 없습니다.";
+    } else if (!goal.possible){
+      gv.classList.add("is-bad");
+      gvt.textContent = "남은 " + remaining + "경기로는 불가능합니다. 목표 승률 " + target + "%에는 " + goal.streak + "연승이 필요합니다.";
+    } else {
+      gv.classList.add("is-good");
+      var after = winRates(w + goal.streak, 0, l).excl;
+      gvt.textContent = goal.streak + "연승하면 승률 " + pct(after) + "로 목표 " + target + "%를 넘습니다.";
+    }
+
+    var days = DAY_NAMES.map(function(_, i){ return { w: num("day-w-" + i), l: num("day-l-" + i) }; });
+    var ds = dayStats(days);
+    ds.rates.forEach(function(rate, i){
+      $("day-fill-" + i).style.width = rate === null ? "0%" : (rate * 100) + "%";
+      $("day-pct-" + i).textContent = pct(rate);
+    });
+    var dv = $("day-verdict"), dvt = $("day-verdict-text");
+    dv.className = "verdict";
+    if (ds.best === -1){
+      dvt.textContent = "요일별 승패를 입력하면 강한 요일과 약한 요일을 보여 드립니다.";
+    } else {
+      dv.classList.add("is-good");
+      dvt.textContent = "가장 강한 요일은 " + DAY_NAMES[ds.best] + "요일 (" + pct(ds.rates[ds.best]) + "), 가장 약한 요일은 " + DAY_NAMES[ds.worst] + "요일 (" + pct(ds.rates[ds.worst]) + ")입니다.";
+    }
+  }
+
+  var ids = ["w","d","l","recent-w","recent-l","name-a","name-b","h-a","h-d","h-b","s-a","s-d","s-b","target","remaining"];
+  DAY_NAMES.forEach(function(_, i){ ids.push("day-w-" + i, "day-l-" + i); });
+  ids.forEach(function(id){ $(id).addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>

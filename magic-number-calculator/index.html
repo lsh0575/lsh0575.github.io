@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매직넘버 계산기 | 1위 확정 경우의 수·트래직넘버·승차 계산</title>
+<meta name="description" content="우리 팀과 경쟁팀의 승패, 남은 경기를 넣으면 매직넘버와 트래직넘버, 승차, 경우의 수 표를 바로 계산합니다. KBO 144경기, KBL 54경기, V리그 36경기 프리셋 제공.">
+<meta name="keywords" content="매직넘버 계산기, 매직넘버, 경우의 수, 트래직넘버, 승차 계산, KBO 매직넘버, 1위 확정">
+<meta name="author" content="돈되는 생활정보">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="매직넘버 계산기 | 1위 확정 경우의 수·트래직넘버·승차 계산">
+<meta property="og:description" content="우리 팀과 경쟁팀의 승패, 남은 경기를 넣으면 매직넘버와 트래직넘버, 승차, 경우의 수 표를 바로 계산합니다. KBO 144경기, KBL 54경기, V리그 36경기 프리셋 제공.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는 생활정보 계산기">
+<link rel="canonical" href="https://lsh0575.github.io/magic-number-calculator/">
+<meta property="og:url" content="https://lsh0575.github.io/magic-number-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182F6'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EB%A7%A4%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "매직넘버·경우의 수 계산기",
+      "url": "https://lsh0575.github.io/magic-number-calculator/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "승패와 남은 경기를 넣으면 매직넘버, 트래직넘버, 승차, 경우의 수 표를 계산하는 무료 스포츠 계산기.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": "매직넘버 계산, 트래직넘버, 승차, 경우의 수 표, 리그 프리셋"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "매직넘버는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매직넘버 = (경쟁팀이 남은 경기를 전승했을 때의 최대 승수) - (우리 팀 현재 승수) + 1 입니다. 예를 들어 경쟁팀이 78승에 남은 경기 4경기, 우리 팀이 80승이면 매직넘버는 78+4-80+1=3입니다. 우리 팀 승리와 경쟁팀 패배를 합쳐 3번이 되면 1위가 확정됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "트래직넘버는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "트래직넘버는 탈락까지 남은 숫자입니다. 우리 팀이 남은 경기를 전승해도 경쟁팀을 넘을 수 없게 되기까지, 우리 팀 패배와 경쟁팀 승리를 합쳐 몇 번이 남았는지를 나타냅니다. 0 이하가 되면 그 경쟁팀을 추월하는 것은 불가능해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "승차(게임차)는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "승차 = {(우리 팀 승 - 경쟁팀 승) + (경쟁팀 패 - 우리 팀 패)} ÷ 2 입니다. 우리 팀이 이기고 경쟁팀이 지면 승차가 1경기 벌어지고, 한쪽만 결과가 나오면 0.5경기씩 움직입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무승부가 있는 리그에서는 승률을 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KBO처럼 무승부가 있는 리그는 보통 무승부를 제외하고 승/(승+패)로 승률을 계산합니다. 이 계산기에서 '무승부 있는 리그'를 켜면 무승부를 입력할 수 있고, 승률은 무승부 제외 기준으로 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "두 팀이 맞대결을 남겨 두면 결과가 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 맞대결에서 우리 팀이 이기면 우리 승리와 경쟁팀 패배가 동시에 일어나 매직넘버가 한 번에 2 줄어듭니다. 이 계산기의 경우의 수 표는 두 팀의 경기가 서로 독립적이라고 가정하므로, 맞대결이 남아 있으면 실제로는 표보다 빨리 확정될 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--blue:#3182F6;--blue-dark:#1B64DA;--blue-weak:#E8F1FE;--text:#191F28;--sub:#6B7684;--sub2:#8B95A1;--line:#EDEFF2;--bg:#F2F4F6;--green:#0E9F6E;--green-weak:#E7F8F0;--amber:#C77700;--amber-weak:#FFF4E0;--red:#E03131;--red-weak:#FDECEC;--radius:20px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hubnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .hubnav::-webkit-scrollbar{display:none}
+  .hubnav a{flex:none;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .hero{padding:6px 4px 18px}
+  .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .tagline i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{font-size:26px;line-height:1.34;letter-spacing:-0.035em;margin:12px 0 8px;font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:14px}
+  .updated{margin:8px 0 0;font-size:11.5px;color:#A0A9B4}
+  .card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{font-size:17px;letter-spacing:-0.025em;margin:0 0 14px;font-weight:800}
+  .card h2 .h2-sub{display:block;font-size:12.5px;font-weight:500;color:var(--sub2);letter-spacing:-0.01em;margin-top:4px}
+  .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .card p.body:last-child{margin-bottom:0}
+  .label{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 8px}
+  .label small{font-weight:500;color:var(--sub2);font-size:12px}
+  .field{margin-top:20px}
+  .field:first-of-type{margin-top:0}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg.cols3{grid-template-columns:repeat(3,1fr)}
+  .seg button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:13.5px;font-weight:700;padding:11px 0;border-radius:12px;cursor:pointer}
+  .seg button small{display:block;font-size:10.5px;font-weight:600;margin-top:1px;opacity:.85}
+  .seg button[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F8FA;border:1px solid var(--line);border-radius:14px;padding:4px 14px 4px 4px}
+  .input-row:focus-within{background:#fff;border-color:#BBD5FB;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .input-row input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;font-weight:800;letter-spacing:-0.02em;padding:10px 4px 10px 10px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+  .input-row input:focus{outline:none}
+  .unit{font-size:14px;font-weight:600;color:var(--sub2);flex:none}
+  .team-box{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+  .team-box:first-of-type{margin-top:0}
+  .team-name{font-size:14px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+  .team-name .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+  .team-name.rival .dot{background:var(--red)}
+  .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .team-grid.has-draw{grid-template-columns:1fr 1fr 1fr}
+  .mini label{display:block;font-size:11.5px;font-weight:700;color:var(--sub2);margin:0 0 5px}
+  .mini .input-row{padding:2px 10px 2px 2px;border-radius:12px}
+  .mini .input-row input{font-size:17px;padding:8px 2px 8px 8px}
+  .mini .unit{font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .name-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .name-row input{width:100%;border:1px solid var(--line);background:#F7F8FA;border-radius:12px;font:inherit;font-size:15px;font-weight:800;padding:11px 12px;color:var(--text)}
+  .name-row input:focus{outline:none;background:#fff;border-color:#BBD5FB;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:13px;font-weight:600;padding:9px 13px;border-radius:999px;cursor:pointer}
+  .chip .ck{width:15px;height:15px;border-radius:50%;border:1.5px solid #C9D3E0;display:inline-block;position:relative;flex:none}
+  .chip[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
+  .chip[aria-pressed="true"] .ck{background:var(--blue);border-color:var(--blue)}
+  .chip[aria-pressed="true"] .ck::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .help{margin:10px 0 0;font-size:12.5px;color:var(--sub2);line-height:1.5}
+  .ratio-title{font-size:15px;font-weight:600;color:var(--sub);margin:0 0 2px}
+  .ratio-big{font-size:36px;font-weight:800;letter-spacing:-0.04em;line-height:1.2;margin:0 0 2px;font-variant-numeric:tabular-nums}
+  .ratio-big small{font-size:18px;font-weight:700;color:var(--sub)}
+  .ratio-sub{margin:0;font-size:12.5px;color:var(--sub2)}
+  .verdict{margin:14px 0 0;padding:13px 14px;border-radius:14px;background:#F7F8FA;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+  .verdict .vdot{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:7px;flex:none}
+  .verdict.is-good{background:var(--green-weak);color:#07603F}
+  .verdict.is-good .vdot{background:var(--green)}
+  .verdict.is-warn{background:var(--amber-weak);color:#7A4A00}
+  .verdict.is-warn .vdot{background:#E39A00}
+  .verdict.is-bad{background:var(--red-weak);color:#8F1D1D}
+  .verdict.is-bad .vdot{background:var(--red)}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}
+  .bcard{border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .bcard .bname{font-size:12.5px;font-weight:700;color:var(--sub);display:block}
+  .bcard .bstat{font-size:17px;font-weight:800;letter-spacing:-0.02em;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+  .bcard .blimit{font-size:11.5px;color:var(--sub2);display:block;margin-top:3px;line-height:1.45}
+  .split{margin:18px 0 4px}
+  .split-track{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#EEF1F5}
+  .split-a{background:var(--blue);height:100%;transition:width .2s}
+  .split-b{background:#F04452;height:100%;transition:width .2s}
+  .split-ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--sub);margin-top:7px}
+  .split-ends .num{color:var(--text)}
+  .table-title{font-size:14px;font-weight:800;margin:20px 0 8px;letter-spacing:-0.02em}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ref-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .ref-table th,.ref-table td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ref-table th{font-size:11.5px;font-weight:700;color:var(--sub2);background:#FAFBFC}
+  .ref-table th:first-child,.ref-table td:first-child{text-align:left;font-weight:700}
+  .ref-table tr:last-child td{border-bottom:0}
+  .ref-table tr.hl td{background:var(--blue-weak)}
+  .foot-note{font-size:11.5px;color:var(--sub2);margin:10px 0 0;line-height:1.55}
+  .day-head,.day-row{display:grid;grid-template-columns:26px 62px 62px 1fr;gap:8px;align-items:center}
+  .day-head{font-size:11.5px;font-weight:700;color:var(--sub2);padding:0 0 6px}
+  .day-row{padding:5px 0;border-bottom:1px solid var(--line)}
+  .day-row:last-of-type{border-bottom:0}
+  .day-name{font-size:14px;font-weight:800}
+  .day-row input{width:100%;border:1px solid var(--line);background:#F7F8FA;border-radius:10px;font:inherit;font-size:15px;font-weight:700;padding:8px 6px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
+  .day-row input:focus{outline:none;background:#fff;border-color:#BBD5FB}
+  .day-bar{display:flex;align-items:center;gap:8px}
+  .day-bar .track{flex:1;height:10px;border-radius:5px;background:#EEF1F5;overflow:hidden}
+  .day-bar .fill{height:100%;background:var(--blue);border-radius:5px;transition:width .2s}
+  .day-bar .pct{font-size:12.5px;font-weight:800;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  details{border-bottom:1px solid var(--line);padding:2px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;position:relative;font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border:solid var(--sub2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details .ans{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.65}
+  .cta p{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px 16px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;text-align:center}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.ghost{background:#F7F8FA;color:var(--text);margin-top:8px}
+  .disclaimer{background:#FAFBFC;border:1px solid var(--line);box-shadow:none}
+  .disclaimer h2{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .disclaimer p{font-size:12px;color:var(--sub2);margin:0 0 6px;line-height:1.65}
+  .disclaimer p:last-child{margin-bottom:0}
+  footer{padding:8px 6px 0;font-size:11.5px;color:#9AA3AE;line-height:1.7;text-align:center}
+  footer a{color:#6B7684;text-decoration:underline}
+  .ad-slot:empty{display:none}
+  .ad-slot{margin-bottom:12px}
+  noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.badges{grid-template-columns:repeat(4,1fr)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a><a href="./" aria-current="page">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a></nav>
+  <header class="hero">
+    <span class="tagline"><i></i>시즌 막판 경우의 수 계산</span>
+    <h1>매직넘버·경우의 수<br>계산기</h1>
+    <p class="lead">우리 팀과 경쟁팀의 승패, 남은 경기만 넣으면 1위 확정까지 남은 매직넘버와 탈락까지의 트래직넘버, 승차, 경우의 수 표를 바로 보여 드립니다.</p>
+    <p class="updated">KBO·KBL·V리그 프리셋 제공 · 입력값은 브라우저 안에서만 계산됩니다</p>
+  </header>
+  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 우리 팀 80승, 경쟁팀 78승에 남은 경기 4경기씩이면 매직넘버는 3입니다.</noscript>
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="input-title">
+    <h2 id="input-title">현재 순위 입력<span class="h2-sub">입력 즉시 아래 결과가 바뀝니다</span></h2>
+    <div class="field">
+      <p class="label" id="preset-label">리그 선택 <small>총 경기 수 프리셋</small></p>
+      <div class="seg" role="group" aria-labelledby="preset-label" id="preset-seg">
+        <button type="button" data-total="144" aria-pressed="true">KBO<small>144경기</small></button>
+        <button type="button" data-total="54" aria-pressed="false">KBL<small>54경기</small></button>
+        <button type="button" data-total="36" aria-pressed="false">V리그<small>36경기</small></button>
+        <button type="button" data-total="0" aria-pressed="false">직접 입력</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label" for="total-games">리그 총 경기 수</label>
+      <div class="input-row"><input id="total-games" type="text" inputmode="numeric" autocomplete="off" value="144"><span class="unit">경기</span></div>
+    </div>
+    <div class="field">
+      <div class="chips">
+        <button type="button" class="chip" id="draw-toggle" aria-pressed="true"><span class="ck"></span>무승부 있는 리그 (KBO 등)</button>
+      </div>
+      <p class="help">무승부를 켜면 승률은 무승부를 제외한 승/(승+패) 기준으로 계산합니다.</p>
+    </div>
+
+    <div class="team-box">
+      <p class="team-name"><span class="dot"></span>우리 팀 (1위)</p>
+      <div class="team-grid has-draw" id="our-grid">
+        <div class="mini"><label for="our-w">승</label><div class="input-row"><input id="our-w" type="text" inputmode="numeric" autocomplete="off" value="80"><span class="unit">승</span></div></div>
+        <div class="mini draw-field"><label for="our-d">무</label><div class="input-row"><input id="our-d" type="text" inputmode="numeric" autocomplete="off" value="5"><span class="unit">무</span></div></div>
+        <div class="mini"><label for="our-l">패</label><div class="input-row"><input id="our-l" type="text" inputmode="numeric" autocomplete="off" value="55"><span class="unit">패</span></div></div>
+      </div>
+      <div class="mini" style="margin-top:10px"><label for="our-rem">남은 경기</label><div class="input-row"><input id="our-rem" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">경기</span></div></div>
+    </div>
+
+    <div class="team-box">
+      <p class="team-name rival"><span class="dot"></span>경쟁팀 (2위)</p>
+      <div class="team-grid has-draw" id="rival-grid">
+        <div class="mini"><label for="rival-w">승</label><div class="input-row"><input id="rival-w" type="text" inputmode="numeric" autocomplete="off" value="78"><span class="unit">승</span></div></div>
+        <div class="mini draw-field"><label for="rival-d">무</label><div class="input-row"><input id="rival-d" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">무</span></div></div>
+        <div class="mini"><label for="rival-l">패</label><div class="input-row"><input id="rival-l" type="text" inputmode="numeric" autocomplete="off" value="58"><span class="unit">패</span></div></div>
+      </div>
+      <div class="mini" style="margin-top:10px"><label for="rival-rem">남은 경기</label><div class="input-row"><input id="rival-rem" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">경기</span></div></div>
+    </div>
+    <p class="help">남은 경기는 총 경기 수에서 치른 경기를 뺀 값으로 자동 입력됩니다. 우천 취소 등으로 다르면 직접 고쳐 주세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="result-title">
+    <h2 id="result-title">계산 결과</h2>
+    <p class="ratio-title">매직넘버</p>
+    <p class="ratio-big num" id="magic-big">3</p>
+    <p class="ratio-sub" id="magic-sub">우리 승리 + 경쟁팀 패배 합계</p>
+    <div class="verdict is-good" id="verdict"><span class="vdot"></span><span id="verdict-text"></span></div>
+    <div class="badges">
+      <div class="bcard"><span class="bname">트래직넘버 (탈락까지)</span><span class="bstat num" id="tragic">-</span><span class="blimit">우리 패배 + 경쟁팀 승리 합계</span></div>
+      <div class="bcard"><span class="bname">승차 (게임차)</span><span class="bstat num" id="gb">-</span><span class="blimit" id="gb-note">-</span></div>
+      <div class="bcard"><span class="bname">우리 팀 승률</span><span class="bstat num" id="our-rate">-</span><span class="blimit" id="our-final">-</span></div>
+      <div class="bcard"><span class="bname">경쟁팀 승률</span><span class="bstat num" id="rival-rate">-</span><span class="blimit" id="rival-max">-</span></div>
+    </div>
+
+    <h3 class="table-title">경우의 수 표</h3>
+    <div class="tbl-wrap"><table class="ref-table">
+      <thead><tr><th>우리 팀 남은 경기 중</th><th>최종 승수</th><th>경쟁팀 필요 패배</th><th>판정</th></tr></thead>
+      <tbody id="scenario-body"></tbody>
+    </table></div>
+    <p class="foot-note">경쟁팀 필요 패배는 우리 팀이 그만큼 이겼을 때 1위 확정에 필요한 경쟁팀의 최소 패배 수입니다. 두 팀의 맞대결이 남아 있으면 한 경기로 매직넘버가 2 줄어 실제로는 더 빨리 확정될 수 있습니다. 동률 시 순위는 리그별 타이브레이커(상대전적 등)에 따라 달라집니다.</p>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="about-title">
+    <h2 id="about-title">매직넘버란 무엇인가요?</h2>
+    <p class="body">매직넘버는 1위(또는 포스트시즌 진출) 확정에 필요한 '우리 팀 승리 + 경쟁팀 패배'의 합계입니다. 시즌 막판 중계에서 "매직넘버 3"처럼 말하는 그 숫자입니다. 계산식은 (경쟁팀이 남은 경기를 전승했을 때의 최대 승수) - (우리 팀 현재 승수) + 1 입니다.</p>
+    <p class="body">반대로 트래직넘버는 탈락이 확정되기까지 남은 숫자입니다. 우리 팀이 전승해도 경쟁팀을 넘을 수 없게 되는 시점까지, 우리 패배와 경쟁팀 승리를 합쳐 몇 번이 남았는지를 셉니다.</p>
+    <p class="body">자력 우승 가능 여부는 우리 팀이 남은 경기를 전승했을 때 경쟁팀의 최대 승수를 넘을 수 있는지로 판단합니다. 전승해도 경쟁팀 최대 승수에 못 미치면 경쟁팀의 패배가 필요하고, 같아지면 동률 타이브레이커까지 가야 합니다.</p>
+    <p class="body">KBO는 팀당 144경기, KBL은 54경기, V리그는 남녀 모두 36경기를 치릅니다. 프리셋을 고르면 남은 경기가 자동 계산되니 현재 승패만 넣으면 됩니다.</p>
+  </section>
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>매직넘버는 어떻게 계산하나요?</summary><p class="ans">매직넘버 = (경쟁팀이 남은 경기를 전승했을 때의 최대 승수) - (우리 팀 현재 승수) + 1 입니다. 예를 들어 경쟁팀이 78승에 남은 경기 4경기, 우리 팀이 80승이면 매직넘버는 78+4-80+1=3입니다. 우리 팀 승리와 경쟁팀 패배를 합쳐 3번이 되면 1위가 확정됩니다.</p></details><details><summary>트래직넘버는 무엇인가요?</summary><p class="ans">트래직넘버는 탈락까지 남은 숫자입니다. 우리 팀이 남은 경기를 전승해도 경쟁팀을 넘을 수 없게 되기까지, 우리 팀 패배와 경쟁팀 승리를 합쳐 몇 번이 남았는지를 나타냅니다. 0 이하가 되면 그 경쟁팀을 추월하는 것은 불가능해집니다.</p></details><details><summary>승차(게임차)는 어떻게 계산하나요?</summary><p class="ans">승차 = {(우리 팀 승 - 경쟁팀 승) + (경쟁팀 패 - 우리 팀 패)} ÷ 2 입니다. 우리 팀이 이기고 경쟁팀이 지면 승차가 1경기 벌어지고, 한쪽만 결과가 나오면 0.5경기씩 움직입니다.</p></details><details><summary>무승부가 있는 리그에서는 승률을 어떻게 계산하나요?</summary><p class="ans">KBO처럼 무승부가 있는 리그는 보통 무승부를 제외하고 승/(승+패)로 승률을 계산합니다. 이 계산기에서 '무승부 있는 리그'를 켜면 무승부를 입력할 수 있고, 승률은 무승부 제외 기준으로 표시됩니다.</p></details><details><summary>두 팀이 맞대결을 남겨 두면 결과가 달라지나요?</summary><p class="ans">네. 맞대결에서 우리 팀이 이기면 우리 승리와 경쟁팀 패배가 동시에 일어나 매직넘버가 한 번에 2 줄어듭니다. 이 계산기의 경우의 수 표는 두 팀의 경기가 서로 독립적이라고 가정하므로, 맞대결이 남아 있으면 실제로는 표보다 빨리 확정될 수 있습니다.</p></details></section>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">승률·상대전적도 계산해 보세요</h2>
+    <p>승률과 상대전적 우세, 목표 승률까지 필요한 연승, 요일별 승률까지 한 번에 계산할 수 있습니다. 경기 프리뷰와 결과는 스포이슈 노트에서 확인하세요.</p>
+    <a class="btn primary" href="../winrate-calculator/">승률·상대전적 계산기 보기</a>
+    <a class="btn ghost" href="https://sportstork.tistory.com/">스포이슈 노트 스포츠 블로그 보기</a>
+    <a class="btn ghost" href="../">계산기 허브 보기</a>
+  </section>
+  <section class="card disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">이용 안내</h2>
+    <p>이 계산기는 승패 기록만으로 매직넘버와 경우의 수를 계산하는 참고용 도구입니다. 동률 시 순위, 포스트시즌 진출 기준, 잔여 경기 일정은 리그 규정에 따라 달라질 수 있으니 최종 확인은 각 리그 공식 순위를 참고하세요.</p><p>입력한 숫자는 서버로 전송되지 않고 사용 중인 브라우저 안에서만 계산됩니다.</p>
+  </section>
+<footer>
+    <p>돈되는 생활정보 계산기 허브<br>
+    <a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://sportstork.tistory.com/">스포이슈 노트</a> · <a href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그</a></p>
+  </footer></div>
+
+<script>
+(function(){
+  "use strict";
+  function winRateExclDraw(w, l){ var g = w + l; return g > 0 ? w / g : null; }
+  function magicCalc(o){
+    var rivalMax = o.rivalW + o.rivalRem;
+    var ourMax = o.ourW + o.ourRem;
+    var magic = rivalMax - o.ourW + 1;
+    var tragic = ourMax - o.rivalW + 1;
+    var gb = ((o.ourW - o.rivalW) + (o.rivalL - o.ourL)) / 2;
+    return {
+      rivalMax: rivalMax, ourMax: ourMax, magic: magic, tragic: tragic, gb: gb,
+      ourRate: winRateExclDraw(o.ourW, o.ourL),
+      rivalRate: winRateExclDraw(o.rivalW, o.rivalL),
+      finalBest: winRateExclDraw(o.ourW + o.ourRem, o.ourL),
+      finalWorst: winRateExclDraw(o.ourW, o.ourL + o.ourRem),
+      clinched: magic <= 0,
+      eliminated: tragic <= 0,
+      selfClin: ourMax > rivalMax ? "yes" : (ourMax === rivalMax ? "tie" : "no")
+    };
+  }
+  function scenarioRows(o){
+    var rows = [], rem = o.ourRem, step = 1, n;
+    if (rem > 15) step = Math.ceil(rem / 10);
+    var ns = [];
+    for (n = 0; n <= rem; n += step) ns.push(n);
+    if (ns[ns.length - 1] !== rem) ns.push(rem);
+    for (var i = 0; i < ns.length; i++){
+      n = ns[i];
+      var needLoss = (o.rivalW + o.rivalRem) - (o.ourW + n) + 1;
+      rows.push({ n: n, finalW: o.ourW + n, needLoss: needLoss,
+        status: needLoss <= 0 ? "확정" : (needLoss > o.rivalRem ? "불가능" : "가능") });
+    }
+    return rows;
+  }
+  if (typeof module !== "undefined" && module.exports){
+    module.exports = { magicCalc: magicCalc, scenarioRows: scenarioRows, winRateExclDraw: winRateExclDraw };
+  }
+  if (typeof document === "undefined") return;
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseInt(String($(id).value).replace(/[^0-9]/g, ""), 10); return isNaN(v) ? 0 : Math.min(v, 999); }
+  function pct(r){ return r === null ? "-" : (r * 100).toFixed(1) + "%"; }
+  var drawOn = true, manualOurRem = false, manualRivalRem = false;
+
+  function autoRemaining(){
+    var total = num("total-games");
+    if (!manualOurRem) $("our-rem").value = Math.max(0, total - num("our-w") - (drawOn ? num("our-d") : 0) - num("our-l"));
+    if (!manualRivalRem) $("rival-rem").value = Math.max(0, total - num("rival-w") - (drawOn ? num("rival-d") : 0) - num("rival-l"));
+  }
+
+  function render(){
+    autoRemaining();
+    var o = { ourW: num("our-w"), ourL: num("our-l"), ourRem: num("our-rem"),
+              rivalW: num("rival-w"), rivalL: num("rival-l"), rivalRem: num("rival-rem") };
+    var r = magicCalc(o);
+    $("magic-big").textContent = r.clinched ? "0" : r.magic;
+    $("magic-sub").textContent = r.clinched
+      ? "경쟁팀이 전승해도 우리 팀을 넘을 수 없습니다"
+      : "우리 승리 + 경쟁팀 패배 합계 " + r.magic + "번이면 1위 확정";
+    var v = $("verdict"), vt = $("verdict-text");
+    v.className = "verdict";
+    if (r.clinched){
+      v.classList.add("is-good");
+      vt.textContent = "1위 확정! 경쟁팀이 남은 경기를 전승해도 우리 팀 승수를 넘을 수 없습니다.";
+    } else if (r.eliminated){
+      v.classList.add("is-bad");
+      vt.textContent = "경쟁팀 추월 불가. 우리 팀이 전승해도 경쟁팀 현재 승수에 닿지 못합니다.";
+    } else if (r.magic === 1){
+      v.classList.add("is-good");
+      vt.textContent = "다음 1승, 또는 경쟁팀 1패면 1위가 확정됩니다.";
+    } else if (r.selfClin === "yes"){
+      v.classList.add("is-good");
+      vt.textContent = "자력 우승 가능. 남은 경기를 전승하면 경쟁팀 결과와 무관하게 1위가 확정됩니다.";
+    } else if (r.selfClin === "tie"){
+      v.classList.add("is-warn");
+      vt.textContent = "전승해도 경쟁팀 최대 승수와 동률까지만 가능합니다. 타이브레이커 확인이 필요합니다.";
+    } else {
+      v.classList.add("is-warn");
+      vt.textContent = "자력 우승은 불가능합니다. 우리 팀 승리와 함께 경쟁팀의 패배가 필요합니다.";
+    }
+    $("tragic").textContent = r.eliminated ? "0 (탈락 확정)" : r.tragic;
+    $("gb").textContent = (r.gb > 0 ? "+" : "") + r.gb.toFixed(1) + "경기";
+    $("gb-note").textContent = r.gb > 0 ? "우리 팀이 앞서 있습니다" : (r.gb < 0 ? "경쟁팀이 앞서 있습니다" : "승차 없이 동률입니다");
+    $("our-rate").textContent = pct(r.ourRate);
+    $("our-final").textContent = "전승 시 " + pct(r.finalBest) + " · 전패 시 " + pct(r.finalWorst);
+    $("rival-rate").textContent = pct(r.rivalRate);
+    $("rival-max").textContent = "전승 시 최대 " + r.rivalMax + "승";
+    var rows = scenarioRows(o), html = "";
+    for (var i = 0; i < rows.length; i++){
+      var row = rows[i];
+      var need = row.status === "확정" ? "0 (무관)" : (row.status === "불가능" ? "동률 이하" : row.needLoss + "패 이상");
+      html += "<tr" + (row.n === o.ourRem ? ' class="hl"' : "") + "><td>" + row.n + "승</td><td>" + row.finalW + "승</td><td>" + need + "</td><td>" + row.status + "</td></tr>";
+    }
+    $("scenario-body").innerHTML = html;
+  }
+
+  var ids = ["total-games","our-w","our-d","our-l","rival-w","rival-d","rival-l"];
+  ids.forEach(function(id){ $(id).addEventListener("input", render); });
+  $("our-rem").addEventListener("input", function(){ manualOurRem = true; render(); });
+  $("rival-rem").addEventListener("input", function(){ manualRivalRem = true; render(); });
+
+  var seg = $("preset-seg");
+  seg.addEventListener("click", function(e){
+    var btn = e.target.closest("button"); if (!btn) return;
+    var btns = seg.querySelectorAll("button");
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    var total = parseInt(btn.getAttribute("data-total"), 10);
+    if (total > 0) $("total-games").value = total;
+    manualOurRem = false; manualRivalRem = false;
+    render();
+    if (total === 0) $("total-games").focus();
+  });
+  $("total-games").addEventListener("input", function(){
+    var btns = seg.querySelectorAll("button");
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-total") === "0" ? "true" : "false"); });
+  });
+
+  $("draw-toggle").addEventListener("click", function(){
+    drawOn = !drawOn;
+    this.setAttribute("aria-pressed", drawOn ? "true" : "false");
+    ["our-grid","rival-grid"].forEach(function(id){ $(id).classList.toggle("has-draw", drawOn); });
+    document.querySelectorAll(".draw-field").forEach(function(el){ el.style.display = drawOn ? "" : "none"; });
+    manualOurRem = false; manualRivalRem = false;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
