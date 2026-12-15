@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>반응속도 테스트 | 내 반응속도 몇 ms? 5회 평균 측정</title>
+<meta name="description" content="화면이 초록색으로 바뀌는 순간 클릭하세요. 반응속도를 ms 단위로 측정하고 5회 평균과 최고 기록, 등급까지 바로 보여 주는 무료 반응속도 테스트입니다.">
+<meta name="keywords" content="반응속도 테스트, 반응속도 측정, 반응속도 게임, 클릭 속도 테스트, 평균 반응속도, ms 테스트">
+<meta name="author" content="돈되는 생활정보">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="반응속도 테스트 | 내 반응속도 몇 ms? 5회 평균 측정">
+<meta property="og:description" content="화면이 초록색으로 바뀌는 순간 클릭하세요. 반응속도를 ms 단위로 측정하고 5회 평균과 최고 기록, 등급까지 바로 보여 줍니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는 생활정보 계산기">
+<link rel="canonical" href="https://lsh0575.github.io/reaction-test/">
+<meta property="og:url" content="https://lsh0575.github.io/reaction-test/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182F6'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%9B%90%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "반응속도 테스트",
+      "url": "https://lsh0575.github.io/reaction-test/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "화면이 초록색으로 바뀌는 순간 클릭해 반응속도를 ms 단위로 측정하는 무료 웹게임. 5회 평균과 최고 기록, 등급을 보여 줍니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": "반응속도 ms 측정, 5회 평균, 최고 기록 저장, 결과 공유"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "반응속도 테스트는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "게임 박스를 클릭하면 빨간 화면으로 바뀌고, 잠시 뒤 초록색으로 변합니다. 초록색이 되는 순간 최대한 빨리 클릭하면 그때까지 걸린 시간이 ms(밀리초) 단위로 표시됩니다. 빨간 화면에서 미리 클릭하면 '너무 빨라요'로 처리됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사람 평균 반응속도는 몇 ms인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시각 자극에 대한 단순 반응속도는 통상 200~300ms 범위로 알려져 있고, 온라인 테스트에서는 약 250ms 안팎이 평균으로 자주 언급됩니다. 다만 기기 화면 주사율, 마우스와 터치 입력 지연, 컨디션에 따라 결과가 달라지므로 절대적인 기준은 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 할 때마다 기록이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반응속도는 집중도, 피로, 자세, 기기 성능에 따라 매번 달라집니다. 그래서 이 테스트는 5회를 측정해 평균을 보여 줍니다. 한 번의 기록보다 5회 평균이 본인 실력에 더 가깝습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모바일과 PC 중 어디가 더 빠른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반적으로 마우스 클릭이 터치보다 입력 지연이 적어 조금 더 빠르게 나오는 편입니다. 화면 주사율이 높은 기기일수록 초록색 전환을 빨리 볼 수 있어 기록이 좋아질 수 있습니다. 같은 기기에서 비교하는 것이 공정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반응속도를 빠르게 하는 방법이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화면 중앙을 응시하고, 손가락이나 마우스를 미리 올려 둔 채 힘을 빼는 것이 도움이 됩니다. 충분한 수면과 가벼운 워밍업도 영향을 줍니다. 다만 연습으로 줄일 수 있는 폭에는 한계가 있고, 기록은 재미로 보는 것이 좋습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--blue:#3182F6;--blue-dark:#1B64DA;--blue-weak:#E8F1FE;--text:#191F28;--sub:#6B7684;--sub2:#8B95A1;--line:#EDEFF2;--bg:#F2F4F6;--green:#0E9F6E;--green-weak:#E7F8F0;--amber:#C77700;--amber-weak:#FFF4E0;--red:#E03131;--radius:20px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  .num,.tab-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hubnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .hubnav::-webkit-scrollbar{display:none}
+  .hubnav a{flex:none;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .hero{padding:6px 4px 18px}
+  .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .tagline i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{font-size:26px;line-height:1.34;letter-spacing:-0.035em;margin:12px 0 8px;font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:14px}
+  .card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{font-size:17px;letter-spacing:-0.025em;margin:0 0 14px;font-weight:800}
+  .card h2 .h2-sub{display:block;font-size:12.5px;font-weight:500;color:var(--sub2);letter-spacing:-0.01em;margin-top:4px}
+  .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .card p.body:last-child{margin-bottom:0}
+  /* 게임 박스 */
+  .game-card{padding:14px}
+  .game-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:340px;border-radius:16px;padding:28px 20px;cursor:pointer;color:#fff;background:linear-gradient(160deg,#4593FC,#1B64DA);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background .08s}
+  .game-box.state-waiting{background:linear-gradient(160deg,#F04438,#D92D20)}
+  .game-box.state-ready{background:linear-gradient(160deg,#12B76A,#079455)}
+  .game-box.state-toosoon{background:linear-gradient(160deg,#F79009,#DC6803)}
+  .game-box.state-result{background:linear-gradient(160deg,#4593FC,#1B64DA)}
+  .game-emoji{font-size:52px;line-height:1;margin-bottom:14px}
+  .game-title{font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;margin:0}
+  .game-sub{font-size:14px;opacity:.88;margin:10px 0 0;line-height:1.55}
+  .game-ms{font-size:64px;font-weight:800;letter-spacing:-0.04em;line-height:1.05;margin:0}
+  .game-ms small{font-size:24px;font-weight:700;opacity:.85}
+  .game-grade{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:800;margin-top:12px}
+  .game-round{position:absolute;top:14px;left:16px;font-size:12.5px;font-weight:800;background:rgba(0,0,0,.18);padding:4px 11px;border-radius:999px}
+  .game-best{position:absolute;top:14px;right:16px;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.18);padding:4px 11px;border-radius:999px}
+  /* 기록 */
+  .records{display:flex;gap:8px;margin-top:14px}
+  .record{flex:1;background:#F7F8FA;border-radius:12px;padding:10px 4px;text-align:center}
+  .record .r-label{font-size:11px;color:var(--sub2);font-weight:700}
+  .record .r-value{font-size:15px;font-weight:800;margin-top:2px}
+  .record.empty .r-value{color:#C6CDD5}
+  .record.best{background:var(--green-weak)}
+  .record.best .r-value{color:var(--green)}
+  .summary{display:flex;gap:8px;margin-top:8px}
+  .summary .record{background:var(--blue-weak)}
+  .summary .record .r-value{color:var(--blue-dark)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px 16px;border:0;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;text-align:center;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.primary:active{background:var(--blue-dark)}
+  .btn.ghost{background:#F7F8FA;color:var(--text)}
+  .btn-row{display:flex;gap:8px;margin-top:14px}
+  .btn-row .btn{flex:1}
+  .share-msg{min-height:20px;text-align:center;font-size:12.5px;color:var(--green);font-weight:700;margin:10px 0 0}
+  .table-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+  .ref-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ref-table th,.ref-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  .ref-table th{color:var(--sub2);font-size:12px;font-weight:700}
+  .ref-table th:first-child,.ref-table td:first-child{text-align:left;font-weight:700}
+  .ref-table tr:last-child td{border-bottom:0}
+  .foot-note{font-size:11.5px;color:var(--sub2);margin:10px 0 0;line-height:1.55}
+  details{border-bottom:1px solid var(--line);padding:2px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;position:relative;font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border:solid var(--sub2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details .ans{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.65}
+  .cta p{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+  .disclaimer{background:#FAFBFC;border:1px solid var(--line);box-shadow:none}
+  .disclaimer h2{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .disclaimer p{font-size:12px;color:var(--sub2);margin:0 0 6px;line-height:1.65}
+  .disclaimer p:last-child{margin-bottom:0}
+  footer{padding:8px 6px 0;font-size:11.5px;color:#9AA3AE;line-height:1.7;text-align:center}
+  footer a{color:#6B7684;text-decoration:underline}
+  .ad-slot:empty{display:none}
+  .ad-slot{margin-bottom:12px}
+  noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.game-card{padding:16px}.game-box{min-height:380px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a><a href="./" aria-current="page">반응속도 테스트</a></nav>
+  <header class="hero">
+    <span class="tagline"><i></i>무료 웹게임 · 5회 평균 측정</span>
+    <h1>반응속도 테스트</h1>
+    <p class="lead">화면이 초록색으로 바뀌는 순간 클릭하세요. 반응속도를 ms 단위로 측정하고, 5회 평균과 최고 기록, 등급까지 바로 보여 드립니다.</p>
+  </header>
+
+  <noscript>이 게임은 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+  <section class="card game-card" aria-label="반응속도 게임">
+    <div class="game-box state-idle" id="game-box" role="button" tabindex="0" aria-live="polite" aria-label="반응속도 게임 영역. 클릭해서 시작">
+      <span class="game-round" id="game-round">1 / 5회</span>
+      <span class="game-best num" id="game-best" hidden></span>
+      <div id="game-content"></div>
+    </div>
+    <div class="records" id="records" aria-label="회차별 기록"></div>
+    <div class="summary" id="summary" hidden>
+      <div class="record"><div class="r-label">5회 평균</div><div class="r-value num" id="avg-value">-</div></div>
+      <div class="record"><div class="r-label">이번 최고</div><div class="r-value num" id="best-value">-</div></div>
+      <div class="record"><div class="r-label">평균 등급</div><div class="r-value" id="avg-grade">-</div></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="share-btn">결과 공유하기</button>
+      <button type="button" class="btn ghost" id="reset-btn">다시 하기</button>
+    </div>
+    <p class="share-msg" id="share-msg" role="status"></p>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="how-title">
+    <h2 id="how-title">반응속도 테스트 방법</h2>
+    <p class="body">1. 게임 박스를 클릭하면 빨간 화면으로 바뀝니다.</p>
+    <p class="body">2. 1.5~4초 사이 무작위 시점에 화면이 초록색으로 변합니다. 그 순간 최대한 빨리 클릭하세요.</p>
+    <p class="body">3. 초록색으로 바뀐 뒤 클릭까지 걸린 시간이 ms(밀리초, 1,000ms = 1초) 단위로 표시됩니다. 빨간 화면에서 미리 클릭하면 실패로 처리되고 그 회차는 다시 시작합니다.</p>
+    <p class="body">총 5회를 측정하면 평균과 최고 기록이 나옵니다. 한 번의 기록은 운과 컨디션에 좌우되니, 5회 평균으로 비교하는 것이 더 정확합니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="grade-title">
+    <h2 id="grade-title">반응속도 등급표
+      <span class="h2-sub">이 테스트에서 쓰는 등급 기준입니다</span>
+    </h2>
+    <div class="table-wrap"><table class="ref-table">
+      <thead><tr><th>등급</th><th>반응속도</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td>⚡ 번개</td><td>150ms 미만</td><td>프로 게이머급</td></tr>
+        <tr><td>🔥 매우 빠름</td><td>150~199ms</td><td>상위권 반응</td></tr>
+        <tr><td>👍 빠름</td><td>200~249ms</td><td>평균보다 빠름</td></tr>
+        <tr><td>🙂 보통</td><td>250~299ms</td><td>일반적인 범위</td></tr>
+        <tr><td>🐢 느림</td><td>300~349ms</td><td>조금 느린 편</td></tr>
+        <tr><td>💤 거북이</td><td>350ms 이상</td><td>피곤한 날일지도</td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot-note">시각 자극에 대한 단순 반응속도는 통상 200~300ms 범위로 알려져 있고, 온라인 테스트에서는 약 250ms 안팎이 평균으로 자주 언급됩니다. 기기 화면 주사율과 입력 지연에 따라 같은 사람도 기록이 달라질 수 있습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="about-title">
+    <h2 id="about-title">반응속도란 무엇인가요?</h2>
+    <p class="body">반응속도는 자극을 보고 행동하기까지 걸리는 시간입니다. 눈으로 색 변화를 감지하고, 뇌가 판단한 뒤, 손가락 근육이 움직이는 과정이 모두 포함됩니다. 이 테스트는 그중에서도 "초록색이 되면 클릭"처럼 판단이 단순한 경우를 재는 단순 반응속도 측정입니다.</p>
+    <p class="body">기록에 영향을 주는 요소는 나이, 피로와 수면 상태, 집중도, 그리고 기기 성능입니다. 화면 주사율이 높을수록 색 변화를 빨리 볼 수 있고, 마우스 클릭이 터치보다 입력 지연이 적은 편이라 PC에서 기록이 조금 더 잘 나오는 경우가 많습니다.</p>
+    <p class="body">빠르게 하는 팁은 단순합니다. 화면 중앙을 응시하고, 손가락이나 마우스를 미리 올려 둔 채 힘을 빼세요. 신호를 예측하려 하기보다 색 변화 자체에만 반응하는 편이 기록이 안정적입니다. 가볍게 몇 번 워밍업한 뒤 측정하는 것도 도움이 됩니다.</p>
+  </section>
+
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>반응속도 테스트는 어떻게 하나요?</summary><p class="ans">게임 박스를 클릭하면 빨간 화면으로 바뀌고, 잠시 뒤 초록색으로 변합니다. 초록색이 되는 순간 최대한 빨리 클릭하면 그때까지 걸린 시간이 ms(밀리초) 단위로 표시됩니다. 빨간 화면에서 미리 클릭하면 '너무 빨라요'로 처리됩니다.</p></details><details><summary>사람 평균 반응속도는 몇 ms인가요?</summary><p class="ans">시각 자극에 대한 단순 반응속도는 통상 200~300ms 범위로 알려져 있고, 온라인 테스트에서는 약 250ms 안팎이 평균으로 자주 언급됩니다. 다만 기기 화면 주사율, 마우스와 터치 입력 지연, 컨디션에 따라 결과가 달라지므로 절대적인 기준은 아닙니다.</p></details><details><summary>왜 할 때마다 기록이 다른가요?</summary><p class="ans">반응속도는 집중도, 피로, 자세, 기기 성능에 따라 매번 달라집니다. 그래서 이 테스트는 5회를 측정해 평균을 보여 줍니다. 한 번의 기록보다 5회 평균이 본인 실력에 더 가깝습니다.</p></details><details><summary>모바일과 PC 중 어디가 더 빠른가요?</summary><p class="ans">일반적으로 마우스 클릭이 터치보다 입력 지연이 적어 조금 더 빠르게 나오는 편입니다. 화면 주사율이 높은 기기일수록 초록색 전환을 빨리 볼 수 있어 기록이 좋아질 수 있습니다. 같은 기기에서 비교하는 것이 공정합니다.</p></details><details><summary>반응속도를 빠르게 하는 방법이 있나요?</summary><p class="ans">화면 중앙을 응시하고, 손가락이나 마우스를 미리 올려 둔 채 힘을 빼는 것이 도움이 됩니다. 충분한 수면과 가벼운 워밍업도 영향을 줍니다. 다만 연습으로 줄일 수 있는 폭에는 한계가 있고, 기록은 재미로 보는 것이 좋습니다.</p></details></section>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">계산기도 확인해 보세요</h2>
+    <p>연봉 실수령액, 청약 가점, 대출 DSR처럼 생활에 돈이 되는 숫자를 공식 기준으로 계산해 드립니다.</p>
+    <a class="btn primary" href="../">계산기 허브 보기</a>
+    <a class="btn ghost" href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그 보기</a>
+  </section>
+  <section class="card disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">이용 안내</h2>
+    <p>이 테스트는 재미를 위한 웹게임으로, 의료·건강 진단 목적이 아닙니다. 측정값은 기기 성능과 입력 방식에 따라 달라지며, 최고 기록은 사용 중인 브라우저에만 저장됩니다.</p>
+  </section>
+<footer>
+    <p>돈되는 생활정보 계산기 허브<br>
+    <a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그</a></p>
+  </footer></div>
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL_ROUNDS = 5;
+  var MIN_DELAY = 1500, MAX_DELAY = 4000;
+
+  function gradeFor(ms){
+    if (ms < 150) return { label: "번개", emoji: "⚡", comment: "프로 게이머급 반응이에요" };
+    if (ms < 200) return { label: "매우 빠름", emoji: "🔥", comment: "상위권 반응속도예요" };
+    if (ms < 250) return { label: "빠름", emoji: "👍", comment: "평균보다 빨라요" };
+    if (ms < 300) return { label: "보통", emoji: "🙂", comment: "일반적인 범위예요" };
+    if (ms < 350) return { label: "느림", emoji: "🐢", comment: "조금 느린 편이에요" };
+    return { label: "거북이", emoji: "💤", comment: "피곤한 날일지도 몰라요" };
+  }
+
+  function average(list){
+    if (!list.length) return null;
+    var sum = 0;
+    for (var i = 0; i < list.length; i++) sum += list[i];
+    return sum / list.length;
+  }
+
+  // 상태 전이 로직. now/random/schedule/cancel을 주입받아 테스트 가능하게 둔다.
+  function ReactionGame(opts){
+    opts = opts || {};
+    this.now = opts.now || function(){ return performance.now(); };
+    this.random = opts.random || Math.random;
+    this.schedule = opts.schedule || function(fn, ms){ return setTimeout(fn, ms); };
+    this.cancel = opts.cancel || function(id){ clearTimeout(id); };
+    this.onChange = opts.onChange || function(){};
+    this.state = "idle"; // idle | waiting | ready | result | toosoon
+    this.records = [];
+    this.lastMs = null;
+    this.signalAt = null;
+    this.timer = null;
+  }
+  ReactionGame.prototype.round = function(){
+    return Math.min(this.records.length + 1, TOTAL_ROUNDS);
+  };
+  ReactionGame.prototype.isComplete = function(){
+    return this.records.length >= TOTAL_ROUNDS;
+  };
+  ReactionGame.prototype.emit = function(){ this.onChange(this); };
+  ReactionGame.prototype.start = function(){
+    if (this.isComplete()) this.records = [];
+    this.lastMs = null;
+    this.state = "waiting";
+    var self = this;
+    var delay = MIN_DELAY + this.random() * (MAX_DELAY - MIN_DELAY);
+    this.timer = this.schedule(function(){
+      self.state = "ready";
+      self.signalAt = self.now();
+      self.emit();
+    }, delay);
+    this.emit();
+  };
+  ReactionGame.prototype.press = function(){
+    if (this.state === "idle" || this.state === "result" || this.state === "toosoon"){
+      this.start();
+    } else if (this.state === "waiting"){
+      if (this.timer !== null) this.cancel(this.timer);
+      this.timer = null;
+      this.state = "toosoon";
+      this.emit();
+    } else if (this.state === "ready"){
+      var ms = Math.round(this.now() - this.signalAt);
+      this.lastMs = ms;
+      this.records.push(ms);
+      this.state = "result";
+      this.emit();
+    }
+  };
+  ReactionGame.prototype.reset = function(){
+    if (this.timer !== null) this.cancel(this.timer);
+    this.timer = null;
+    this.records = [];
+    this.lastMs = null;
+    this.state = "idle";
+    this.emit();
+  };
+
+  if (typeof module !== "undefined" && module.exports){
+    module.exports = { gradeFor: gradeFor, average: average, ReactionGame: ReactionGame, TOTAL_ROUNDS: TOTAL_ROUNDS };
+  }
+  if (typeof document === "undefined") return;
+
+  var box = document.getElementById("game-box");
+  var content = document.getElementById("game-content");
+  var roundEl = document.getElementById("game-round");
+  var bestEl = document.getElementById("game-best");
+  var recordsEl = document.getElementById("records");
+  var summaryEl = document.getElementById("summary");
+  var shareBtn = document.getElementById("share-btn");
+  var resetBtn = document.getElementById("reset-btn");
+  var shareMsg = document.getElementById("share-msg");
+
+  var BEST_KEY = "reaction-test-best-ms";
+  function loadBest(){
+    try {
+      var v = parseInt(localStorage.getItem(BEST_KEY), 10);
+      return isNaN(v) ? null : v;
+    } catch (e) { return null; }
+  }
+  function saveBest(ms){
+    try { localStorage.setItem(BEST_KEY, String(ms)); } catch (e) {}
+  }
+  var best = loadBest();
+
+  function renderRecords(game){
+    var bestIdx = -1;
+    for (var i = 0; i < game.records.length; i++){
+      if (bestIdx === -1 || game.records[i] < game.records[bestIdx]) bestIdx = i;
+    }
+    var html = "";
+    for (var r = 0; r < TOTAL_ROUNDS; r++){
+      var has = r < game.records.length;
+      html += '<div class="record' + (has ? (r === bestIdx && game.records.length > 1 ? " best" : "") : " empty") + '">' +
+        '<div class="r-label">' + (r + 1) + '회</div>' +
+        '<div class="r-value num">' + (has ? game.records[r] + "ms" : "-") + "</div></div>";
+    }
+    recordsEl.innerHTML = html;
+    if (game.isComplete()){
+      var avg = average(game.records);
+      document.getElementById("avg-value").textContent = Math.round(avg) + "ms";
+      document.getElementById("best-value").textContent = Math.min.apply(null, game.records) + "ms";
+      var g = gradeFor(avg);
+      document.getElementById("avg-grade").textContent = g.emoji + " " + g.label;
+      summaryEl.hidden = false;
+    } else {
+      summaryEl.hidden = true;
+    }
+  }
+
+  function render(game){
+    box.className = "game-box state-" + game.state;
+    roundEl.textContent = game.isComplete() ? "완료" : game.round() + " / " + TOTAL_ROUNDS + "회";
+    if (best !== null){
+      bestEl.hidden = false;
+      bestEl.textContent = "최고 " + best + "ms";
+    } else {
+      bestEl.hidden = true;
+    }
+    var html = "";
+    if (game.state === "idle"){
+      html = '<div class="game-emoji">⚡</div>' +
+        '<p class="game-title">클릭해서 시작</p>' +
+        '<p class="game-sub">빨간 화면이 초록색으로 바뀌면<br>최대한 빨리 클릭하세요</p>';
+    } else if (game.state === "waiting"){
+      html = '<div class="game-emoji">🔴</div>' +
+        '<p class="game-title">준비하세요…</p>' +
+        '<p class="game-sub">초록색으로 바뀌면 바로 클릭하세요</p>';
+    } else if (game.state === "ready"){
+      html = '<div class="game-emoji">🟢</div>' +
+        '<p class="game-title">지금 클릭!</p>';
+    } else if (game.state === "toosoon"){
+      html = '<div class="game-emoji">😅</div>' +
+        '<p class="game-title">너무 빨라요!</p>' +
+        '<p class="game-sub">초록색이 될 때까지 기다려 주세요<br>클릭하면 다시 시작합니다</p>';
+    } else if (game.state === "result"){
+      var g = gradeFor(game.lastMs);
+      var sub = game.isComplete()
+        ? "5회 측정 완료! 아래에서 평균을 확인하세요<br>클릭하면 새 5회를 시작합니다"
+        : "클릭하면 " + game.round() + "회를 시작합니다";
+      html = '<p class="game-ms num">' + game.lastMs + "<small> ms</small></p>" +
+        '<span class="game-grade">' + g.emoji + " " + g.label + " · " + g.comment + "</span>" +
+        '<p class="game-sub">' + sub + "</p>";
+    }
+    content.innerHTML = html;
+    renderRecords(game);
+  }
+
+  var game = new ReactionGame({
+    onChange: function(g){
+      if (g.state === "result" && g.lastMs !== null && (best === null || g.lastMs < best)){
+        best = g.lastMs;
+        saveBest(best);
+      }
+      render(g);
+    }
+  });
+  render(game);
+
+  box.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    game.press();
+  });
+  box.addEventListener("keydown", function(e){
+    if (e.code === "Space" || e.code === "Enter"){
+      e.preventDefault();
+      if (!e.repeat) game.press();
+    }
+  });
+  // 박스 밖에서 손을 떼도 클릭으로 처리되지 않게 contextmenu 방지
+  box.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  resetBtn.addEventListener("click", function(){
+    shareMsg.textContent = "";
+    game.reset();
+  });
+
+  function resultText(){
+    var url = "https://lsh0575.github.io/reaction-test/";
+    if (game.isComplete()){
+      var avg = Math.round(average(game.records));
+      var g = gradeFor(avg);
+      return "내 반응속도 5회 평균 " + avg + "ms (" + g.emoji + " " + g.label + ")! 너는 몇 ms? " + url;
+    }
+    if (game.records.length){
+      var last = game.records[game.records.length - 1];
+      var g2 = gradeFor(last);
+      return "내 반응속도 " + last + "ms (" + g2.emoji + " " + g2.label + ")! 너는 몇 ms? " + url;
+    }
+    return "반응속도 테스트, 너는 몇 ms? " + url;
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        resolve();
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  shareBtn.addEventListener("click", function(){
+    var text = resultText();
+    if (navigator.share){
+      navigator.share({ title: "반응속도 테스트", text: text }).catch(function(){});
+    } else {
+      copyText(text).then(function(){
+        shareMsg.textContent = "결과가 복사됐어요. 붙여넣어 공유하세요.";
+      }).catch(function(){
+        shareMsg.textContent = text;
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
