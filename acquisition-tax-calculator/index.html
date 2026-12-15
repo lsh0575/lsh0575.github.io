@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부동산 취득세 계산기 | 1주택 1~3%·다주택 중과·생애최초 감면 200만원</title>
+<meta name="description" content="취득가액·주택 수·조정대상지역 여부로 취득세와 지방교육세, 농어촌특별세를 합친 총 세금을 계산합니다. 1주택 6억 이하 1%, 6~9억 구간 세율, 다주택 중과 8·12%, 생애최초 감면을 반영했습니다.">
+<meta name="keywords" content="취득세 계산기, 아파트 취득세, 생애최초 취득세 감면, 다주택 취득세 중과, 지방교육세, 농어촌특별세">
+<meta name="author" content="돈되는 생활정보">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부동산 취득세 계산기 | 1주택 1~3%·다주택 중과·생애최초 감면 200만원">
+<meta property="og:description" content="취득가액·주택 수·조정대상지역 여부로 취득세와 지방교육세, 농어촌특별세를 합친 총 세금을 계산합니다. 1주택 6억 이하 1%, 6~9억 구간 세율, 다주택 중과 8·12%, 생애최초 감면을 반영했습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는 생활정보 계산기">
+<link rel="canonical" href="https://lsh0575.github.io/acquisition-tax-calculator/">
+<meta property="og:url" content="https://lsh0575.github.io/acquisition-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182F6'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%9B%90%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부동산 취득세 간이 계산기",
+      "url": "https://lsh0575.github.io/acquisition-tax-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "취득가액·주택 수·조정대상지역 여부로 취득세와 지방교육세, 농어촌특별세를 합친 총 세금을 계산합니다. 1주택 6억 이하 1%, 6~9억 구간 세율, 다주택 중과 8·12%, 생애최초 감면을 반영했습니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": "취득세 계산, 지방교육세·농어촌특별세 계산, 생애최초 감면 반영, 취득가액별 비교표"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1주택 취득세율은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "취득가액 6억원 이하는 1%, 9억원 초과는 3%입니다. 6억원 초과 9억원 이하는 (취득가액×2/3억원−3)×1/100 식으로 1.01~2.99% 사이 세율이 적용됩니다(지방세법 제11조). 여기에 지방교육세가 취득세의 10%만큼 붙고, 전용면적 85㎡를 넘으면 농어촌특별세 0.2%가 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다주택자 취득세 중과는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "조정대상지역에서 2주택이 되면 8%, 3주택 이상은 12%입니다. 비조정대상지역은 2주택까지 기본세율(1~3%), 3주택 8%, 4주택 이상 12%이고, 법인은 지역과 무관하게 12%입니다(지방세법 제13조의2). 일시적 2주택 등 중과 제외 요건이 있으면 기본세율이 적용될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생애최초 주택 취득세 감면은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본인과 배우자 모두 주택을 소유한 적이 없고 실거주 목적으로 12억원 이하 주택을 사면 산출 취득세에서 최대 200만원을 감면받습니다. 전용 60㎡ 이하 소형 비아파트와 인구감소지역 주택은 300만원까지입니다. 소득 요건은 없으며 2028년 12월 31일 취득분까지 적용됩니다(지방세특례제한법 제36조의3)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "취득가액 5억원, 1주택이면 취득세는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세율 1%로 취득세 500만원, 지방교육세 50만원이 붙어 합계 550만원입니다. 전용면적이 85㎡를 넘으면 농어촌특별세 100만원이 추가됩니다. 생애최초 감면을 받으면 취득세에서 200만원이 줄어듭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지방교육세와 농어촌특별세는 왜 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지방교육세는 취득세에 덧붙는 세금으로 기본세율 구간에서는 취득세의 10%, 중과 구간에서는 취득가액의 0.4%가 고정 적용됩니다. 농어촌특별세는 전용면적 85㎡ 초과 주택에 취득가액의 0.2%(중과 시 0.6%·1.0%)가 붙고, 85㎡ 이하는 비과세입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--blue:#3182F6;--blue-dark:#1B64DA;--blue-weak:#E8F1FE;--text:#191F28;--sub:#6B7684;--sub2:#8B95A1;--line:#EDEFF2;--bg:#F2F4F6;--green:#0E9F6E;--green-weak:#E7F8F0;--amber:#C77700;--amber-weak:#FFF4E0;--red:#E03131;--radius:20px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  .num,.tab-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hubnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .hubnav::-webkit-scrollbar{display:none}
+  .hubnav a{flex:none;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .hero{padding:6px 4px 18px}
+  .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .tagline i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{font-size:26px;line-height:1.34;letter-spacing:-0.035em;margin:12px 0 8px;font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:14px}
+  .updated{margin:8px 0 0;font-size:11.5px;color:#A0A9B4}
+  .card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{font-size:17px;letter-spacing:-0.025em;margin:0 0 14px;font-weight:800}
+  .card h2 .h2-sub{display:block;font-size:12.5px;font-weight:500;color:var(--sub2);letter-spacing:-0.01em;margin-top:4px}
+  .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .label{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 8px}
+  .label small{font-weight:500;color:var(--sub2);font-size:12px}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg.cols2{grid-template-columns:repeat(2,1fr)}
+  .seg.cols3{grid-template-columns:repeat(3,1fr)}
+  .seg button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:14px;font-weight:700;padding:11px 0;border-radius:12px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+  .seg button[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
+  .seg button small{display:block;font-size:10.5px;font-weight:600;margin-top:1px;opacity:.85}
+  .field{margin-top:20px}
+  .field:first-of-type{margin-top:0}
+  .input-row{display:flex;align-items:center;gap:8px;background:#F7F8FA;border:1px solid var(--line);border-radius:14px;padding:4px 14px 4px 4px;transition:border-color .12s,background .12s}
+  .input-row:focus-within{background:#fff;border-color:#BBD5FB;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .input-row input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;font-weight:800;letter-spacing:-0.02em;padding:10px 4px 10px 10px;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+  .input-row input[type="date"]{font-size:16px;text-align:left;padding-left:12px}
+  .input-row input:focus{outline:none}
+  .unit{font-size:14px;font-weight:600;color:var(--sub2);padding-bottom:2px;flex:none}
+  .range-wrap{margin-top:14px;padding:0 2px}
+  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;display:block}
+  input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#E5E8EB}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 1px 4px rgba(17,24,39,.18);margin-top:-8px}
+  input[type="range"]::-moz-range-track{height:6px;border-radius:3px;background:#E5E8EB}
+  input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+  .range-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--sub2);margin-top:2px}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .quick button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer}
+  .quick button:hover{border-color:#C9D3E0;color:var(--text)}
+  .help{margin:10px 0 0;font-size:12.5px;color:var(--sub2);line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:13px;font-weight:600;padding:9px 13px;border-radius:999px;cursor:pointer}
+  .chip .ck{width:15px;height:15px;border-radius:50%;border:1.5px solid #C9D3E0;display:inline-block;position:relative;flex:none}
+  .chip[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
+  .chip[aria-pressed="true"] .ck{background:var(--blue);border-color:var(--blue)}
+  .chip[aria-pressed="true"] .ck::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .result-card{padding-bottom:8px;scroll-margin-top:12px}
+  .ratio-title{font-size:15px;font-weight:600;color:var(--sub);margin:0 0 2px;letter-spacing:-0.02em}
+  .ratio-big{font-size:32px;font-weight:800;letter-spacing:-0.04em;line-height:1.2;margin:0 0 2px;font-variant-numeric:tabular-nums}
+  .ratio-big .pct-mark{font-size:20px;font-weight:700;margin-left:1px}
+  .ratio-sub{margin:0;font-size:12.5px;color:var(--sub2)}
+  .verdict{margin:14px 0 0;padding:13px 14px;border-radius:14px;background:#F7F8FA;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;display:flex;gap:8px;align-items:flex-start}
+  .verdict .vdot{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:7px;flex:none}
+  .verdict.is-good{background:var(--green-weak);color:#07603F}
+  .verdict.is-good .vdot{background:var(--green)}
+  .verdict.is-warn{background:var(--amber-weak);color:#7A4A00}
+  .verdict.is-warn .vdot{background:#E39A00}
+  .gauge{margin:20px 0 6px;padding-top:34px}
+  .gauge-track{position:relative;display:flex;height:14px;border-radius:7px;background:#EEF1F5}
+  .gauge-fill{height:100%;background:var(--blue);border-radius:7px;width:0;transition:width .2s}
+  .gauge-marker{position:absolute;top:-7px;bottom:-7px;width:2.5px;background:var(--text);border-radius:2px;left:0}
+  .gauge-bubble{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--text);color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;white-space:nowrap}
+  .gauge-marker.near-start .gauge-bubble{left:0;transform:none}
+  .gauge-marker.near-end .gauge-bubble{left:auto;right:0;transform:none}
+  .gauge-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--sub2);margin-top:6px}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px}
+  .bcard{border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .bcard .bname{font-size:13px;font-weight:700;color:var(--sub);display:block}
+  .bcard .bstat{font-size:16px;font-weight:800;letter-spacing:-0.02em;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+  .bcard .blimit{font-size:11.5px;color:var(--sub2);display:block;margin-top:3px;line-height:1.45}
+  .st-likely{background:var(--green-weak);border-color:#C8EEDC}
+  .st-likely .bstat{color:#07603F}
+  .st-border{background:var(--amber-weak);border-color:#F6DFB6}
+  .st-border .bstat{color:#7A4A00}
+  .st-no{background:#F7F8FA}
+  .st-no .bstat{color:var(--sub2)}
+  .paybox{margin:16px 0 12px;background:linear-gradient(180deg,#EFF5FF,#E8F1FE);border-radius:16px;padding:16px 16px 15px}
+  .paybox .plabel{font-size:13px;font-weight:700;color:#2F5FA8;margin:0 0 4px}
+  .paybox .pvalue{font-size:24px;font-weight:800;letter-spacing:-0.03em;margin:0;color:var(--blue-dark);font-variant-numeric:tabular-nums}
+  .paybox .pnote{font-size:11.5px;color:#5B7BB0;margin:6px 0 0;line-height:1.5}
+  .table-title{font-size:14px;font-weight:800;margin:22px 0 8px;letter-spacing:-0.02em}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+  table.cmp th,table.cmp td{padding:10px 6px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+  table.cmp thead th{font-size:11.5px;font-weight:700;color:var(--sub2);border-bottom:1px solid #E3E6EA;white-space:nowrap}
+  table.cmp tbody tr:last-child td{border-bottom:0}
+  table.cmp td.nm{font-weight:700;letter-spacing:-0.02em}
+  table.cmp td.nm .sub{display:block;font-weight:500;font-size:11px;color:var(--sub2);margin-top:2px;line-height:1.4}
+  table.cmp td.limit{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.cmp td.limit .sub{display:block;font-weight:500;font-size:11px;color:var(--sub2);margin-top:2px;text-align:right}
+  table.cmp tr.hl td{background:var(--blue-weak)}
+  .ref-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .ref-table th,.ref-table td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ref-table th{font-size:11px;font-weight:700;color:var(--sub2);background:#FAFBFC}
+  .ref-table th:first-child,.ref-table td:first-child{text-align:left;font-weight:700}
+  .ref-table td.hl{color:var(--blue-dark);font-weight:800}
+  .scroll-hint{font-size:11px;color:var(--sub2);margin:8px 0 0}
+  .foot-note{font-size:11.5px;color:var(--sub2);margin:10px 0 0;line-height:1.55}
+  .tool-list{display:grid;gap:10px}
+  .tool{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:var(--radius);padding:18px;box-shadow:0 1px 2px rgba(17,24,39,.04);color:var(--text)}
+  .tool .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue-weak);color:var(--blue-dark);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+  .tool h3{margin:0 0 4px;font-size:16px;letter-spacing:-0.025em}
+  .tool p{margin:0;font-size:13px;color:var(--sub);line-height:1.55}
+  .tool .go{margin-left:auto;flex:none;color:var(--sub2);font-weight:800;padding-top:2px}
+  details{border-bottom:1px solid var(--line);padding:2px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;position:relative;font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border:solid var(--sub2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details .ans{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.65}
+  .cta p{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px 16px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;text-align:center}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.primary:active{background:var(--blue-dark)}
+  .btn.ghost{background:#F7F8FA;color:var(--text);margin-top:8px}
+  .disclaimer{background:#FAFBFC;border:1px solid var(--line);box-shadow:none}
+  .disclaimer h2{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .disclaimer p{font-size:12px;color:var(--sub2);margin:0 0 6px;line-height:1.65}
+  .disclaimer p:last-child{margin-bottom:0}
+  footer{padding:8px 6px 0;font-size:11.5px;color:#9AA3AE;line-height:1.7;text-align:center}
+  footer a{color:#6B7684;text-decoration:underline}
+  .ad-slot:empty{display:none}
+  .ad-slot{margin-bottom:12px}
+  noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.badges{grid-template-columns:repeat(4,1fr)}.badges.cols3{grid-template-columns:repeat(3,1fr)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/" aria-current="page">취득세</a></nav>
+  <header class="hero">
+    <span class="tagline"><i></i>지방세법 현행 세율 반영</span>
+    <h1>부동산 취득세<br>간이 계산기</h1>
+    <p class="lead">취득가액과 주택 수, 조정대상지역 여부를 넣으면 취득세와 지방교육세, 농어촌특별세를 합친 총 세금을 바로 보여 드립니다. 생애최초 감면도 반영합니다.</p>
+    <p class="updated">기준일 2026. 12. 15. · 지방세법·지방세특례제한법 기준</p>
+  </header>
+  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 1주택, 취득가액 5억원, 전용 85㎡ 이하면 취득세 500만원에 지방교육세 50만원을 더한 550만원입니다.</noscript>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card" aria-labelledby="input-title">
+    <h2 id="input-title">취득 정보 입력<span class="h2-sub">유상 매매 기준, 입력 즉시 결과가 바뀝니다</span></h2>
+    <div class="field">
+      <label class="label" for="price">취득가액 <small>실거래가 기준</small></label>
+      <div class="input-row"><input id="price" type="text" inputmode="numeric" autocomplete="off" value="500,000,000"><span class="unit">원</span></div>
+      <div class="quick"><button type="button" data-price="300000000">3억</button><button type="button" data-price="500000000">5억</button><button type="button" data-price="700000000">7억</button><button type="button" data-price="900000000">9억</button><button type="button" data-price="1200000000">12억</button></div>
+    </div>
+    <div class="field">
+      <p class="label" id="houses-label">취득 후 주택 수</p>
+      <div class="seg" role="group" aria-labelledby="houses-label" id="houses-seg">
+        <button type="button" data-houses="1" aria-pressed="true">1주택</button>
+        <button type="button" data-houses="2" aria-pressed="false">2주택</button>
+        <button type="button" data-houses="3" aria-pressed="false">3주택 이상</button>
+        <button type="button" data-houses="corp" aria-pressed="false">법인</button>
+      </div>
+    </div>
+    <div class="field">
+      <p class="label">해당 조건</p>
+      <div class="chips">
+        <button type="button" class="chip" id="chip-adj" aria-pressed="false"><span class="ck"></span>조정대상지역</button>
+        <button type="button" class="chip" id="chip-first" aria-pressed="false"><span class="ck"></span>생애최초 구입</button>
+      </div>
+      <p class="help">생애최초는 본인·배우자 모두 주택 소유 이력이 없고 12억원 이하 주택을 실거주 목적으로 사는 경우입니다.</p>
+    </div>
+    <div class="field">
+      <label class="label" for="area">전용면적 <small>85㎡ 초과 시 농어촌특별세</small></label>
+      <div class="input-row"><input id="area" type="text" inputmode="decimal" autocomplete="off" value="84"><span class="unit">㎡</span></div>
+    </div>
+  </section>
+
+  <section class="card result-card" aria-labelledby="result-title">
+    <h2 id="result-title">계산 결과</h2>
+    <p class="ratio-title">납부할 세금 합계</p>
+    <p class="ratio-big num" id="total">-</p>
+    <p class="ratio-sub" id="total-sub">-</p>
+    <p class="table-title">세금 내역</p>
+    <div class="tbl-wrap"><table class="cmp" id="tax-table">
+      <thead><tr><th>항목</th><th style="text-align:right">세율</th><th style="text-align:right">금액</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="verdict" id="tax-verdict"><span class="vdot"></span><span id="tax-verdict-text">-</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="compare-title">
+    <h2 id="compare-title">취득가액별 세금 비교<span class="h2-sub">지금 입력한 주택 수·지역·면적 조건 그대로</span></h2>
+    <div class="tbl-wrap"><table class="ref-table" id="compare-table">
+      <thead><tr><th>취득가액</th><th>취득세율</th><th>세금 합계</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="scroll-hint">표가 잘리면 좌우로 밀어 보세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="rate-title">
+    <h2 id="rate-title">주택 취득세율 기준</h2>
+    <div class="tbl-wrap"><table class="ref-table">
+      <thead><tr><th>구분</th><th>취득세</th><th>지방교육세</th><th>농특세(85㎡ 초과)</th></tr></thead>
+      <tbody>
+        <tr><td>1주택 6억원 이하</td><td>1%</td><td>0.1%</td><td>0.2%</td></tr>
+        <tr><td>1주택 6억~9억원</td><td>1.01~2.99%</td><td>세율의 10%</td><td>0.2%</td></tr>
+        <tr><td>1주택 9억원 초과</td><td>3%</td><td>0.3%</td><td>0.2%</td></tr>
+        <tr><td>중과 (조정 2주택·비조정 3주택)</td><td>8%</td><td>0.4%</td><td>0.6%</td></tr>
+        <tr><td>중과 (조정 3주택+·법인 등)</td><td>12%</td><td>0.4%</td><td>1.0%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot-note">지방세법 제11조(주택 유상거래 세율)와 제13조의2(다주택·법인 중과) 기준입니다. 6억~9억원 구간 세율은 (취득가액×2/3억원−3)×1/100 식으로 계산합니다. 생애최초 감면은 12억원 이하 주택에 최대 200만원(소형 비아파트·인구감소지역 300만원), 2028년 12월 31일 취득분까지 적용됩니다(지방세특례제한법 제36조의3).</p>
+  </section>
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>1주택 취득세율은 얼마인가요?</summary><p class="ans">취득가액 6억원 이하는 1%, 9억원 초과는 3%입니다. 6억원 초과 9억원 이하는 (취득가액×2/3억원−3)×1/100 식으로 1.01~2.99% 사이 세율이 적용됩니다(지방세법 제11조). 여기에 지방교육세가 취득세의 10%만큼 붙고, 전용면적 85㎡를 넘으면 농어촌특별세 0.2%가 더해집니다.</p></details><details><summary>다주택자 취득세 중과는 어떻게 되나요?</summary><p class="ans">조정대상지역에서 2주택이 되면 8%, 3주택 이상은 12%입니다. 비조정대상지역은 2주택까지 기본세율(1~3%), 3주택 8%, 4주택 이상 12%이고, 법인은 지역과 무관하게 12%입니다(지방세법 제13조의2). 일시적 2주택 등 중과 제외 요건이 있으면 기본세율이 적용될 수 있습니다.</p></details><details><summary>생애최초 주택 취득세 감면은 얼마인가요?</summary><p class="ans">본인과 배우자 모두 주택을 소유한 적이 없고 실거주 목적으로 12억원 이하 주택을 사면 산출 취득세에서 최대 200만원을 감면받습니다. 전용 60㎡ 이하 소형 비아파트와 인구감소지역 주택은 300만원까지입니다. 소득 요건은 없으며 2028년 12월 31일 취득분까지 적용됩니다(지방세특례제한법 제36조의3).</p></details><details><summary>취득가액 5억원, 1주택이면 취득세는 얼마인가요?</summary><p class="ans">세율 1%로 취득세 500만원, 지방교육세 50만원이 붙어 합계 550만원입니다. 전용면적이 85㎡를 넘으면 농어촌특별세 100만원이 추가됩니다. 생애최초 감면을 받으면 취득세에서 200만원이 줄어듭니다.</p></details><details><summary>지방교육세와 농어촌특별세는 왜 붙나요?</summary><p class="ans">지방교육세는 취득세에 덧붙는 세금으로 기본세율 구간에서는 취득세의 10%, 중과 구간에서는 취득가액의 0.4%가 고정 적용됩니다. 농어촌특별세는 전용면적 85㎡ 초과 주택에 취득가액의 0.2%(중과 시 0.6%·1.0%)가 붙고, 85㎡ 이하는 비과세입니다.</p></details></section>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">대출 한도도 확인해 보세요</h2>
+    <p>취득세를 봤다면 대출 월 상환액과 DSR 한도까지 합쳐 총비용을 계획해 보세요.</p>
+    <a class="btn primary" href="../loan-calculator/">대출 원리금·DSR 계산기 보기</a>
+    <a class="btn ghost" href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그 보기</a>
+  </section>
+  <section class="card disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">면책 안내</h2>
+    <p>이 계산기는 주택 유상 매매를 가정한 <b>간이 모의 계산</b>입니다. 일시적 2주택, 상속·증여, 분양권, 오피스텔, 중과 제외 주택 등은 세율이 다를 수 있고, 주택 수 산정 방식에 따라 결과가 달라집니다.</p>
+    <p>실제 신고 전에는 위택스나 관할 시·군·구청 세무 부서에서 확인하세요. 기준일 2026. 12. 15., 출처: 지방세법, 지방세특례제한법, 행정안전부.</p>
+  </section>
+<footer>
+    <p>돈되는 생활정보 계산기 허브 · 기준일 2026. 12. 15.<br>
+    <a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그</a></p>
+  </footer></div>
+
+<script>
+(function(){
+  "use strict";
+  var state = { houses: "1", adj: false, first: false };
+
+  function $(id){ return document.getElementById(id); }
+  function parseNum(v){ var n = parseFloat(String(v).replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; }
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function won(n){ return fmt(n) + "원"; }
+  function bindMoney(id, fn){ var el=$(id); el.addEventListener("input", function(){ var raw=el.value.replace(/[^0-9]/g,""); el.value = raw ? parseInt(raw,10).toLocaleString("ko-KR") : ""; fn(); }); }
+
+  function basicRate(price){
+    if(price<=600000000) return 0.01;
+    if(price>900000000) return 0.03;
+    var pct=(price*2/300000000-3);
+    pct=Math.round(pct*100)/100;
+    return pct/100;
+  }
+  function taxCalc(price, houses, adj, first, area){
+    var rate, heavy=0;
+    if(houses==="corp") heavy=12;
+    else if(adj && houses==="2") heavy=8;
+    else if(adj && houses==="3") heavy=12;
+    else if(!adj && houses==="3") heavy=8;
+    rate = heavy ? heavy/100 : basicRate(price);
+    var acq = price*rate;
+    var edu = heavy ? price*0.004 : price*rate*0.1;
+    var ruralRate = area>85 ? (heavy===12?0.01:(heavy===8?0.006:0.002)) : 0;
+    var rural = price*ruralRate;
+    var discount = 0;
+    if(first && houses==="1" && price<=1200000000) discount = Math.min(acq, 2000000);
+    var total = acq - discount + edu + rural;
+    return {rate:rate, heavy:heavy, acq:acq, edu:edu, rural:rural, ruralRate:ruralRate, discount:discount, total:total};
+  }
+  function pct(r){ return (r*100).toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"%"; }
+  function calc(){
+    var price=parseNum($("price").value), area=parseNum($("area").value);
+    var t=taxCalc(price,state.houses,state.adj,state.first,area);
+    $("total").textContent=won(t.total);
+    $("total-sub").textContent="취득가액 대비 실효세율 "+(price>0?(t.total/price*100).toFixed(2):"0")+"%";
+    var rows=[
+      ["취득세",pct(t.rate),t.acq],
+    ];
+    if(t.discount>0) rows.push(["생애최초 감면","최대 200만원",-t.discount]);
+    rows.push(["지방교육세",pct(price>0?t.edu/price:0),t.edu]);
+    rows.push(["농어촌특별세",area>85?pct(t.ruralRate):"85㎡ 이하 비과세",t.rural]);
+    var tb=$("tax-table").querySelector("tbody"); tb.innerHTML="";
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      tr.innerHTML='<td class="nm">'+r[0]+'</td><td class="limit">'+r[1]+'</td><td class="limit">'+won(r[2])+'</td>';
+      tb.appendChild(tr);
+    });
+    var v=$("tax-verdict"), tx=$("tax-verdict-text");
+    if(t.heavy){ v.className="verdict is-warn"; tx.textContent="다주택·법인 중과세율 "+t.heavy+"%가 적용됐습니다. 일시적 2주택 등 중과 제외 요건이 있으면 기본세율이 적용될 수 있으니 확인하세요."; }
+    else if(t.discount>0){ v.className="verdict is-good"; tx.textContent="생애최초 감면 "+won(t.discount)+"이 반영됐습니다. 실거주 요건을 채우지 못하면 감면액이 추징될 수 있습니다."; }
+    else if(state.first && price>1200000000){ v.className="verdict is-warn"; tx.textContent="생애최초 감면은 취득가액 12억원 이하 주택에만 적용돼 감면이 반영되지 않았습니다."; }
+    else { v.className="verdict is-good"; tx.textContent="기본세율 구간입니다. 취득일부터 60일 이내 신고·납부해야 합니다."; }
+    var cb=$("compare-table").querySelector("tbody"); cb.innerHTML="";
+    [300000000,500000000,600000000,700000000,900000000,1200000000].forEach(function(p){
+      var tt=taxCalc(p,state.houses,state.adj,state.first,area);
+      var tr=document.createElement("tr"); if(p===price) tr.className="hl";
+      tr.innerHTML="<td>"+(p/100000000)+"억원</td><td>"+pct(tt.rate)+"</td><td>"+won(tt.total)+"</td>";
+      cb.appendChild(tr);
+    });
+  }
+  bindMoney("price",calc);
+  $("area").addEventListener("input",calc);
+  document.querySelectorAll("[data-price]").forEach(function(b){ b.addEventListener("click",function(){ $("price").value=parseInt(b.dataset.price,10).toLocaleString("ko-KR"); calc(); }); });
+  document.querySelectorAll("#houses-seg button").forEach(function(b){ b.addEventListener("click",function(){ state.houses=b.dataset.houses; document.querySelectorAll("#houses-seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); calc(); }); });
+  [["chip-adj","adj"],["chip-first","first"]].forEach(function(pair){
+    $(pair[0]).addEventListener("click",function(){ state[pair[1]]=!state[pair[1]]; this.setAttribute("aria-pressed",state[pair[1]]?"true":"false"); calc(); });
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
