@@ -1,0 +1,306 @@
+{
+ "updatedAt": "2026-12-16",
+ "leagues": {
+  "kbl": {
+   "label": "KBL",
+   "totalGames": 54,
+   "source": "KBL 공식 (kbl.or.kr)",
+   "teams": [
+    {
+     "rank": 1,
+     "name": "안양 정관장",
+     "win": 15,
+     "loss": 6,
+     "draw": 0,
+     "played": 21,
+     "remaining": 33
+    },
+    {
+     "rank": 2,
+     "name": "서울 삼성",
+     "win": 13,
+     "loss": 7,
+     "draw": 0,
+     "played": 20,
+     "remaining": 34
+    },
+    {
+     "rank": 3,
+     "name": "서울 SK",
+     "win": 10,
+     "loss": 9,
+     "draw": 0,
+     "played": 19,
+     "remaining": 35
+    },
+    {
+     "rank": 3,
+     "name": "대구 한국가스공사",
+     "win": 10,
+     "loss": 9,
+     "draw": 0,
+     "played": 19,
+     "remaining": 35
+    },
+    {
+     "rank": 5,
+     "name": "창원 LG",
+     "win": 11,
+     "loss": 10,
+     "draw": 0,
+     "played": 21,
+     "remaining": 33
+    },
+    {
+     "rank": 6,
+     "name": "원주 DB",
+     "win": 10,
+     "loss": 10,
+     "draw": 0,
+     "played": 20,
+     "remaining": 34
+    },
+    {
+     "rank": 7,
+     "name": "수원 KT",
+     "win": 9,
+     "loss": 11,
+     "draw": 0,
+     "played": 20,
+     "remaining": 34
+    },
+    {
+     "rank": 8,
+     "name": "부산 KCC",
+     "win": 9,
+     "loss": 12,
+     "draw": 0,
+     "played": 21,
+     "remaining": 33
+    },
+    {
+     "rank": 9,
+     "name": "고양 소노",
+     "win": 8,
+     "loss": 11,
+     "draw": 0,
+     "played": 19,
+     "remaining": 35
+    },
+    {
+     "rank": 10,
+     "name": "울산 현대모비스",
+     "win": 5,
+     "loss": 15,
+     "draw": 0,
+     "played": 20,
+     "remaining": 34
+    }
+   ]
+  },
+  "wkbl": {
+   "label": "WKBL",
+   "totalGames": 30,
+   "season": "2026-2027",
+   "source": "WKBL 공식 (wkbl.or.kr)",
+   "teams": [
+    {
+     "rank": 1,
+     "name": "신한은행 에스버드",
+     "win": 7,
+     "loss": 5,
+     "draw": 0,
+     "played": 12,
+     "remaining": 18
+    },
+    {
+     "rank": 2,
+     "name": "삼성생명 블루밍스",
+     "win": 7,
+     "loss": 6,
+     "draw": 0,
+     "played": 13,
+     "remaining": 17
+    },
+    {
+     "rank": 2,
+     "name": "BNK 썸",
+     "win": 7,
+     "loss": 6,
+     "draw": 0,
+     "played": 13,
+     "remaining": 17
+    },
+    {
+     "rank": 2,
+     "name": "KB스타즈",
+     "win": 7,
+     "loss": 6,
+     "draw": 0,
+     "played": 13,
+     "remaining": 17
+    },
+    {
+     "rank": 5,
+     "name": "우리은행 우리WON",
+     "win": 6,
+     "loss": 6,
+     "draw": 0,
+     "played": 12,
+     "remaining": 18
+    },
+    {
+     "rank": 6,
+     "name": "하나은행",
+     "win": 4,
+     "loss": 9,
+     "draw": 0,
+     "played": 13,
+     "remaining": 17
+    }
+   ]
+  },
+  "vleague-men": {
+   "label": "V리그 남자부",
+   "totalGames": 36,
+   "season": "HK heungkuk finance 2026~2027 V-league",
+   "source": "KOVO 공식 (kovo.co.kr)",
+   "teams": [
+    {
+     "rank": 1,
+     "name": "현대캐피탈",
+     "win": 8,
+     "loss": 4,
+     "draw": 0,
+     "played": 12,
+     "remaining": 24
+    },
+    {
+     "rank": 2,
+     "name": "한국전력",
+     "win": 7,
+     "loss": 4,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 3,
+     "name": "삼성화재",
+     "win": 7,
+     "loss": 4,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 4,
+     "name": "대한항공",
+     "win": 6,
+     "loss": 5,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 5,
+     "name": "우리카드",
+     "win": 6,
+     "loss": 5,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 6,
+     "name": "OK저축은행",
+     "win": 3,
+     "loss": 8,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 7,
+     "name": "KB손해보험",
+     "win": 2,
+     "loss": 9,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    }
+   ]
+  },
+  "vleague-women": {
+   "label": "V리그 여자부",
+   "totalGames": 36,
+   "season": "HK heungkuk finance 2026~2027 V-league",
+   "source": "KOVO 공식 (kovo.co.kr)",
+   "teams": [
+    {
+     "rank": 1,
+     "name": "한국도로공사",
+     "win": 8,
+     "loss": 4,
+     "draw": 0,
+     "played": 12,
+     "remaining": 24
+    },
+    {
+     "rank": 2,
+     "name": "GS칼텍스",
+     "win": 8,
+     "loss": 3,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 3,
+     "name": "IBK기업은행",
+     "win": 7,
+     "loss": 4,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 4,
+     "name": "현대건설",
+     "win": 5,
+     "loss": 6,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 5,
+     "name": "흥국생명",
+     "win": 5,
+     "loss": 6,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 6,
+     "name": "정관장",
+     "win": 4,
+     "loss": 7,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    },
+    {
+     "rank": 7,
+     "name": "SOOP",
+     "win": 2,
+     "loss": 9,
+     "draw": 0,
+     "played": 11,
+     "remaining": 25
+    }
+   ]
+  }
+ }
+}

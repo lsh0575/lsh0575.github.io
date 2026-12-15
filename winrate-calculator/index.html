@@ -218,6 +218,14 @@
   input,select,textarea,button{min-width:0;max-width:100%}
   .wrap,.card,.input-row{min-width:0}
   .input-row input{width:100%}
+
+  /* team picker */
+  .picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .picker-grid .full{grid-column:1/-1}
+  .picker-grid label{display:block;font-size:11.5px;font-weight:700;color:var(--sub2);margin:0 0 5px}
+  .picker-grid select{width:100%;border:1px solid var(--line);background:#F7F8FA;border-radius:12px;font:inherit;font-size:14.5px;font-weight:700;padding:11px 10px;color:var(--text)}
+  .picker-grid select:focus{outline:none;background:#fff;border-color:#BBD5FB;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .picker-note{font-size:11.5px;color:var(--sub2);margin:10px 0 0;line-height:1.55}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
@@ -232,6 +240,18 @@
   </header>
   <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 45승 35패의 승률(무승부 제외)은 56.3%입니다.</noscript>
   <div class="ad-slot" aria-hidden="true"></div>
+
+
+  <section class="card" aria-labelledby="picker-title">
+    <h2 id="picker-title">종목·팀 선택으로 자동 입력<span class="h2-sub">공식 리그 순위 기준, 선택 후 수동 수정도 가능합니다</span></h2>
+    <div class="picker-grid">
+      <div><label for="pick-league">종목</label><select id="pick-league"><option value="">직접 입력</option><option value="kbl">KBL</option><option value="wkbl">WKBL</option><option value="vleague-men">V리그 남자부</option><option value="vleague-women">V리그 여자부</option></select></div>
+      <div><label for="pick-team">승률 계산 팀</label><select id="pick-team" disabled><option value="">종목을 먼저 선택</option></select></div>
+      <div><label for="pick-a">상대전적 A팀</label><select id="pick-a" disabled><option value="">종목을 먼저 선택</option></select></div>
+      <div><label for="pick-b">상대전적 B팀</label><select id="pick-b" disabled><option value="">종목을 먼저 선택</option></select></div>
+    </div>
+    <p class="picker-note" id="pick-note">종목을 고르면 팀 승·패가 자동으로 채워집니다. 맞대결 기록은 직접 입력해 주세요.</p>
+  </section>
 
   <section class="card" aria-labelledby="rate-title">
     <h2 id="rate-title">승률 계산<span class="h2-sub">입력 즉시 결과가 바뀝니다</span></h2>
@@ -519,6 +539,52 @@
   DAY_NAMES.forEach(function(_, i){ ids.push("day-w-" + i, "day-l-" + i); });
   ids.forEach(function(id){ $(id).addEventListener("input", render); });
   render();
+})();
+</script>
+
+<script>
+(function(){
+  var DATA=null;
+  var leagueSel=document.getElementById('pick-league');
+  var note=document.getElementById('pick-note');
+  function setVal(id,v){var el=document.getElementById(id);if(!el)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}
+  function fillTeams(sel,teams,placeholder){
+    sel.innerHTML='<option value="">'+placeholder+'</option>';
+    teams.forEach(function(t,i){
+      var o=document.createElement('option');o.value=i;
+      o.textContent=t.rank+'위 '+t.name+' ('+t.win+'승 '+t.loss+'패)';
+      sel.appendChild(o);
+    });
+    sel.disabled=false;
+  }
+  function current(){return DATA&&leagueSel.value?DATA.leagues[leagueSel.value]:null;}
+  function teamOf(sel){var lg=current();return lg&&sel.value!==''?lg.teams[+sel.value]:null;}
+  fetch('../data/standings.json').then(function(r){return r.json();}).then(function(d){
+    DATA=d;
+    note.textContent='순위 데이터 '+d.updatedAt+' 기준 · 각 리그 공식 사이트 출처. 선택 후 숫자는 직접 고칠 수 있습니다.';
+  }).catch(function(){note.textContent='순위 데이터를 불러오지 못했습니다. 직접 입력해 주세요.';});
+  window.__picker={setVal:setVal,fillTeams:fillTeams,current:current,teamOf:teamOf,leagueSel:leagueSel,
+    onLeague:function(fn){leagueSel.addEventListener('change',function(){fn(current());});}};
+})();
+</script>
+
+<script>
+(function(){
+  var P=window.__picker;
+  var team=document.getElementById('pick-team'),a=document.getElementById('pick-a'),b=document.getElementById('pick-b');
+  P.onLeague(function(lg){
+    if(!lg){team.disabled=a.disabled=b.disabled=true;return;}
+    P.fillTeams(team,lg.teams,'팀 선택');
+    P.fillTeams(a,lg.teams,'A팀 선택');
+    P.fillTeams(b,lg.teams,'B팀 선택');
+  });
+  team.addEventListener('change',function(){
+    var t=P.teamOf(team);if(!t)return;
+    P.setVal('w',t.win);P.setVal('d',t.draw||0);P.setVal('l',t.loss);
+    P.setVal('remaining',t.remaining);
+  });
+  a.addEventListener('change',function(){var t=P.teamOf(a);if(t)P.setVal('name-a',t.name);});
+  b.addEventListener('change',function(){var t=P.teamOf(b);if(t)P.setVal('name-b',t.name);});
 })();
 </script>
 </body>
