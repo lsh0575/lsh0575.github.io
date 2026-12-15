@@ -102,9 +102,10 @@
   .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
   a{color:var(--blue);text-decoration:none}
   a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .hubnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
-  .hubnav::-webkit-scrollbar{display:none}
-  .hubnav a{flex:none;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+  .hubnav{display:flex;flex-direction:column;gap:8px;padding:4px 0 14px}
+  .hubnav-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .hubnav-label{flex:none;font-size:11px;font-weight:800;color:var(--sub2);letter-spacing:.02em;margin-right:2px}
+  .hubnav a{flex:none;font-size:12.5px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
   .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .hero{padding:6px 4px 18px}
   .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
@@ -118,9 +119,9 @@
   .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
   .label{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 8px}
   .label small{font-weight:500;color:var(--sub2);font-size:12px}
-  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .seg.cols2{grid-template-columns:repeat(2,1fr)}
-  .seg.cols3{grid-template-columns:repeat(3,1fr)}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .seg.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .seg button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:14px;font-weight:700;padding:11px 0;border-radius:12px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
   .seg button[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD5FB;color:var(--blue-dark)}
   .seg button small{display:block;font-size:10.5px;font-weight:600;margin-top:1px;opacity:.85}
@@ -168,7 +169,7 @@
   .gauge-marker.near-start .gauge-bubble{left:0;transform:none}
   .gauge-marker.near-end .gauge-bubble{left:auto;right:0;transform:none}
   .gauge-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--sub2);margin-top:6px}
-  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px}
+  .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 4px}
   .bcard{border:1px solid var(--line);border-radius:14px;padding:12px 13px}
   .bcard .bname{font-size:13px;font-weight:700;color:var(--sub);display:block}
   .bcard .bstat{font-size:16px;font-weight:800;letter-spacing:-0.02em;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
@@ -228,14 +229,21 @@
   .ad-slot:empty{display:none}
   .ad-slot{margin-bottom:12px}
   noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
-  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.badges{grid-template-columns:repeat(4,1fr)}.badges.cols3{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}.badges.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* mobile overflow guard */
+  html,body{overflow-x:clip}
+  img,svg,video,canvas{max-width:100%}
+  input,select,textarea,button{min-width:0;max-width:100%}
+  .wrap,.card,.input-row{min-width:0}
+  .input-row input{width:100%}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
-<nav class="hubnav" aria-label="계산기 허브 메뉴"><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/" aria-current="page">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a></nav>
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/" aria-current="page">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a></div></nav>
   <header class="hero">
     <span class="tagline"><i></i>2025년 귀속 · 2026년 지급 기준</span>
     <h1>근로·자녀장려금<br>모의 계산기</h1>
