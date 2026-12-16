@@ -180,22 +180,118 @@
   html[data-theme="dark"] footer a{color:var(--sub)}
   html[data-theme="dark"] .btn.primary{background:#3182F6;color:#fff}
   html[data-theme="dark"] noscript{background:#33270E;color:#F5C97B}
+
+  /* ===== game-quality-v2: 힛 or 스테이 디자인 시스템 ===== */
+  .wrap{padding:10px 12px 28px}
+  .topbar{display:flex;align-items:center;gap:8px;padding:2px 2px 10px}
+  .topbar .home-link{flex:none;font-size:12.5px;font-weight:800;color:var(--sub);background:var(--surface,#fff);border:1px solid var(--line);border-radius:999px;padding:7px 12px;box-shadow:0 1px 3px rgba(31,64,120,.06)}
+  .topbar .tb-title{font-size:16px;font-weight:900;letter-spacing:-0.02em;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{flex:none;border:1px solid var(--line);background:var(--surface,#fff);color:var(--sub);font-size:13px;font-weight:800;border-radius:999px;padding:7px 11px;cursor:pointer;font-family:inherit;box-shadow:0 1px 3px rgba(31,64,120,.06)}
+  html[data-theme="dark"] .topbar .home-link,html[data-theme="dark"] .icon-btn{background:var(--surface);color:var(--text)}
+  details.hub-menu{border:0;padding:0;margin-bottom:12px}
+  details.hub-menu summary{background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;box-shadow:0 2px 10px rgba(31,64,120,.06)}
+  details.hub-menu summary::after{right:16px}
+  details.hub-menu .hubnav{padding:12px 2px 2px}
+  html[data-theme="dark"] details.hub-menu summary{background:var(--surface)}
+  .stage{position:relative;border-radius:28px;margin-bottom:12px;overflow:hidden;color:#fff;
+    box-shadow:0 16px 38px rgba(16,27,51,.38),inset 0 1px 0 rgba(255,255,255,.28)}
+  .stage-inner{position:relative;padding:16px 14px 16px}
+  .stage .tagline{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#FFE082}
+  .stage .tagline i{background:#FFD54F}
+  .stage h1{color:#fff;font-size:27px;margin:10px 0 5px;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+  .stage .lead{color:rgba(255,255,255,.88);font-size:13px;line-height:1.55}
+  .phase-toast{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:30;pointer-events:none;
+    background:rgba(10,10,24,.86);border:1.5px solid rgba(255,213,79,.75);color:#FFE082;font-size:21px;font-weight:900;
+    padding:12px 24px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45);
+    animation:toastzoom .95s cubic-bezier(.2,1.2,.3,1) both}
+  .phase-toast.bad{border-color:rgba(255,135,135,.8);color:#FFC9C9}
+  @keyframes toastzoom{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}28%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(.98)}}
+  .confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:35}
+  .confetti-layer i{position:absolute;top:-10px;width:8px;height:13px;border-radius:2px;opacity:0;animation:conffall 1.5s ease-in forwards}
+  @keyframes conffall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(560px) rotate(560deg)}}
+  .stage .btn.primary{background:linear-gradient(160deg,#FFD54F,#F08C00);color:#4A2E00;box-shadow:0 5px 0 #9A6200,0 12px 24px rgba(0,0,0,.35);transition:transform .07s,box-shadow .07s}
+  .stage .btn.primary:active{transform:translateY(4px);box-shadow:0 1px 0 #9A6200}
+  .stage .btn.primary:disabled{background:rgba(255,255,255,.22);color:rgba(255,255,255,.65);box-shadow:none}
+  .stage .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.32)}
+  .stage .share-msg{color:#FFE082}
+  html[data-theme="dark"] .stage .btn.primary{background:linear-gradient(160deg,#FFD54F,#F08C00);color:#4A2E00}
+  html[data-theme="dark"] .stage .btn.primary:disabled{background:rgba(255,255,255,.22);color:rgba(255,255,255,.65)}
+  html[data-theme="dark"] .stage .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+  html[data-theme="dark"] .stage .tagline{background:rgba(255,255,255,.14);color:#FFE082}
+  html[data-theme="dark"] .stage .mode-tabs button[aria-selected="true"]{background:linear-gradient(160deg,#FFD54F,#F08C00);color:#4A2E00}
+  @media (prefers-reduced-motion:reduce){.phase-toast,.confetti-layer{display:none!important}}
+
+  /* 숫자 코드 스테이지 */
+  .stage{background:
+      radial-gradient(120% 70% at 85% -10%,rgba(124,92,252,.55),transparent 60%),
+      radial-gradient(90% 60% at 0% 110%,rgba(18,181,165,.30),transparent 55%),
+      linear-gradient(165deg,#24365E,#101B33 72%)}
+  html[data-theme="dark"] .stage{background:
+      radial-gradient(120% 70% at 85% -10%,rgba(124,92,252,.45),transparent 60%),
+      radial-gradient(90% 60% at 0% 110%,rgba(18,181,165,.22),transparent 55%),
+      linear-gradient(165deg,#1B2A4A,#0B1220 72%)}
+  .stage .mode-tabs{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.14);margin-top:14px}
+  .stage .mode-tabs button{color:rgba(255,255,255,.78)}
+  .stage .mode-tabs button[aria-selected="true"]{background:linear-gradient(160deg,#FFD54F,#F08C00);color:#4A2E00;box-shadow:0 4px 14px rgba(240,140,0,.45)}
+  .stage .panel{background:rgba(0,0,0,.30);border:1.5px solid rgba(255,255,255,.16);margin-top:0}
+  .slot{width:60px;height:74px;font-size:34px;border-radius:16px;transition:border-color .15s,background .15s}
+  .slot.filled{animation:slotpop .22s cubic-bezier(.2,1.5,.3,1) both;box-shadow:0 6px 18px rgba(69,147,252,.4)}
+  @keyframes slotpop{0%{transform:scale(.7) rotateX(55deg)}60%{transform:scale(1.1)}100%{transform:none}}
+  .slot.next{animation:nextpulse 1.15s ease-in-out infinite}
+  @keyframes nextpulse{0%,100%{border-color:rgba(255,255,255,.45);box-shadow:0 0 0 0 rgba(255,213,79,0)}50%{border-color:#FFD54F;box-shadow:0 0 0 3px rgba(255,213,79,.35),0 0 18px rgba(255,213,79,.45)}}
+  .slot.revealed{animation:slotpop .4s cubic-bezier(.2,1.5,.3,1) both}
+  .try-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;position:relative}
+  .try-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);display:block}
+  .try-dots i.used{background:#FFD54F;box-shadow:0 0 8px rgba(255,213,79,.7)}
+  .try-dots i.left-now{background:#fff;animation:nextpulse 1.15s ease-in-out infinite}
+  .panel-msg{position:relative}
+  .stage .history{margin-top:12px}
+  .stage .hist-row{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);color:#fff}
+  .stage .hist-row.latest{animation:histin .45s cubic-bezier(.2,1.2,.3,1) both;border-color:rgba(255,213,79,.55)}
+  @keyframes histin{0%{opacity:0;transform:translateY(14px) scale(.97)}100%{opacity:1;transform:none}}
+  .stage .hist-try{color:rgba(255,255,255,.65)}
+  .stage .hist-digit{background:rgba(255,255,255,.92);border-color:transparent;color:#1B2A4A}
+  .stage .hist-row.latest .hist-digit{animation:digitflip .45s ease both}
+  @keyframes digitflip{0%{transform:rotateX(88deg) scale(1.08)}100%{transform:none}}
+  .stage .hist-digit.strike{background:linear-gradient(160deg,#51CF66,#2B8A3E);color:#fff;box-shadow:0 3px 10px rgba(43,138,62,.5)}
+  .stage .hist-digit.ball{background:linear-gradient(160deg,#FFD54F,#F08C00);color:#4A2E00;box-shadow:0 3px 10px rgba(240,140,0,.45)}
+  .stage .badge{animation:badgepop .4s cubic-bezier(.2,1.6,.3,1) both}
+  @keyframes badgepop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+  .stage .badge.s{background:rgba(81,207,102,.22);color:#8CE99A}
+  .stage .badge.b{background:rgba(255,213,79,.2);color:#FFE082}
+  .stage .badge.out{background:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .stage .key{background:rgba(255,255,255,.94);border:0;color:#1B2A4A;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .07s,box-shadow .07s,opacity .15s}
+  .stage .key:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35);background:#FFE9A8}
+  .stage .key:disabled{opacity:.3;box-shadow:none}
+  .stage .key.util{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+  .stage .result-box{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);color:#fff;animation:resultpop .5s cubic-bezier(.2,1.4,.3,1) both}
+  .stage .result-box.win{background:linear-gradient(160deg,rgba(255,213,79,.92),rgba(240,140,0,.92));color:#4A2E00;border-color:#FFD54F}
+  .stage .result-box .r-sub{color:inherit;opacity:.85}
+  @keyframes resultpop{0%{opacity:0;transform:scale(.82) translateY(8px)}100%{opacity:1;transform:none}}
+  html[data-theme="dark"] .stage .hist-digit{background:rgba(255,255,255,.92);color:#1B2A4A}
+  html[data-theme="dark"] .stage .key{background:rgba(255,255,255,.94);color:#1B2A4A}
+  html[data-theme="dark"] .stage .result-box{background:rgba(255,255,255,.12)}
+  html[data-theme="dark"] .stage .result-box.win{background:linear-gradient(160deg,rgba(255,213,79,.92),rgba(240,140,0,.92))}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
-<div class="theme-row"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙 다크</button></div>
-<nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a><a href="./" aria-current="page">숫자 코드 추리</a><a href="../memory-test/">기억력 테스트</a><a href="../personality-test/">성격 유형 테스트</a><a href="../daily-fortune/">오늘의 운세</a><a href="../life-game/">랜덤 인생 게임</a><a href="../hit-stay/">힛 or 스테이</a></div></nav>
-  <header class="hero">
+<div class="topbar">
+  <a class="home-link" href="../">← 허브</a>
+  <span class="tb-title">🔢 숫자 코드 추리</span>
+  <button type="button" class="icon-btn" id="sound-btn" aria-label="효과음 켜기/끄기">🔊</button>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙 다크</button>
+</div>
+
+<noscript>이 게임은 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+  <section class="stage" aria-label="숫자 코드 추리 게임">
+  <div class="stage-inner" id="stage-inner">
     <span class="tagline"><i></i>무료 두뇌 게임 · 매일 새 문제</span>
     <h1>숫자 코드 추리 게임</h1>
     <p class="lead">숨은 4자리 숫자 코드를 10번 안에 맞혀 보세요. 입력할 때마다 스트라이크·볼 힌트가 나오고, 데일리 챌린지는 매일 같은 문제로 연속 성공 기록에 도전할 수 있습니다.</p>
-  </header>
 
-  <noscript>이 게임은 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</noscript>
-
-  <section class="card game-card" aria-label="숫자 코드 추리 게임">
     <div class="mode-tabs" role="tablist" aria-label="게임 모드">
       <button type="button" id="tab-daily" role="tab" aria-selected="true">📅 데일리 챌린지</button>
       <button type="button" id="tab-practice" role="tab" aria-selected="false">🎯 연습 모드</button>
@@ -207,6 +303,7 @@
       </div>
       <div class="slots num" id="slots" aria-label="입력 중인 숫자"></div>
       <p class="panel-msg" id="panel-msg" role="status"></p>
+      <div class="try-dots" id="try-dots" aria-hidden="true"></div>
     </div>
     <div class="history" id="history" aria-label="시도 기록"></div>
     <div class="result-box" id="result-box" hidden>
@@ -222,7 +319,13 @@
       <button type="button" class="btn ghost" id="new-btn">새 문제 풀기</button>
     </div>
     <p class="share-msg" id="share-msg" role="status"></p>
+  </div>
   </section>
+
+<details class="hub-menu">
+  <summary>🧮 계산기 · 다른 게임 메뉴</summary>
+  <nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a><a href="./" aria-current="page">숫자 코드 추리</a><a href="../memory-test/">기억력 테스트</a><a href="../personality-test/">성격 유형 테스트</a><a href="../daily-fortune/">오늘의 운세</a><a href="../life-game/">랜덤 인생 게임</a><a href="../hit-stay/">힛 or 스테이</a></div></nav>
+</details>
 
   <div class="ad-slot" aria-hidden="true"></div>
 
@@ -334,6 +437,101 @@
       shareMsg = $("share-msg"), resultBox = $("result-box"), newRow = $("new-row"),
       streakBadge = $("streak-badge"), panelLabel = $("panel-label");
 
+
+  /* ===== game-quality-v2: 효과음(WebAudio 자체 합성)·토스트·컨페티 ===== */
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var AC = null, soundOn = true;
+  try { soundOn = localStorage.getItem("hub-game-sound") !== "off"; } catch (e) {}
+  function soundBtnLabel(){ var b = $("sound-btn"); if (b) b.textContent = soundOn ? "🔊" : "🔇"; }
+  soundBtnLabel();
+  var soundBtn = $("sound-btn");
+  if (soundBtn) soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    try { localStorage.setItem("hub-game-sound", soundOn ? "on" : "off"); } catch (e) {}
+    soundBtnLabel(); if (soundOn) { ensureAudio(); sfx.click(); }
+  });
+  function ensureAudio(){
+    if (!soundOn) return null;
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (AC.state === "suspended") AC.resume();
+    return AC;
+  }
+  function tone(freq, dur, type, vol, when, slideTo){
+    var ac = ensureAudio(); if (!ac) return;
+    var t = ac.currentTime + (when || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(vol || 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noiseBurst(dur, fFrom, fTo, vol, when){
+    var ac = ensureAudio(); if (!ac) return;
+    var t = ac.currentTime + (when || 0);
+    var len = Math.max(1, Math.floor(ac.sampleRate * dur));
+    var buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var f = ac.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.1;
+    f.frequency.setValueAtTime(fFrom, t);
+    f.frequency.exponentialRampToValueAtTime(fTo, t + dur);
+    var g = ac.createGain(); g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
+  }
+  var sfx = {
+    click: function(){ tone(660, 0.07, "triangle", 0.08); },
+    pop: function(n){ tone(700 + (n || 0) * 45, 0.08, "sine", 0.1, 0, 1050 + (n || 0) * 60); },
+    back: function(){ tone(520, 0.08, "sine", 0.08, 0, 340); },
+    flip: function(){ noiseBurst(0.09, 900, 2400, 0.13); tone(880, 0.06, "triangle", 0.05, 0.02); },
+    strike: function(){ tone(1175, 0.14, "triangle", 0.13); tone(1568, 0.16, "triangle", 0.11, 0.07); },
+    ball: function(){ tone(784, 0.13, "triangle", 0.11); },
+    out: function(){ tone(330, 0.18, "sine", 0.1, 0, 220); },
+    found: function(n){ tone(660 + (n || 0) * 70, 0.13, "triangle", 0.12); },
+    miss: function(){ tone(196, 0.22, "sawtooth", 0.06, 0, 147); },
+    levelup: function(){ [523, 659, 784].forEach(function(f, i){ tone(f, 0.18, "triangle", 0.12, i * 0.09); }); },
+    win: function(){ [523, 659, 784, 1047].forEach(function(f, i){ tone(f, 0.22, "triangle", 0.13, i * 0.11); }); },
+    lose: function(){ [392, 330, 262].forEach(function(f, i){ tone(f, 0.24, "sine", 0.11, i * 0.15); }); }
+  };
+  function phaseToast(text, bad){
+    if (reduced) return;
+    var host = $("stage-inner"); if (!host) return;
+    var old = host.querySelector(".phase-toast"); if (old) old.remove();
+    var el = document.createElement("div");
+    el.className = "phase-toast" + (bad ? " bad" : ""); el.textContent = text;
+    host.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 980);
+  }
+  function confetti(){
+    if (reduced) return;
+    var host = $("stage-inner"); if (!host) return;
+    var layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    var colors = ["#FFD54F", "#51CF66", "#4C9AFF", "#FF8787", "#B197FC", "#FFA94D"];
+    for (var i = 0; i < 42; i++){
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.35) + "s";
+      layer.appendChild(p);
+    }
+    host.appendChild(layer);
+    setTimeout(function(){ layer.remove(); }, 2200);
+  }
+  function countUp(el, from, to){
+    if (!el) return;
+    if (reduced || from === to) { el.textContent = to; return; }
+    var t0 = null, dur = 420;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      el.textContent = Math.round(from + (to - from) * k);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   var DAILY_KEY = "number-code-daily-v1";
   function loadDaily(){
     try { return JSON.parse(localStorage.getItem(DAILY_KEY)) || null; } catch (e) { return null; }
@@ -356,7 +554,8 @@
       } else if (i === input.length){
         cls += " next"; ch = "?";
       }
-      html += '<div class="' + cls + '">' + ch + "</div>";
+      var delay = (finished && !reduced) ? ' style="animation-delay:' + (i * 110) + 'ms"' : "";
+      html += '<div class="' + cls + '"' + delay + '>' + ch + "</div>";
     }
     slotsEl.innerHTML = html;
   }
@@ -366,12 +565,13 @@
       var states = digitStates(h.guess, answer);
       var digits = "";
       for (var i = 0; i < CODE_LEN; i++){
-        digits += '<span class="hist-digit ' + (states[i] === "out" ? "" : states[i]) + '">' + h.guess[i] + "</span>";
+        var dDelay = (idx === history.length - 1 && !reduced) ? ' style="animation-delay:' + (i * 90) + 'ms"' : "";
+        digits += '<span class="hist-digit ' + (states[i] === "out" ? "" : states[i]) + '"' + dDelay + '>' + h.guess[i] + "</span>";
       }
       var badge = (h.strike === 0 && h.ball === 0)
         ? '<span class="badge out">아웃</span>'
         : '<span class="badge s">' + h.strike + 'S</span><span class="badge b">' + h.ball + "B</span>";
-      html += '<div class="hist-row"><span class="hist-try">' + (idx + 1) + '회</span><span class="hist-digits num">' + digits + "</span>" + badge + "</div>";
+      html += '<div class="hist-row' + (idx === history.length - 1 ? " latest" : "") + '"><span class="hist-try">' + (idx + 1) + '회</span><span class="hist-digits num">' + digits + "</span>" + badge + "</div>";
     });
     historyEl.innerHTML = html;
   }
@@ -388,6 +588,11 @@
   }
   function render(){
     renderSlots(); renderHistory(); renderKeypad();
+    var dots = "";
+    for (var di = 0; di < MAX_TRIES; di++){
+      dots += '<i class="' + (di < history.length ? "used" : (di === history.length && !finished ? "left-now" : "")) + '"></i>';
+    }
+    var dotsEl = $("try-dots"); if (dotsEl) dotsEl.innerHTML = dots;
     submitBtn.disabled = finished || input.length !== CODE_LEN;
     submitBtn.textContent = finished ? "게임 종료" : "확인 (" + (history.length + 1) + " / " + MAX_TRIES + "회)";
     newRow.hidden = !(mode === "practice" && finished);
@@ -449,6 +654,8 @@
   }
   function finish(success){
     finished = true; won = success;
+    if (success) { sfx.win(); confetti(); phaseToast("🎉 정답!"); }
+    else { sfx.lose(); phaseToast("아쉬워요…", true); }
     showResult();
     if (mode === "daily"){
       var prev = loadDaily();
@@ -474,6 +681,8 @@
     input = "";
     if (r.strike === CODE_LEN){ finish(true); return; }
     if (history.length >= MAX_TRIES){ finish(false); return; }
+    if (r.strike > 0) sfx.strike(); else if (r.ball > 0) sfx.ball(); else sfx.out();
+    phaseToast(r.strike === 0 && r.ball === 0 ? "아웃!" : r.strike + "S " + r.ball + "B", r.strike === 0 && r.ball === 0);
     setMsg("<b>" + r.strike + "스트라이크 " + r.ball + "볼</b> · 남은 기회 " + (MAX_TRIES - history.length) + "번");
     render();
   }
@@ -482,11 +691,11 @@
     var btn = e.target.closest("button");
     if (!btn || btn.disabled) return;
     if (btn.dataset.digit){
-      if (input.length < CODE_LEN && input.indexOf(btn.dataset.digit) === -1) input += btn.dataset.digit;
+      if (input.length < CODE_LEN && input.indexOf(btn.dataset.digit) === -1){ input += btn.dataset.digit; sfx.pop(+btn.dataset.digit); }
     } else if (btn.dataset.action === "back"){
-      input = input.slice(0, -1);
+      input = input.slice(0, -1); sfx.back();
     } else if (btn.dataset.action === "clear"){
-      input = "";
+      input = ""; sfx.back();
     }
     render();
   });
@@ -494,13 +703,13 @@
   document.addEventListener("keydown", function(e){
     if (finished) return;
     if (/^[0-9]$/.test(e.key)){
-      if (input.length < CODE_LEN && input.indexOf(e.key) === -1){ input += e.key; render(); }
+      if (input.length < CODE_LEN && input.indexOf(e.key) === -1){ input += e.key; sfx.pop(+e.key); render(); }
     } else if (e.key === "Backspace"){ input = input.slice(0, -1); render(); }
     else if (e.key === "Enter"){ submit(); }
   });
-  $("tab-daily").addEventListener("click", startDaily);
-  $("tab-practice").addEventListener("click", startPractice);
-  $("new-btn").addEventListener("click", startPractice);
+  $("tab-daily").addEventListener("click", function(){ sfx.click(); startDaily(); });
+  $("tab-practice").addEventListener("click", function(){ sfx.click(); startPractice(); });
+  $("new-btn").addEventListener("click", function(){ sfx.click(); startPractice(); });
 
   function resultText(){
     var url = "https://lsh0575.github.io/number-code/";
