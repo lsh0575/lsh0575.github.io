@@ -290,6 +290,7 @@
     <button type="button" class="btn primary" id="start-btn">이 인생으로 시작하기</button>
     <div class="btn-row">
       <button type="button" class="btn ghost" id="reroll-btn">운명 다시 뽑기 (5회 남음)</button>
+      <button type="button" class="btn ghost" id="restart-btn3">처음부터</button>
     </div>
   </section>
 
@@ -821,6 +822,7 @@
   });
   $("restart-btn").addEventListener("click",function(){freshGame();window.scrollTo({top:0,behavior:"smooth"});});
   $("restart-btn2").addEventListener("click",function(){freshGame();window.scrollTo({top:0,behavior:"smooth"});});
+  $("restart-btn3").addEventListener("click",function(){freshGame();window.scrollTo({top:0,behavior:"smooth"});});
   function copyText(text){
     if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
     return new Promise(function(resolve,reject){
