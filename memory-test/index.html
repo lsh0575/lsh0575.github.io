@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기억력 테스트 | 타일 위치 기억 게임·레벨 도전</title>
+<meta name="description" content="잠깐 켜진 타일 위치를 기억해 맞히는 무료 기억력 테스트 게임. 레벨이 오를수록 타일이 늘어나고, 최고 레벨과 점수 기록, 결과 공유까지 할 수 있습니다.">
+<meta name="keywords" content="기억력 테스트, 기억력 게임, 두뇌 게임, 타일 기억, 단기 기억 테스트, 집중력 게임">
+<meta name="author" content="돈되는 생활정보">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기억력 테스트 | 타일 위치 기억 게임·레벨 도전">
+<meta property="og:description" content="잠깐 켜진 타일 위치를 기억해 맞히는 무료 기억력 테스트 게임. 레벨이 오를수록 어려워지고 최고 기록이 저장됩니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는 생활정보 계산기">
+<link rel="canonical" href="https://lsh0575.github.io/memory-test/">
+<meta property="og:url" content="https://lsh0575.github.io/memory-test/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182F6'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%9B%90%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "기억력 테스트",
+      "url": "https://lsh0575.github.io/memory-test/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "잠깐 켜진 타일 위치를 기억해 맞히는 무료 기억력 테스트 게임. 레벨, 점수, 최고 기록과 결과 공유를 제공합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": "타일 위치 기억, 레벨 도전, 최고 기록 저장, 결과 공유"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "기억력 테스트는 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "4x4 타일 중 일부가 잠깐 파랗게 켜졌다 꺼집니다. 켜졌던 타일 위치를 기억해서 모두 누르면 다음 레벨로 넘어갑니다. 레벨이 오를수록 켜지는 타일 수가 늘어납니다." } },
+        { "@type": "Question", "name": "틀리면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "켜지지 않았던 타일을 누르면 목숨이 1개 줄고, 목숨 3개를 다 쓰면 게임이 끝납니다. 맞힌 타일은 초록색으로 표시되고 점수가 쌓입니다." } },
+        { "@type": "Question", "name": "몇 레벨까지 가면 잘한 건가요?", "acceptedAnswer": { "@type": "Answer", "text": "레벨 5(타일 7개)까지 가면 무난한 편이고, 레벨 8(타일 10개) 이상이면 상당히 좋은 편입니다. 다만 이 게임은 재미용이라 의학적 기억력 검사와는 다릅니다." } },
+        { "@type": "Question", "name": "잘 외우는 요령이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "타일을 하나씩 외우기보다 모양으로 묶어 보는 것이 도움이 됩니다. 예를 들어 'ㄱ자 모양', '대각선 3개'처럼 패턴으로 기억하면 개수가 늘어도 덜 헷갈립니다." } },
+        { "@type": "Question", "name": "최고 기록은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "최고 레벨과 최고 점수는 사용 중인 브라우저에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 데이터를 지우면 기록도 함께 사라집니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--blue:#3182F6;--blue-dark:#1B64DA;--blue-weak:#E8F1FE;--text:#191F28;--sub:#6B7684;--sub2:#8B95A1;--line:#EDEFF2;--bg:#F2F4F6;--green:#0E9F6E;--green-weak:#E7F8F0;--amber:#C77700;--amber-weak:#FFF4E0;--red:#E03131;--radius:20px}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  .num,.tab-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hubnav{display:flex;flex-direction:column;gap:8px;padding:4px 0 14px}
+  .hubnav-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .hubnav-label{flex:none;font-size:11px;font-weight:800;color:var(--sub2);letter-spacing:.02em;margin-right:2px}
+  .hubnav a{flex:none;font-size:12.5px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .hero{padding:6px 4px 18px}
+  .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .tagline i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{font-size:26px;line-height:1.34;letter-spacing:-0.035em;margin:12px 0 8px;font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:14px}
+  .card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{font-size:17px;letter-spacing:-0.025em;margin:0 0 14px;font-weight:800}
+  .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .card p.body:last-child{margin-bottom:0}
+  /* 게임 영역 */
+  .game-card{padding:14px}
+  .status-row{display:flex;gap:8px;margin-bottom:12px}
+  .status{flex:1;background:#F7F8FA;border-radius:12px;padding:10px 4px;text-align:center}
+  .status .s-label{font-size:11px;color:var(--sub2);font-weight:700}
+  .status .s-value{font-size:16px;font-weight:800;margin-top:2px}
+  .progress-wrap{height:8px;background:#EDF1F5;border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,#4593FC,var(--blue));border-radius:999px;transition:width .35s ease}
+  .board-wrap{position:relative}
+  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tile{aspect-ratio:1;border:0;border-radius:14px;background:#EDF1F5;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .18s,transform .18s;position:relative}
+  .tile::after{content:"";position:absolute;inset:22%;border-radius:10px;background:rgba(255,255,255,.0);transition:background .18s}
+  .tile.lit{background:linear-gradient(160deg,#4593FC,var(--blue-dark));transform:scale(1.04);box-shadow:0 4px 14px rgba(49,130,246,.35)}
+  .tile.lit::after{background:rgba(255,255,255,.28)}
+  .tile.found{background:linear-gradient(160deg,#12B76A,#079455);transform:scale(1.02)}
+  .tile.found::after{background:rgba(255,255,255,.3)}
+  .tile.miss{background:#FDECEC;animation:shake .3s ease}
+  .tile:disabled{cursor:default}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;top:-8px;width:8px;height:12px;border-radius:2px;opacity:0;animation:fall 1.1s ease-in forwards}
+  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(300px) rotate(420deg)}}
+  .game-msg{min-height:24px;text-align:center;font-size:14px;font-weight:800;margin:14px 0 0}
+  .game-msg .sub{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px 16px;border:0;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;text-align:center;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.primary:active{background:var(--blue-dark)}
+  .btn.ghost{background:#F7F8FA;color:var(--text)}
+  .btn-row{display:flex;gap:8px;margin-top:12px}
+  .btn-row .btn{flex:1}
+  .share-msg{min-height:20px;text-align:center;font-size:12.5px;color:var(--green);font-weight:700;margin:10px 0 0}
+  details{border-bottom:1px solid var(--line);padding:2px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;position:relative;font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border:solid var(--sub2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details .ans{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.65}
+  .cta p{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+  .disclaimer{background:#FAFBFC;border:1px solid var(--line);box-shadow:none}
+  .disclaimer h2{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .disclaimer p{font-size:12px;color:var(--sub2);margin:0 0 6px;line-height:1.65}
+  .disclaimer p:last-child{margin-bottom:0}
+  footer{padding:8px 6px 0;font-size:11.5px;color:#9AA3AE;line-height:1.7;text-align:center}
+  footer a{color:#6B7684;text-decoration:underline}
+  .ad-slot:empty{display:none}
+  .ad-slot{margin-bottom:12px}
+  noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.game-card{padding:16px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  html,body{overflow-x:clip}
+  img,svg,video,canvas{max-width:100%}
+  input,select,textarea,button{min-width:0;max-width:100%}
+  .wrap,.card{min-width:0}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a><a href="../number-code/">숫자 코드 추리</a><a href="./" aria-current="page">기억력 테스트</a></div></nav>
+  <header class="hero">
+    <span class="tagline"><i></i>무료 두뇌 게임 · 레벨 도전</span>
+    <h1>기억력 테스트</h1>
+    <p class="lead">잠깐 켜진 타일 위치를 기억해서 모두 맞혀 보세요. 레벨이 오를수록 켜지는 타일이 늘어나고, 최고 레벨과 점수가 기록됩니다.</p>
+  </header>
+
+  <noscript>이 게임은 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+  <section class="card game-card" aria-label="기억력 테스트 게임">
+    <div class="status-row">
+      <div class="status"><div class="s-label">레벨</div><div class="s-value num" id="st-level">-</div></div>
+      <div class="status"><div class="s-label">점수</div><div class="s-value num" id="st-score">0</div></div>
+      <div class="status"><div class="s-label">목숨</div><div class="s-value" id="st-lives">❤️❤️❤️</div></div>
+      <div class="status"><div class="s-label">최고 기록</div><div class="s-value num" id="st-best">-</div></div>
+    </div>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="board-wrap">
+      <div class="board" id="board" role="group" aria-label="타일 보드"></div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+    <p class="game-msg" id="game-msg" role="status">시작 버튼을 누르면 타일이 잠깐 켜집니다.<span class="sub">켜졌던 위치를 기억했다가 모두 눌러 주세요.</span></p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="start-btn">게임 시작</button>
+      <button type="button" class="btn ghost" id="share-btn">결과 공유</button>
+    </div>
+    <p class="share-msg" id="share-msg" role="status"></p>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="how-title">
+    <h2 id="how-title">게임 방법</h2>
+    <p class="body">4x4 타일 중 일부가 파랗게 켜졌다가 꺼집니다. 켜졌던 타일 위치를 기억해서 <b>모두</b> 누르면 다음 레벨로 넘어갑니다. 레벨 1은 타일 3개부터 시작해, 레벨이 오를 때마다 1개씩 늘어납니다.</p>
+    <p class="body">켜지지 않았던 타일을 누르면 목숨이 1개 줄고, 목숨 3개를 다 쓰면 게임이 끝납니다. 맞힌 타일은 초록색으로 표시되며 점수가 쌓입니다. 레벨을 깨면 보너스 점수도 받아요.</p>
+    <p class="body">최고 레벨과 최고 점수는 이 브라우저에 저장됩니다. 친구와 몇 레벨까지 가는지 비교해 보세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="tip-title">
+    <h2 id="tip-title">잘 외우는 요령</h2>
+    <p class="body">타일을 하나씩 외우기보다 <b>모양으로 묶어</b> 보세요. "ㄱ자 모양", "대각선 3개", "모서리 2개"처럼 패턴으로 기억하면 개수가 늘어도 덜 헷갈립니다.</p>
+    <p class="body">켜진 타일을 행 단위로 훑는 것도 방법입니다. 첫 줄에 몇 개, 둘째 줄에 몇 개처럼 나눠 기억하면 위치를 되짚기 쉬워요. 급하게 누르지 말고, 다 떠올린 뒤 하나씩 누르는 편이 실수가 적습니다.</p>
+    <p class="body">레벨 5(타일 7개)까지 가면 무난한 편이고, 레벨 8(타일 10개) 이상이면 상당히 좋은 편입니다.</p>
+  </section>
+
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>기억력 테스트는 어떻게 하나요?</summary><p class="ans">4x4 타일 중 일부가 잠깐 파랗게 켜졌다 꺼집니다. 켜졌던 타일 위치를 기억해서 모두 누르면 다음 레벨로 넘어갑니다. 레벨이 오를수록 켜지는 타일 수가 늘어납니다.</p></details><details><summary>틀리면 어떻게 되나요?</summary><p class="ans">켜지지 않았던 타일을 누르면 목숨이 1개 줄고, 목숨 3개를 다 쓰면 게임이 끝납니다. 맞힌 타일은 초록색으로 표시되고 점수가 쌓입니다.</p></details><details><summary>몇 레벨까지 가면 잘한 건가요?</summary><p class="ans">레벨 5(타일 7개)까지 가면 무난한 편이고, 레벨 8(타일 10개) 이상이면 상당히 좋은 편입니다. 다만 이 게임은 재미용이라 의학적 기억력 검사와는 다릅니다.</p></details><details><summary>잘 외우는 요령이 있나요?</summary><p class="ans">타일을 하나씩 외우기보다 모양으로 묶어 보는 것이 도움이 됩니다. 예를 들어 'ㄱ자 모양', '대각선 3개'처럼 패턴으로 기억하면 개수가 늘어도 덜 헷갈립니다.</p></details><details><summary>최고 기록은 어디에 저장되나요?</summary><p class="ans">최고 레벨과 최고 점수는 사용 중인 브라우저에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 데이터를 지우면 기록도 함께 사라집니다.</p></details></section>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">다른 게임도 해 보세요</h2>
+    <p>숫자 코드 추리와 반응속도 테스트, 생활 계산기까지 한곳에 모아 두었습니다.</p>
+    <a class="btn primary" href="../number-code/">숫자 코드 추리 하기</a>
+    <a class="btn ghost" href="../">계산기 허브 보기</a>
+  </section>
+  <section class="card disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">이용 안내</h2>
+    <p>이 테스트는 재미를 위한 웹게임으로, 의료·건강 진단 목적이 아닙니다. 결과는 컨디션과 기기 환경에 따라 달라질 수 있으며, 최고 기록은 사용 중인 브라우저에만 저장됩니다.</p>
+  </section>
+<footer>
+    <p>돈되는 생활정보 계산기 허브<br>
+    <a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그</a></p>
+  </footer></div>
+<script>
+(function(){
+  "use strict";
+
+  var GRID = 16; // 4x4
+  var START_TILES = 3, MAX_TILES = 14, START_LIVES = 3;
+
+  // 레벨 설정: 타일 수와 보여주는 시간
+  function levelConfig(level){
+    var tiles = Math.min(START_TILES + (level - 1), MAX_TILES);
+    var showMs = Math.max(900, 1600 - (level - 1) * 60);
+    return { tiles: tiles, showMs: showMs };
+  }
+  // 점수: 타일 1개당 10점, 레벨 클리어 보너스 레벨*20
+  function tileScore(){ return 10; }
+  function clearBonus(level){ return level * 20; }
+  function pickTiles(count, rand){
+    rand = rand || Math.random;
+    var pool = [];
+    for (var i = 0; i < GRID; i++) pool.push(i);
+    var picked = [];
+    for (var j = 0; j < count; j++){
+      var idx = Math.floor(rand() * pool.length);
+      picked.push(pool.splice(idx, 1)[0]);
+    }
+    return picked.sort(function(a, b){ return a - b; });
+  }
+  function gradeForLevel(level){
+    if (level >= 10) return { emoji: "🧠", label: "기억력 천재" };
+    if (level >= 8) return { emoji: "🔥", label: "상당히 좋음" };
+    if (level >= 6) return { emoji: "👍", label: "좋은 편" };
+    if (level >= 4) return { emoji: "🙂", label: "무난한 편" };
+    return { emoji: "🌱", label: "워밍업 중" };
+  }
+
+  if (typeof module !== "undefined" && module.exports){
+    module.exports = { levelConfig: levelConfig, tileScore: tileScore, clearBonus: clearBonus, pickTiles: pickTiles, gradeForLevel: gradeForLevel, GRID: GRID, START_LIVES: START_LIVES };
+  }
+  if (typeof document === "undefined") return;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var boardEl = $("board"), msgEl = $("game-msg"), startBtn = $("start-btn"),
+      shareBtn = $("share-btn"), shareMsg = $("share-msg"), confettiEl = $("confetti"),
+      progressBar = $("progress-bar");
+
+  var BEST_KEY = "memory-test-best-v1";
+  function loadBest(){
+    try { return JSON.parse(localStorage.getItem(BEST_KEY)) || null; } catch (e) { return null; }
+  }
+  function saveBest(v){
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(v)); } catch (e) {}
+  }
+
+  var level = 0, score = 0, lives = START_LIVES;
+  var targets = [], found = {}, phase = "idle"; // idle | showing | input | over
+  var timers = [];
+
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  function renderBoard(){
+    var html = "";
+    for (var i = 0; i < GRID; i++){
+      html += '<button type="button" class="tile" data-idx="' + i + '" aria-label="타일 ' + (i + 1) + '"></button>';
+    }
+    boardEl.innerHTML = html;
+  }
+  function tileEl(idx){ return boardEl.children[idx]; }
+  function renderStatus(){
+    $("st-level").textContent = level > 0 ? level : "-";
+    $("st-score").textContent = score;
+    $("st-lives").textContent = lives > 0 ? "❤️".repeat(lives) : "💔";
+    var best = loadBest();
+    $("st-best").textContent = best ? "Lv." + best.level : "-";
+    var total = targets.length || 1;
+    var done = Object.keys(found).length;
+    progressBar.style.width = (phase === "input" || phase === "over" ? Math.round(done / total * 100) : 0) + "%";
+  }
+  function setMsg(main, sub){
+    msgEl.innerHTML = main + (sub ? '<span class="sub">' + sub + "</span>" : "");
+  }
+  function celebrate(){
+    var colors = ["#3182F6", "#12B76A", "#F5B301", "#F04438", "#9B5DE5"];
+    var html = "";
+    for (var i = 0; i < 26; i++){
+      var left = Math.random() * 96;
+      var delay = Math.random() * 0.25;
+      html += '<i style="left:' + left + "%;background:" + colors[i % colors.length] +
+        ";animation-delay:" + delay + 's"></i>';
+    }
+    confettiEl.innerHTML = html;
+    later(function(){ confettiEl.innerHTML = ""; }, 1600);
+  }
+
+  function startLevel(){
+    clearTimers();
+    var cfg = levelConfig(level);
+    targets = pickTiles(cfg.tiles);
+    found = {};
+    phase = "showing";
+    renderBoard();
+    renderStatus();
+    setMsg("레벨 " + level + " · 타일 " + cfg.tiles + "개를 외우세요!", "잠시 뒤 꺼지면 위치를 눌러 주세요.");
+    targets.forEach(function(idx, i){
+      later(function(){ tileEl(idx).classList.add("lit"); }, 250 + i * 70);
+    });
+    later(function(){
+      targets.forEach(function(idx){ tileEl(idx).classList.remove("lit"); });
+      phase = "input";
+      setMsg("이제 눌러 보세요!", targets.length + "개를 모두 찾으면 다음 레벨이에요.");
+      renderStatus();
+    }, 250 + targets.length * 70 + cfg.showMs);
+  }
+  function startGame(){
+    level = 1; score = 0; lives = START_LIVES;
+    startBtn.textContent = "처음부터 다시";
+    shareMsg.textContent = "";
+    startLevel();
+  }
+  function gameOver(){
+    phase = "over";
+    var best = loadBest();
+    var isBest = !best || level > best.level || (level === best.level && score > best.score);
+    if (isBest) saveBest({ level: level, score: score });
+    var g = gradeForLevel(level);
+    setMsg("게임 종료! 레벨 " + level + " · " + score + "점 " + g.emoji + " " + g.label,
+      (isBest ? "최고 기록을 새로 세웠어요! " : "") + "결과 공유로 친구와 비교해 보세요.");
+    // 정답 공개
+    targets.forEach(function(idx){
+      if (!found[idx]) tileEl(idx).classList.add("lit");
+    });
+    renderStatus();
+  }
+  function onTile(idx){
+    if (phase !== "input") return;
+    var el = tileEl(idx);
+    if (found[idx] || el.classList.contains("miss")) return;
+    if (targets.indexOf(idx) !== -1){
+      found[idx] = true;
+      el.classList.add("found");
+      score += tileScore();
+      renderStatus();
+      if (Object.keys(found).length === targets.length){
+        phase = "showing";
+        score += clearBonus(level);
+        celebrate();
+        setMsg("🎉 레벨 " + level + " 클리어! 보너스 +" + clearBonus(level) + "점", "다음 레벨을 준비하세요.");
+        renderStatus();
+        level++;
+        later(startLevel, 1300);
+      }
+    } else {
+      el.classList.add("miss");
+      lives--;
+      renderStatus();
+      if (lives <= 0){
+        gameOver();
+      } else {
+        setMsg("아쉬워요! 목숨 " + lives + "개 남았어요.", "남은 타일 " + (targets.length - Object.keys(found).length) + "개를 찾아 주세요.");
+      }
+    }
+  }
+
+  boardEl.addEventListener("click", function(e){
+    var btn = e.target.closest(".tile");
+    if (!btn) return;
+    onTile(parseInt(btn.dataset.idx, 10));
+  });
+  startBtn.addEventListener("click", startGame);
+
+  function resultText(){
+    var url = "https://lsh0575.github.io/memory-test/";
+    if (level > 0){
+      var g = gradeForLevel(level);
+      return "내 기억력 테스트 레벨 " + level + " · " + score + "점 (" + g.emoji + " " + g.label + ")! 너는 몇 레벨까지 가? " + url;
+    }
+    return "기억력 테스트, 너는 몇 레벨까지 가? " + url;
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); resolve(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  shareBtn.addEventListener("click", function(){
+    var text = resultText();
+    if (navigator.share){
+      navigator.share({ title: "기억력 테스트", text: text }).catch(function(){});
+    } else {
+      copyText(text).then(function(){
+        shareMsg.textContent = "결과가 복사됐어요. 붙여넣어 공유하세요.";
+      }).catch(function(){ shareMsg.textContent = text; });
+    }
+  });
+
+  renderBoard();
+  renderStatus();
+})();
+</script>
+</body>
+</html>

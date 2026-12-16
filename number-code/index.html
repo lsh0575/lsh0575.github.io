@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>숫자 코드 추리 게임 | 데일리 챌린지·숫자 야구 힌트 게임</title>
+<meta name="description" content="숨은 4자리 숫자 코드를 스트라이크·볼 힌트로 맞히는 무료 추리 게임. 매일 같은 문제의 데일리 챌린지와 무제한 연습 모드, 연속 성공 기록까지 확인할 수 있습니다.">
+<meta name="keywords" content="숫자 추리 게임, 숫자 야구, 숫자 코드 게임, 데일리 챌린지, 두뇌 게임, 스트라이크 볼">
+<meta name="author" content="돈되는 생활정보">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="숫자 코드 추리 게임 | 데일리 챌린지·숫자 야구 힌트 게임">
+<meta property="og:description" content="숨은 4자리 숫자 코드를 스트라이크·볼 힌트로 맞히는 무료 추리 게임. 매일 같은 문제의 데일리 챌린지와 무제한 연습 모드를 즐겨 보세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="돈되는 생활정보 계산기">
+<link rel="canonical" href="https://lsh0575.github.io/number-code/">
+<meta property="og:url" content="https://lsh0575.github.io/number-code/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182F6'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%9B%90%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "숫자 코드 추리 게임",
+      "url": "https://lsh0575.github.io/number-code/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "숨은 4자리 숫자 코드를 스트라이크·볼 힌트로 맞히는 무료 추리 게임. 데일리 챌린지와 연습 모드, 연속 성공 기록을 제공합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": "데일리 챌린지, 연습 모드, 스트라이크·볼 힌트, 연속 성공 기록, 결과 공유"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "숫자 코드 추리 게임은 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "중복 없는 4자리 숫자 코드를 10번 안에 맞히는 게임입니다. 입력할 때마다 자리와 숫자가 모두 맞으면 스트라이크, 숫자는 맞지만 자리가 다르면 볼로 힌트가 나옵니다. 예를 들어 정답이 1234인데 1325를 입력하면 1스트라이크 2볼입니다." } },
+        { "@type": "Question", "name": "데일리 챌린지는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "날짜를 기준으로 매일 같은 문제가 출제되는 모드입니다. 하루에 한 번만 기록이 남고, 성공하면 연속 성공 일수가 쌓입니다. 친구와 같은 문제를 풀고 몇 번 만에 맞혔는지 비교하기 좋습니다." } },
+        { "@type": "Question", "name": "첫 자리에 0이 올 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네, 올 수 있습니다. 이 게임의 코드는 0부터 9까지 중복 없이 뽑은 4자리 숫자라 0123 같은 코드도 가능합니다. 0을 후보에서 빼지 않는 것이 중요합니다." } },
+        { "@type": "Question", "name": "몇 번 만에 맞히는 것이 잘한 건가요?", "acceptedAnswer": { "@type": "Answer", "text": "힌트를 잘 활용하면 보통 5~7번 안에 좁혀집니다. 4번 이내면 추리가 아주 좋은 편이고, 10번 안에 맞히면 성공입니다. 처음 두 번은 서로 겹치지 않는 숫자로 정보를 모으는 것이 요령입니다." } },
+        { "@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "데일리 챌린지 결과와 연속 성공 기록은 사용 중인 브라우저에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 데이터를 지우면 기록도 함께 사라집니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--blue:#3182F6;--blue-dark:#1B64DA;--blue-weak:#E8F1FE;--text:#191F28;--sub:#6B7684;--sub2:#8B95A1;--line:#EDEFF2;--bg:#F2F4F6;--green:#0E9F6E;--green-weak:#E7F8F0;--amber:#C77700;--amber-weak:#FFF4E0;--red:#E03131;--radius:20px;--navy:#101B33;--navy2:#1B2A4A}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  .num,.tab-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:600px;margin:0 auto;padding:14px 16px 28px}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .hubnav{display:flex;flex-direction:column;gap:8px;padding:4px 0 14px}
+  .hubnav-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .hubnav-label{flex:none;font-size:11px;font-weight:800;color:var(--sub2);letter-spacing:.02em;margin-right:2px}
+  .hubnav a{flex:none;font-size:12.5px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .hero{padding:6px 4px 18px}
+  .tagline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid #DCE7FB;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .tagline i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  h1{font-size:26px;line-height:1.34;letter-spacing:-0.035em;margin:12px 0 8px;font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:14px}
+  .card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{font-size:17px;letter-spacing:-0.025em;margin:0 0 14px;font-weight:800}
+  .card p.body{font-size:13.5px;color:var(--sub);margin:0 0 10px;line-height:1.65}
+  .card p.body:last-child{margin-bottom:0}
+  /* 게임 영역: 다크 네이비 코드 패널 */
+  .game-card{padding:14px}
+  .mode-tabs{display:flex;gap:6px;background:#F2F4F6;border-radius:12px;padding:4px;margin-bottom:12px}
+  .mode-tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 4px;font-size:13.5px;font-weight:800;color:var(--sub);cursor:pointer;font-family:inherit}
+  .mode-tabs button[aria-selected="true"]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(17,24,39,.10)}
+  .panel{background:linear-gradient(165deg,var(--navy2),var(--navy) 70%);border-radius:16px;padding:18px 16px 16px;color:#fff;position:relative;overflow:hidden}
+  .panel::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 140px at 85% -10%,rgba(69,147,252,.35),transparent 70%);pointer-events:none}
+  .panel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+  .panel-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:#9DB8E8}
+  .streak-badge{font-size:12px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .slots{display:flex;gap:8px;justify-content:center;margin:16px 0 6px;position:relative}
+  .slot{width:56px;height:68px;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff}
+  .slot.filled{border-color:#4593FC;background:rgba(69,147,252,.18);animation:pop .16s ease}
+  .slot.next{border-color:rgba(255,255,255,.55)}
+  .slot.revealed{border-color:var(--green);background:rgba(14,159,110,.25)}
+  @keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .panel-msg{min-height:22px;text-align:center;font-size:13.5px;font-weight:700;color:#C9D9F5;margin:6px 0 0;position:relative}
+  .panel-msg b{color:#fff}
+  .history{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+  .hist-row{display:flex;align-items:center;gap:8px;background:#F7F8FA;border-radius:12px;padding:8px 12px;animation:slidein .2s ease}
+  @keyframes slidein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .hist-try{font-size:11px;font-weight:800;color:var(--sub2);width:30px;flex:none}
+  .hist-digits{display:flex;gap:4px;flex:1}
+  .hist-digit{width:30px;height:34px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+  .hist-digit.strike{background:var(--green);border-color:var(--green);color:#fff}
+  .hist-digit.ball{background:#F5B301;border-color:#F5B301;color:#fff}
+  .badge{flex:none;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .badge.s{background:var(--green-weak);color:var(--green)}
+  .badge.b{background:var(--amber-weak);color:var(--amber)}
+  .badge.out{background:#F2F4F6;color:var(--sub2)}
+  .keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+  .key{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 0;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--text);-webkit-tap-highlight-color:transparent}
+  .key:active{background:var(--blue-weak)}
+  .key:disabled{opacity:.28;cursor:default}
+  .key.util{font-size:13px;color:var(--sub)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px 16px;border:0;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-0.02em;text-align:center;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.primary:active{background:var(--blue-dark)}
+  .btn.primary:disabled{background:#C6CDD5;box-shadow:none;cursor:default}
+  .btn.ghost{background:#F7F8FA;color:var(--text)}
+  .btn-row{display:flex;gap:8px;margin-top:12px}
+  .btn-row .btn{flex:1}
+  .share-msg{min-height:20px;text-align:center;font-size:12.5px;color:var(--green);font-weight:700;margin:10px 0 0}
+  .result-box{margin-top:14px;border-radius:14px;padding:16px;text-align:center;background:var(--blue-weak)}
+  .result-box.win{background:var(--green-weak)}
+  .result-box .r-title{font-size:18px;font-weight:800;margin:0}
+  .result-box .r-sub{font-size:13px;color:var(--sub);margin:6px 0 0}
+  details{border-bottom:1px solid var(--line);padding:2px 0}
+  details:last-of-type{border-bottom:0}
+  summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;position:relative;font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border:solid var(--sub2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details .ans{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.65}
+  .cta p{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+  .disclaimer{background:#FAFBFC;border:1px solid var(--line);box-shadow:none}
+  .disclaimer h2{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .disclaimer p{font-size:12px;color:var(--sub2);margin:0 0 6px;line-height:1.65}
+  .disclaimer p:last-child{margin-bottom:0}
+  footer{padding:8px 6px 0;font-size:11.5px;color:#9AA3AE;line-height:1.7;text-align:center}
+  footer a{color:#6B7684;text-decoration:underline}
+  .ad-slot:empty{display:none}
+  .ad-slot{margin-bottom:12px}
+  noscript{display:block;background:#FFF4E0;color:#7A4A00;font-size:13px;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+  @media (min-width:560px){h1{font-size:30px}.card{padding:24px}.game-card{padding:16px}.slot{width:64px;height:76px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  html,body{overflow-x:clip}
+  img,svg,video,canvas{max-width:100%}
+  input,select,textarea,button{min-width:0;max-width:100%}
+  .wrap,.card{min-width:0}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a><a href="./" aria-current="page">숫자 코드 추리</a><a href="../memory-test/">기억력 테스트</a></div></nav>
+  <header class="hero">
+    <span class="tagline"><i></i>무료 두뇌 게임 · 매일 새 문제</span>
+    <h1>숫자 코드 추리 게임</h1>
+    <p class="lead">숨은 4자리 숫자 코드를 10번 안에 맞혀 보세요. 입력할 때마다 스트라이크·볼 힌트가 나오고, 데일리 챌린지는 매일 같은 문제로 연속 성공 기록에 도전할 수 있습니다.</p>
+  </header>
+
+  <noscript>이 게임은 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+  <section class="card game-card" aria-label="숫자 코드 추리 게임">
+    <div class="mode-tabs" role="tablist" aria-label="게임 모드">
+      <button type="button" id="tab-daily" role="tab" aria-selected="true">📅 데일리 챌린지</button>
+      <button type="button" id="tab-practice" role="tab" aria-selected="false">🎯 연습 모드</button>
+    </div>
+    <div class="panel">
+      <div class="panel-top">
+        <span class="panel-label" id="panel-label">DAILY CODE</span>
+        <span class="streak-badge" id="streak-badge" hidden></span>
+      </div>
+      <div class="slots num" id="slots" aria-label="입력 중인 숫자"></div>
+      <p class="panel-msg" id="panel-msg" role="status"></p>
+    </div>
+    <div class="history" id="history" aria-label="시도 기록"></div>
+    <div class="result-box" id="result-box" hidden>
+      <p class="r-title" id="result-title"></p>
+      <p class="r-sub" id="result-sub"></p>
+    </div>
+    <div class="keypad" id="keypad" aria-label="숫자 키패드"></div>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="submit-btn" disabled>확인</button>
+      <button type="button" class="btn ghost" id="share-btn">결과 공유</button>
+    </div>
+    <div class="btn-row" id="new-row" hidden>
+      <button type="button" class="btn ghost" id="new-btn">새 문제 풀기</button>
+    </div>
+    <p class="share-msg" id="share-msg" role="status"></p>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="how-title">
+    <h2 id="how-title">게임 방법</h2>
+    <p class="body">0부터 9까지 중복 없이 뽑은 <b>4자리 숫자 코드</b>가 숨겨져 있습니다. 첫 자리에 0이 올 수도 있어요. 키패드로 숫자 4개를 고르고 확인을 누르면 힌트가 나옵니다.</p>
+    <p class="body"><b>스트라이크</b>는 숫자와 자리가 모두 맞은 개수, <b>볼</b>은 숫자는 맞지만 자리가 다른 개수입니다. 예를 들어 정답이 1234인데 1325를 입력하면 1은 자리까지 맞아 스트라이크, 3과 2는 자리가 달라 볼이 되어 <b>1스트라이크 2볼</b>이 됩니다. 시도 기록의 숫자 타일도 초록(스트라이크)·노랑(볼)으로 표시돼요.</p>
+    <p class="body">기회는 <b>10번</b>입니다. 데일리 챌린지는 날짜 기준으로 매일 같은 문제가 나오고 하루 한 번만 기록이 남아요. 성공하면 연속 성공 일수가 쌓입니다. 연습 모드는 횟수 제한 없이 새 문제를 계속 풀 수 있습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="tip-title">
+    <h2 id="tip-title">공략 팁</h2>
+    <p class="body">처음 두 번은 서로 겹치지 않는 숫자로 입력해 8개 숫자의 포함 여부를 한 번에 확인하세요. 예를 들어 1234 다음에 5678을 넣으면, 두 힌트를 합쳐 어떤 숫자가 코드에 들어 있는지 윤곽이 잡힙니다.</p>
+    <p class="body">스트라이크가 나온 숫자는 자리를 고정하고, 볼이 나온 숫자는 다른 자리로 옮겨 보세요. 한 번에 한 가지만 바꾸면 힌트 변화로 원인을 특정할 수 있습니다. 0볼 0스트라이크가 나오면 그 4개 숫자는 전부 후보에서 지울 수 있는 강한 정보예요.</p>
+    <p class="body">힌트를 잘 활용하면 보통 5~7번 안에 좁혀집니다. 4번 이내 성공이면 추리가 아주 좋은 편입니다.</p>
+  </section>
+
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>숫자 코드 추리 게임은 어떻게 하나요?</summary><p class="ans">중복 없는 4자리 숫자 코드를 10번 안에 맞히는 게임입니다. 입력할 때마다 자리와 숫자가 모두 맞으면 스트라이크, 숫자는 맞지만 자리가 다르면 볼로 힌트가 나옵니다. 예를 들어 정답이 1234인데 1325를 입력하면 1스트라이크 2볼입니다.</p></details><details><summary>데일리 챌린지는 무엇인가요?</summary><p class="ans">날짜를 기준으로 매일 같은 문제가 출제되는 모드입니다. 하루에 한 번만 기록이 남고, 성공하면 연속 성공 일수가 쌓입니다. 친구와 같은 문제를 풀고 몇 번 만에 맞혔는지 비교하기 좋습니다.</p></details><details><summary>첫 자리에 0이 올 수 있나요?</summary><p class="ans">네, 올 수 있습니다. 이 게임의 코드는 0부터 9까지 중복 없이 뽑은 4자리 숫자라 0123 같은 코드도 가능합니다. 0을 후보에서 빼지 않는 것이 중요합니다.</p></details><details><summary>몇 번 만에 맞히는 것이 잘한 건가요?</summary><p class="ans">힌트를 잘 활용하면 보통 5~7번 안에 좁혀집니다. 4번 이내면 추리가 아주 좋은 편이고, 10번 안에 맞히면 성공입니다. 처음 두 번은 서로 겹치지 않는 숫자로 정보를 모으는 것이 요령입니다.</p></details><details><summary>기록은 어디에 저장되나요?</summary><p class="ans">데일리 챌린지 결과와 연속 성공 기록은 사용 중인 브라우저에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 데이터를 지우면 기록도 함께 사라집니다.</p></details></section>
+  <div class="ad-slot" aria-hidden="true"></div>
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">다른 게임도 해 보세요</h2>
+    <p>반응속도 테스트와 기억력 테스트, 생활 계산기까지 한곳에 모아 두었습니다.</p>
+    <a class="btn primary" href="../memory-test/">기억력 테스트 하기</a>
+    <a class="btn ghost" href="../">계산기 허브 보기</a>
+  </section>
+  <section class="card disclaimer" aria-labelledby="disc-title">
+    <h2 id="disc-title">이용 안내</h2>
+    <p>이 게임은 재미를 위한 무료 웹게임입니다. 데일리 챌린지 기록과 연속 성공 일수는 사용 중인 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+  </section>
+<footer>
+    <p>돈되는 생활정보 계산기 허브<br>
+    <a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="https://moneylife-info.tistory.com/">돈되는 생활정보 블로그</a></p>
+  </footer></div>
+<script>
+(function(){
+  "use strict";
+
+  var CODE_LEN = 4, MAX_TRIES = 10;
+
+  // 스트라이크/볼 판정. guess, answer 모두 중복 없는 숫자 문자열.
+  function judge(guess, answer){
+    var strike = 0, ball = 0;
+    for (var i = 0; i < guess.length; i++){
+      if (guess[i] === answer[i]) strike++;
+      else if (answer.indexOf(guess[i]) !== -1) ball++;
+    }
+    return { strike: strike, ball: ball };
+  }
+  // 자리별 상태: 'strike' | 'ball' | 'out'
+  function digitStates(guess, answer){
+    var out = [];
+    for (var i = 0; i < guess.length; i++){
+      if (guess[i] === answer[i]) out.push("strike");
+      else if (answer.indexOf(guess[i]) !== -1) out.push("ball");
+      else out.push("out");
+    }
+    return out;
+  }
+  // 날짜 문자열 -> 결정적 시드 난수 (mulberry32)
+  function seededRandom(seedStr){
+    var h = 2166136261;
+    for (var i = 0; i < seedStr.length; i++){
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var a = h >>> 0;
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pickCode(rand){
+    var pool = ["0","1","2","3","4","5","6","7","8","9"];
+    var code = "";
+    for (var i = 0; i < CODE_LEN; i++){
+      var idx = Math.floor(rand() * pool.length);
+      code += pool.splice(idx, 1)[0];
+    }
+    return code;
+  }
+  function dailyAnswer(dateStr){ return pickCode(seededRandom("number-code:" + dateStr)); }
+  function todayStr(d){
+    d = d || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function yesterdayStr(d){
+    var y = new Date((d || new Date()).getTime() - 86400000);
+    return todayStr(y);
+  }
+  // 연속 성공 계산: 어제 성공했으면 +1, 아니면 1부터. 실패하면 0.
+  function nextStreak(prev, success, today, yesterday){
+    if (!success) return 0;
+    if (prev && prev.lastSuccessDate === yesterday) return (prev.streak || 0) + 1;
+    if (prev && prev.lastSuccessDate === today) return prev.streak || 1;
+    return 1;
+  }
+
+  if (typeof module !== "undefined" && module.exports){
+    module.exports = { judge: judge, digitStates: digitStates, dailyAnswer: dailyAnswer, pickCode: pickCode, seededRandom: seededRandom, todayStr: todayStr, yesterdayStr: yesterdayStr, nextStreak: nextStreak, MAX_TRIES: MAX_TRIES };
+  }
+  if (typeof document === "undefined") return;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var slotsEl = $("slots"), msgEl = $("panel-msg"), historyEl = $("history"),
+      keypadEl = $("keypad"), submitBtn = $("submit-btn"), shareBtn = $("share-btn"),
+      shareMsg = $("share-msg"), resultBox = $("result-box"), newRow = $("new-row"),
+      streakBadge = $("streak-badge"), panelLabel = $("panel-label");
+
+  var DAILY_KEY = "number-code-daily-v1";
+  function loadDaily(){
+    try { return JSON.parse(localStorage.getItem(DAILY_KEY)) || null; } catch (e) { return null; }
+  }
+  function saveDaily(v){
+    try { localStorage.setItem(DAILY_KEY, JSON.stringify(v)); } catch (e) {}
+  }
+
+  var mode = "daily";
+  var answer = "", input = "", history = [], finished = false, won = false;
+
+  function renderSlots(){
+    var html = "";
+    for (var i = 0; i < CODE_LEN; i++){
+      var cls = "slot", ch = "·";
+      if (finished){
+        cls += " revealed"; ch = answer[i];
+      } else if (i < input.length){
+        cls += " filled"; ch = input[i];
+      } else if (i === input.length){
+        cls += " next"; ch = "?";
+      }
+      html += '<div class="' + cls + '">' + ch + "</div>";
+    }
+    slotsEl.innerHTML = html;
+  }
+  function renderHistory(){
+    var html = "";
+    history.forEach(function(h, idx){
+      var states = digitStates(h.guess, answer);
+      var digits = "";
+      for (var i = 0; i < CODE_LEN; i++){
+        digits += '<span class="hist-digit ' + (states[i] === "out" ? "" : states[i]) + '">' + h.guess[i] + "</span>";
+      }
+      var badge = (h.strike === 0 && h.ball === 0)
+        ? '<span class="badge out">아웃</span>'
+        : '<span class="badge s">' + h.strike + 'S</span><span class="badge b">' + h.ball + "B</span>";
+      html += '<div class="hist-row"><span class="hist-try">' + (idx + 1) + '회</span><span class="hist-digits num">' + digits + "</span>" + badge + "</div>";
+    });
+    historyEl.innerHTML = html;
+  }
+  function renderKeypad(){
+    var html = "";
+    var order = ["1","2","3","4","5","6","7","8","9","0"];
+    order.forEach(function(d){
+      var dis = finished || input.indexOf(d) !== -1 || input.length >= CODE_LEN;
+      html += '<button type="button" class="key num" data-digit="' + d + '"' + (dis ? " disabled" : "") + ">" + d + "</button>";
+    });
+    html += '<button type="button" class="key util" data-action="clear"' + (finished || !input.length ? " disabled" : "") + ">지우기</button>";
+    html += '<button type="button" class="key util" data-action="back"' + (finished || !input.length ? " disabled" : "") + ">⌫ 삭제</button>";
+    keypadEl.innerHTML = html;
+  }
+  function render(){
+    renderSlots(); renderHistory(); renderKeypad();
+    submitBtn.disabled = finished || input.length !== CODE_LEN;
+    submitBtn.textContent = finished ? "게임 종료" : "확인 (" + (history.length + 1) + " / " + MAX_TRIES + "회)";
+    newRow.hidden = !(mode === "practice" && finished);
+    var daily = loadDaily();
+    if (daily && daily.streak > 0){
+      streakBadge.hidden = false;
+      streakBadge.textContent = "🔥 연속 성공 " + daily.streak + "일";
+    } else {
+      streakBadge.hidden = true;
+    }
+  }
+  function setMsg(html){ msgEl.innerHTML = html; }
+
+  function startDaily(){
+    mode = "daily";
+    $("tab-daily").setAttribute("aria-selected", "true");
+    $("tab-practice").setAttribute("aria-selected", "false");
+    panelLabel.textContent = "DAILY CODE · " + todayStr();
+    answer = dailyAnswer(todayStr());
+    input = ""; history = []; finished = false; won = false;
+    resultBox.hidden = true;
+    var daily = loadDaily();
+    if (daily && daily.date === todayStr()){
+      // 오늘 이미 완료: 기록 복원
+      history = daily.history || [];
+      finished = true; won = !!daily.success;
+      showResult();
+      setMsg("오늘의 챌린지는 완료했어요. 내일 새 문제가 나와요.");
+    } else {
+      setMsg("오늘의 코드를 <b>" + MAX_TRIES + "번</b> 안에 맞혀 보세요.");
+    }
+    render();
+  }
+  function startPractice(){
+    mode = "practice";
+    $("tab-daily").setAttribute("aria-selected", "false");
+    $("tab-practice").setAttribute("aria-selected", "true");
+    panelLabel.textContent = "PRACTICE CODE";
+    answer = pickCode(Math.random);
+    input = ""; history = []; finished = false; won = false;
+    resultBox.hidden = true;
+    setMsg("연습 모드예요. <b>" + MAX_TRIES + "번</b> 안에 맞혀 보세요.");
+    render();
+  }
+  function showResult(){
+    resultBox.hidden = false;
+    resultBox.className = "result-box" + (won ? " win" : "");
+    if (won){
+      $("result-title").textContent = "🎉 정답! " + history.length + "번 만에 성공";
+      $("result-sub").textContent = mode === "daily"
+        ? "오늘의 코드를 풀었어요. 결과 공유로 친구와 비교해 보세요."
+        : "연습 성공! 새 문제로 한 번 더 도전해 보세요.";
+    } else {
+      $("result-title").textContent = "아쉬워요, 정답은 " + answer;
+      $("result-sub").textContent = mode === "daily"
+        ? "내일 새 문제로 다시 도전해 보세요. 연습 모드로 감을 익힐 수 있어요."
+        : "새 문제로 다시 도전해 보세요.";
+    }
+  }
+  function finish(success){
+    finished = true; won = success;
+    showResult();
+    if (mode === "daily"){
+      var prev = loadDaily();
+      var streak = nextStreak(prev, success, todayStr(), yesterdayStr());
+      saveDaily({
+        date: todayStr(),
+        success: success,
+        tries: history.length,
+        history: history,
+        streak: streak,
+        lastSuccessDate: success ? todayStr() : (prev ? prev.lastSuccessDate : null)
+      });
+      setMsg(success ? "오늘의 챌린지 성공!" : "오늘의 챌린지는 여기까지예요.");
+    } else {
+      setMsg(success ? "정답을 맞혔어요!" : "기회를 다 썼어요.");
+    }
+    render();
+  }
+  function submit(){
+    if (finished || input.length !== CODE_LEN) return;
+    var r = judge(input, answer);
+    history.push({ guess: input, strike: r.strike, ball: r.ball });
+    input = "";
+    if (r.strike === CODE_LEN){ finish(true); return; }
+    if (history.length >= MAX_TRIES){ finish(false); return; }
+    setMsg("<b>" + r.strike + "스트라이크 " + r.ball + "볼</b> · 남은 기회 " + (MAX_TRIES - history.length) + "번");
+    render();
+  }
+
+  keypadEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn || btn.disabled) return;
+    if (btn.dataset.digit){
+      if (input.length < CODE_LEN && input.indexOf(btn.dataset.digit) === -1) input += btn.dataset.digit;
+    } else if (btn.dataset.action === "back"){
+      input = input.slice(0, -1);
+    } else if (btn.dataset.action === "clear"){
+      input = "";
+    }
+    render();
+  });
+  submitBtn.addEventListener("click", submit);
+  document.addEventListener("keydown", function(e){
+    if (finished) return;
+    if (/^[0-9]$/.test(e.key)){
+      if (input.length < CODE_LEN && input.indexOf(e.key) === -1){ input += e.key; render(); }
+    } else if (e.key === "Backspace"){ input = input.slice(0, -1); render(); }
+    else if (e.key === "Enter"){ submit(); }
+  });
+  $("tab-daily").addEventListener("click", startDaily);
+  $("tab-practice").addEventListener("click", startPractice);
+  $("new-btn").addEventListener("click", startPractice);
+
+  function resultText(){
+    var url = "https://lsh0575.github.io/number-code/";
+    var grid = history.map(function(h){
+      return digitStates(h.guess, answer).map(function(s){
+        return s === "strike" ? "🟩" : s === "ball" ? "🟨" : "⬜";
+      }).join("");
+    }).join("\n");
+    var head = mode === "daily"
+      ? "숫자 코드 추리 데일리 " + todayStr() + " " + (won ? history.length + "/" + MAX_TRIES + " 성공!" : "실패…")
+      : "숫자 코드 추리 연습 " + (won ? history.length + "/" + MAX_TRIES + " 성공!" : "실패…");
+    return head + (grid ? "\n" + grid : "") + "\n너는 몇 번 만에 맞힐래? " + url;
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); resolve(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  shareBtn.addEventListener("click", function(){
+    var text = resultText();
+    if (navigator.share){
+      navigator.share({ title: "숫자 코드 추리 게임", text: text }).catch(function(){});
+    } else {
+      copyText(text).then(function(){
+        shareMsg.textContent = "결과가 복사됐어요. 붙여넣어 공유하세요.";
+      }).catch(function(){ shareMsg.textContent = text; });
+    }
+  });
+
+  startDaily();
+})();
+</script>
+</body>
+</html>
