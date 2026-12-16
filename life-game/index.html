@@ -56,7 +56,7 @@
           "name": "한 판에 얼마나 걸리나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "20세부터 60세까지 40년을 진행합니다. 매년 선택 한 번이면 되기 때문에 보통 3~5분이면 끝나고, '5년 빠르게' 버튼을 쓰면 더 짧아집니다. 진행 상태가 브라우저에 저장돼 중간에 닫았다가 이어서 할 수도 있습니다."
+            "text": "20세부터 60세까지 40년을 진행합니다. 매년 선택 한 번이면 되기 때문에 보통 3~6분이면 끝나고, '5년 빠르게' 버튼을 쓰면 더 짧아집니다. 진행 상태가 브라우저에 저장돼 중간에 닫았다가 이어서 할 수도 있습니다."
           }
         },
         {
@@ -64,7 +64,7 @@
           "name": "자산은 어떻게 계산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매년 연봉의 88%를 실수령으로 보고 생활비를 빼서 자산에 더합니다. 생활비는 나이, 결혼 여부, 아이 수에 따라 늘어나고 물가 상승도 반영됩니다. 자산에는 연 2% 수익이, 빚에는 7% 이자가 붙는 게임 속 단순 계산입니다."
+            "text": "매년 연봉의 88%를 실수령으로 보고 생활비를 빼서 자산에 더합니다. 생활비는 나이, 결혼 여부, 아이 수에 따라 늘어나고 물가 상승도 반영됩니다. 자산 수익률은 선택한 투자 포트폴리오(안전형·균형형·공격형)에 따라 매년 달라지고, 빚에는 7% 이자가 붙는 게임 속 단순 계산입니다."
           }
         },
         {
@@ -72,7 +72,7 @@
           "name": "엔딩은 몇 가지인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "최종 자산과 행복·건강·관계 수치에 따라 파이어족 달성, 청약 당첨자, 소확행 마스터 등 14가지 엔딩 칭호와 S~D 등급이 정해집니다. 같은 출발이라도 선택과 운에 따라 엔딩이 달라집니다."
+            "text": "최종 자산과 행복·건강·관계 수치에 따라 파이어족 달성, 청약 당첨자, 소확행 마스터 등 18가지 엔딩 칭호와 S~D 등급이 정해집니다. 같은 출발이라도 선택과 운에 따라 엔딩이 달라집니다."
           }
         },
         {
@@ -269,6 +269,24 @@
   html[data-theme="dark"] .stat-track{background:#26303D}
   html[data-theme="dark"] .event-card{background:var(--violet-weak);border-color:#3A2E6B}
   html[data-theme="dark"] .event-card .choice{background:var(--surface)}
+
+  /* life-game v2 */
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{font-size:11.5px;font-weight:800;color:var(--sub);background:var(--surface2,#F7F8FA);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .decade-banner{background:linear-gradient(90deg,#3182F6,#7C5CFC);color:#fff;font-weight:800;font-size:14px;border-radius:14px;padding:13px 16px;margin:0 0 12px;line-height:1.5;animation:flipin .5s ease both}
+  .offer-box{display:flex;align-items:stretch;gap:8px;margin-bottom:12px}
+  .offer-col{flex:1;background:var(--surface,#fff);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center;min-width:0}
+  .offer-col.hot{border-color:#7C5CFC;background:var(--violet-weak,#EFEAFF)}
+  .offer-col .o-lab{font-size:11px;font-weight:800;color:var(--sub2)}
+  .offer-col .o-val{font-size:15px;font-weight:900;margin:3px 0 2px;word-break:keep-all}
+  .offer-col .o-sub{font-size:11.5px;color:var(--sub);font-weight:700;line-height:1.5}
+  .offer-vs{align-self:center;font-size:11px;font-weight:900;color:var(--violet,#7C5CFC)}
+  .chart-bar.peak{background:linear-gradient(180deg,#F5B84C,#E8930C)}
+  .chart-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--sub2);font-weight:700;margin:-6px 0 12px}
+  #e-grade{font-size:15px}
+  html[data-theme="dark"] .chip{background:var(--surface2)}
+  html[data-theme="dark"] .offer-col{background:var(--surface)}
+  html[data-theme="dark"] .offer-col.hot{background:var(--violet-weak)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
@@ -277,7 +295,7 @@
 <div class="theme-row"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙 다크</button></div>
 <nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a><a href="../number-code/">숫자 코드 추리</a><a href="../memory-test/">기억력 테스트</a><a href="../personality-test/">성격 유형 테스트</a><a href="../daily-fortune/">오늘의 운세</a><a href="./" aria-current="page">랜덤 인생 게임</a></div></nav>
   <header class="hero">
-    <span class="tagline"><i></i>무료 웹게임 · 한 판 3~5분</span>
+    <span class="tagline"><i></i>무료 웹게임 · 한 판 3~6분</span>
     <h1>랜덤 인생 게임</h1>
     <p class="lead">집안·재능·학력·성향까지 랜덤으로 뽑고, 20세부터 60세 은퇴까지 한국 생활 밀착 사건들을 선택하며 살아보는 인생 시뮬레이션입니다. 전세·청약·연말정산·치킨값까지, 당신의 인생은 어떻게 흘러갈까요?</p>
   </header>
@@ -302,12 +320,15 @@
     </div>
     <p class="body" id="p-job" style="text-align:center;font-weight:800;color:var(--text);margin-bottom:10px"></p>
     <div class="progress-wrap"><div class="progress-bar" id="life-progress"></div></div>
+    <div class="chip-row" id="profile-chips"></div>
     <div id="stat-bars"></div>
     <p class="game-msg" id="last-result" role="status" style="text-align:left;font-size:13px;color:var(--sub);font-weight:700;min-height:20px"></p>
+    <p class="decade-banner" id="decade-banner" hidden></p>
     <div class="event-card">
       <p class="q-count">올해의 사건</p>
       <p class="q-text" id="ev-title"></p>
       <p class="body" id="ev-text"></p>
+      <div class="offer-box" id="offer-box" hidden></div>
       <div id="ev-choices"></div>
     </div>
     <div class="btn-row">
@@ -336,6 +357,7 @@
   <section class="card" id="ledger-card" aria-label="연도별 정산표" hidden>
     <h2>📊 인생 가계부 (단위: 만 원)</h2>
     <div class="asset-chart" id="asset-chart" aria-hidden="true"></div>
+    <div class="chart-labels" id="chart-labels"></div>
     <div class="table-wrap">
       <table class="ledger">
         <thead><tr><th>나이</th><th>연봉</th><th>생활비</th><th>저축</th><th>자산</th></tr></thead>
@@ -349,12 +371,12 @@
 
   <section class="card" aria-labelledby="how-title">
     <h2 id="how-title">게임 방법</h2>
-    <p class="body">먼저 <b>집안 형편·재능·학력·성향(테토/에겐)·퍼스널컬러·사주 오행</b>을 랜덤으로 뽑습니다. 마음에 안 들면 한 번만 다시 뽑을 수 있어요. 첫 직업과 연봉도 학력에 따라 랜덤으로 정해집니다.</p>
-    <p class="body">20세부터 매년 <b>사건 카드</b>가 한 장씩 나옵니다. 전세 재계약, 청약 당첨, 연말정산, 치킨값 인상처럼 한국 생활에서 마주치는 선택들이에요. 선택에 따라 자산·행복·건강·관계가 바뀌고, 확률 이벤트는 운에 따라 결과가 갈립니다.</p>
-    <p class="body">매년 연봉에서 생활비를 뺀 금액이 자산에 쌓이고, 인생 가계부 표와 그래프로 확인할 수 있습니다. 60세가 되면 최종 자산과 행복 등으로 <b>엔딩 칭호와 등급</b>이 정해져요. 빨리 끝내고 싶으면 '5년 빠르게' 버튼을 쓰세요.</p>
+    <p class="body">먼저 <b>집안 형편·재능·학력·성향(테토/에겐)·퍼스널컬러·사주 오행</b>을 랜덤으로 뽑습니다. 마음에 안 들면 다섯 번까지 다시 뽑을 수 있어요. 첫 직업과 연봉도 학력에 따라 랜덤으로 정해집니다.</p>
+    <p class="body">20세부터 매년 <b>사건 카드</b>가 한 장씩 나옵니다. 20대 취업·자취부터 30대 결혼·청약, 40대 학원비·승진 경쟁, 50대 명예퇴직·노후 준비까지 나이대별 사건 135종이 준비돼 있고, 한 판 안에서 같은 사건은 반복되지 않아요. 선택은 투자·건강·인맥·커리어 성향으로 쌓여 이후 사건과 확률에 영향을 주고, 몇 년 뒤 결과로 돌아오는 연쇄 사건도 있습니다.</p>
+    <p class="body">직급(사원→부장)과 승진 심사, 연봉·안정성을 비교하는 이직 제안, 창업·프리랜서 전환, 주거 단계(자취→전세→내 집), 자동차, 투자 포트폴리오까지 인생의 굵직한 선택이 들어 있어요. 매년 연봉에서 생활비를 뺀 금액이 자산에 쌓이고, 60세가 되면 <b>엔딩 칭호 18종과 등급</b>이 정해져요. 빨리 끝내고 싶으면 '5년 빠르게' 버튼을 쓰세요.</p>
   </section>
 
-<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>출발 조건은 어떻게 정해지나요?</summary><p class="ans">집안 형편, 재능, 학력, 성향, 퍼스널컬러, 사주 오행을 모두 무작위로 뽑습니다. 학력에 따라 배정될 수 있는 직업이 달라지고, 재능은 연봉 성장률이나 건강·행복·관계 변화에 영향을 줍니다. 다시 뽑기는 한 판에 다섯 번까지 가능합니다.</p></details><details><summary>한 판에 얼마나 걸리나요?</summary><p class="ans">20세부터 60세까지 40년을 진행합니다. 매년 선택 한 번이면 되기 때문에 보통 3~5분이면 끝나고, '5년 빠르게' 버튼을 쓰면 더 짧아집니다. 진행 상태가 브라우저에 저장돼 중간에 닫았다가 이어서 할 수도 있습니다.</p></details><details><summary>자산은 어떻게 계산되나요?</summary><p class="ans">매년 연봉의 88%를 실수령으로 보고 생활비를 빼서 자산에 더합니다. 생활비는 나이, 결혼 여부, 아이 수에 따라 늘어나고 물가 상승도 반영됩니다. 자산에는 연 2% 수익이, 빚에는 7% 이자가 붙는 게임 속 단순 계산입니다.</p></details><details><summary>엔딩은 몇 가지인가요?</summary><p class="ans">최종 자산과 행복·건강·관계 수치에 따라 파이어족 달성, 청약 당첨자, 소확행 마스터 등 14가지 엔딩 칭호와 S~D 등급이 정해집니다. 같은 출발이라도 선택과 운에 따라 엔딩이 달라집니다.</p></details><details><summary>실제 인생이나 투자에 참고할 수 있나요?</summary><p class="ans">아니요. 이 게임의 연봉, 생활비, 확률은 재미를 위해 만든 수치로 실제 통계와 다릅니다. 투자나 진로 결정의 근거로 사용하지 마세요.</p></details></section>
+<section class="card" aria-labelledby="faq-title"><h2 id="faq-title">자주 묻는 질문</h2><details><summary>출발 조건은 어떻게 정해지나요?</summary><p class="ans">집안 형편, 재능, 학력, 성향, 퍼스널컬러, 사주 오행을 모두 무작위로 뽑습니다. 학력에 따라 배정될 수 있는 직업이 달라지고, 재능은 연봉 성장률이나 건강·행복·관계 변화에 영향을 줍니다. 다시 뽑기는 한 판에 다섯 번까지 가능합니다.</p></details><details><summary>한 판에 얼마나 걸리나요?</summary><p class="ans">20세부터 60세까지 40년을 진행합니다. 매년 선택 한 번이면 되기 때문에 보통 3~6분이면 끝나고, '5년 빠르게' 버튼을 쓰면 더 짧아집니다. 진행 상태가 브라우저에 저장돼 중간에 닫았다가 이어서 할 수도 있습니다.</p></details><details><summary>자산은 어떻게 계산되나요?</summary><p class="ans">매년 연봉의 88%를 실수령으로 보고 생활비를 빼서 자산에 더합니다. 생활비는 나이, 결혼 여부, 아이 수에 따라 늘어나고 물가 상승도 반영됩니다. 자산 수익률은 선택한 투자 포트폴리오(안전형·균형형·공격형)에 따라 매년 달라지고, 빚에는 7% 이자가 붙는 게임 속 단순 계산입니다.</p></details><details><summary>엔딩은 몇 가지인가요?</summary><p class="ans">최종 자산과 행복·건강·관계 수치에 따라 파이어족 달성, 청약 당첨자, 소확행 마스터 등 18가지 엔딩 칭호와 S~D 등급이 정해집니다. 같은 출발이라도 선택과 운에 따라 엔딩이 달라집니다.</p></details><details><summary>실제 인생이나 투자에 참고할 수 있나요?</summary><p class="ans">아니요. 이 게임의 연봉, 생활비, 확률은 재미를 위해 만든 수치로 실제 통계와 다릅니다. 투자나 진로 결정의 근거로 사용하지 마세요.</p></details></section>
   <div class="ad-slot" aria-hidden="true"></div>
   <section class="card cta" aria-labelledby="cta-title">
     <h2 id="cta-title">다른 테스트도 해 보세요</h2>
@@ -386,7 +408,7 @@
     {name:"공부 머리",emoji:"📚",desc:"연봉 성장률 +1%p"},
     {name:"운동 신경",emoji:"🏃",desc:"건강이 잘 안 떨어짐"},
     {name:"예술 감각",emoji:"🎨",desc:"행복이 잘 오름"},
-    {name:"사교성 만렙",emoji:"🤝",desc:"관계 수치가 잘 오름"},
+    {name:"사교성 만렙",emoji:"🤝",desc:"관계·인맥이 잘 오름"},
     {name:"타고난 운",emoji:"🍀",desc:"확률 이벤트에 강함"}
   ];
   var EDUS=[
@@ -402,162 +424,500 @@
   ];
   var COLORS=["봄 웜톤","여름 쿨톤","가을 웜톤","겨울 쿨톤"];
   var SAJU=["목(木) 기운","화(火) 기운","토(土) 기운","금(金) 기운","수(水) 기운"];
-  /* 직업: 연봉(만원), 성장률, 안정성(0~1), 최소 학력(0~3) */
+  var RANKS=["사원","대리","과장","차장","부장"];
+  var HOUSING=["자취방","전세집","내 집","내 집(대출 청산)"];
+  /* 직업: 연봉(만원), 성장률, 안정성, 최소학력, track: corp=직급제/free=프리·자영업 */
   var JOBS=[
-    {name:"편의점 점장",salary:3000,growth:.03,stab:.6,edu:0},
-    {name:"배달 라이더",salary:3600,growth:.01,stab:.35,edu:0},
-    {name:"카페 바리스타",salary:2800,growth:.03,stab:.5,edu:0},
-    {name:"생산직 기술자",salary:3800,growth:.035,stab:.75,edu:0},
-    {name:"미용 디자이너",salary:3200,growth:.04,stab:.5,edu:1},
-    {name:"간호조무사",salary:3300,growth:.03,stab:.85,edu:1},
-    {name:"전기 기술자",salary:4200,growth:.04,stab:.8,edu:1},
-    {name:"유치원 교사",salary:3100,growth:.03,stab:.8,edu:1},
-    {name:"중소기업 사무원",salary:3400,growth:.04,stab:.65,edu:2},
-    {name:"공무원 9급",salary:3200,growth:.035,stab:.98,edu:2},
-    {name:"초등 교사",salary:3800,growth:.04,stab:.95,edu:2},
-    {name:"은행원",salary:5200,growth:.045,stab:.85,edu:2},
-    {name:"개발자",salary:4800,growth:.07,stab:.6,edu:2},
-    {name:"마케터",salary:4000,growth:.055,stab:.55,edu:2},
-    {name:"영업 사원",salary:4300,growth:.05,stab:.45,edu:2},
-    {name:"디자이너",salary:3900,growth:.05,stab:.55,edu:2},
-    {name:"영상 편집자",salary:3700,growth:.055,stab:.45,edu:2},
-    {name:"간호사",salary:4500,growth:.04,stab:.9,edu:2},
-    {name:"대기업 사원",salary:5600,growth:.05,stab:.8,edu:2},
-    {name:"약사",salary:7500,growth:.03,stab:.92,edu:3},
-    {name:"변호사",salary:8000,growth:.06,stab:.7,edu:3},
-    {name:"의사",salary:11000,growth:.05,stab:.9,edu:3},
-    {name:"교수",salary:6500,growth:.035,stab:.9,edu:3},
-    {name:"데이터 과학자",salary:6800,growth:.07,stab:.65,edu:3}
+    {name:"편의점 점장",salary:3000,growth:.03,stab:.6,edu:0,track:"corp"},
+    {name:"배달 라이더",salary:3600,growth:.01,stab:.35,edu:0,track:"free"},
+    {name:"카페 바리스타",salary:2800,growth:.03,stab:.5,edu:0,track:"corp"},
+    {name:"생산직 기술자",salary:3800,growth:.035,stab:.75,edu:0,track:"corp"},
+    {name:"미용 디자이너",salary:3200,growth:.04,stab:.5,edu:1,track:"free"},
+    {name:"간호조무사",salary:3300,growth:.03,stab:.85,edu:1,track:"corp"},
+    {name:"전기 기술자",salary:4200,growth:.04,stab:.8,edu:1,track:"corp"},
+    {name:"유치원 교사",salary:3100,growth:.03,stab:.8,edu:1,track:"corp"},
+    {name:"중소기업 사무원",salary:3400,growth:.04,stab:.65,edu:2,track:"corp"},
+    {name:"공무원 9급",salary:3200,growth:.035,stab:.98,edu:2,track:"corp"},
+    {name:"초등 교사",salary:3800,growth:.04,stab:.95,edu:2,track:"corp"},
+    {name:"은행원",salary:5200,growth:.045,stab:.85,edu:2,track:"corp"},
+    {name:"개발자",salary:4800,growth:.07,stab:.6,edu:2,track:"corp"},
+    {name:"마케터",salary:4000,growth:.055,stab:.55,edu:2,track:"corp"},
+    {name:"영업 사원",salary:4300,growth:.05,stab:.45,edu:2,track:"corp"},
+    {name:"디자이너",salary:3900,growth:.05,stab:.55,edu:2,track:"corp"},
+    {name:"영상 편집자",salary:3700,growth:.055,stab:.45,edu:2,track:"free"},
+    {name:"간호사",salary:4500,growth:.04,stab:.9,edu:2,track:"corp"},
+    {name:"대기업 사원",salary:5600,growth:.05,stab:.8,edu:2,track:"corp"},
+    {name:"약사",salary:7500,growth:.03,stab:.92,edu:3,track:"free"},
+    {name:"변호사",salary:8000,growth:.06,stab:.7,edu:3,track:"corp"},
+    {name:"의사",salary:11000,growth:.05,stab:.9,edu:3,track:"corp"},
+    {name:"교수",salary:6500,growth:.035,stab:.9,edu:3,track:"corp"},
+    {name:"데이터 과학자",salary:6800,growth:.07,stab:.65,edu:3,track:"corp"},
+    {name:"프리랜서",salary:4200,growth:.05,stab:.4,edu:1,track:"free",special:true},
+    {name:"자영업 사장",salary:5000,growth:.04,stab:.35,edu:0,track:"free",special:true},
+    {name:"크리에이터",salary:4500,growth:.06,stab:.3,edu:0,track:"free",special:true}
   ];
-  /* 사건 카드: 한국 생활 밀착 + 밈 요소 */
   function C(label,fx,extra){var o={label:label,fx:fx||{}};if(extra)for(var k in extra)o[k]=extra[k];return o;}
+  function E(id,emoji,title,min,max,cond,tags,text,choices,type){return{id:id,emoji:emoji,title:title,min:min,max:max,cond:cond,tags:tags,text:text,choices:choices,type:type||null};}
   var EVENTS=[
-    {id:"jeonse",emoji:"🏠",title:"전세 계약 만료",min:24,max:45,cond:"any",text:"집주인이 보증금을 5천만 원 올려달래요. 전세자금대출 이자도 만만치 않은데…",choices:[
-      C("대출 받아서 재계약",{assets:-600,happy:-4}),
-      C("월세로 이사 간다",{assets:800,happy:-2,health:-2}),
-      C("부모님 집으로 컴백",{assets:1500,happy:-6,relation:4})]},
-    {id:"cheongyak",emoji:"🎉",title:"청약 당첨?!",min:27,max:50,cond:"any",text:"몇 년째 넣던 청약, 드디어 당첨 문자가 왔어요! 계약금부터 중도금까지 돈이 필요해요.",choices:[
-      C("영끌해서 계약한다",{assets:-8000,happy:14,health:-4},{chance:{p:.75,ok:{assets:15000,happy:8},fail:{assets:-6000,happy:-8},okText:"집값이 올라 자산이 크게 늘었어요!",failText:"집값이 떨어져 속이 쓰려요…"}}),
-      C("포기하고 저축 계속",{happy:-5,assets:500})]},
-    {id:"tax",emoji:"🧾",title:"연말정산 시즌",min:21,max:59,cond:"any",text:"13월의 월급이냐, 세금 폭탄이냐. 공제 항목을 얼마나 챙겼을까요?",choices:[
-      C("꼼꼼히 챙긴 덕에 환급!",{assets:180,happy:6}),
-      C("귀찮아서 대충 했더니 추가 납부",{assets:-220,happy:-5}),
-      C("세무사 친구에게 SOS",{assets:120,relation:3})]},
-    {id:"chicken",emoji:"🍗",title:"치킨값이 또 올랐다",min:20,max:59,cond:"any",text:"치킨 한 마리가 3만 원을 넘었어요. 오늘 저녁, 시킬까요 말까요?",choices:[
-      C("그래도 치킨은 못 참지",{assets:-6,happy:7,health:-2}),
-      C("집밥으로 절약",{assets:30,happy:-2,health:3}),
-      C("친구들이랑 나눠 먹기",{assets:-3,happy:6,relation:5})]},
-    {id:"stock",emoji:"📈",title:"주식·코인 붐",min:22,max:55,cond:"any",text:"주변에서 다들 돈 벌었다는 소식이 들려요. 여윳돈을 넣어볼까요?",choices:[
-      C("과감하게 투자",{health:-3},{chance:{p:.45,ok:{assets:3500,happy:10},fail:{assets:-2800,happy:-9},okText:"대박! 수익 인증 각이에요.",failText:"물렸어요… 존버의 시작."}}),
-      C("적금만 고집",{assets:300,happy:2}),
-      C("소액만 재미로",{},{chance:{p:.5,ok:{assets:600,happy:6},fail:{assets:-400,happy:-3},okText:"소소하게 벌었어요.",failText:"소소하게 잃었어요."}})]},
-    {id:"sidejob",emoji:"💻",title:"부업 제안",min:23,max:50,cond:"any",text:"퇴근 후 부업으로 월 50만 원을 벌 수 있대요. 대신 저녁 시간이 사라져요.",choices:[
-      C("부업 시작!",{assets:600,happy:-3,health:-5,relation:-3}),
-      C("워라밸이 소중해",{happy:6,health:4})]},
-    {id:"jobchange",emoji:"💼",title:"이직 제안",min:24,max:52,cond:"any",text:"헤드헌터에게서 연봉 인상 이직 제안이 왔어요. 새 환경 적응이 관건이에요.",choices:[
-      C("이직한다",{happy:3,health:-3},{jobChange:true,chance:{p:.7,ok:{salaryMul:1.18,happy:6},fail:{salaryMul:1.02,happy:-6},okText:"연봉 점프 성공!",failText:"생각보다 별로인 회사였어요…"}}),
-      C("지금 회사에 남는다",{happy:2,relation:3})]},
-    {id:"promotion",emoji:"🏆",title:"승진 심사",min:26,max:55,cond:"any",text:"올해 승진 심사 대상에 올랐어요. 결과가 인생을 바꿀지도 몰라요.",choices:[
-      C("결과를 기다린다",{},{chance:{p:.55,ok:{salaryMul:1.12,happy:9,relation:3},fail:{happy:-6},okText:"승진 성공! 연봉이 올랐어요.",failText:"아쉽게도 다음 기회에…"}}),
-      C("승진보다 정시 퇴근",{happy:5,health:3})]},
-    {id:"layoff",emoji:"😰",title:"회사 위기",min:25,max:57,cond:"any",text:"회사가 어려워 구조조정 이야기가 나와요. 버틸까요, 떠날까요?",choices:[
-      C("끝까지 버틴다",{health:-4,happy:-4},{chance:{p:.5,ok:{salaryMul:1.05,happy:5},fail:{assets:-1500,happy:-10},okText:"회사가 살아났어요!",failText:"결국 권고사직… 재취업까지 시간이 걸렸어요."}}),
-      C("먼저 이직 준비",{happy:-2},{chance:{p:.65,ok:{salaryMul:1.08,happy:5},fail:{assets:-800,happy:-6},okText:"좋은 곳으로 옮겼어요.",failText:"이직이 쉽지 않네요."}})]},
-    {id:"love",emoji:"💗",title:"소개팅 제안",min:20,max:42,cond:"single",text:"친구가 괜찮은 사람을 소개해준대요. 나가볼까요?",choices:[
-      C("나가본다",{assets:-20},{chance:{p:.55,ok:{happy:11,relation:8},fail:{happy:-4},okText:"대화가 너무 잘 통해요!",failText:"어색한 침묵만 흐르다 왔어요."},marryChance:.35}),
-      C("혼자가 편해",{happy:4,health:2})]},
-    {id:"marry",emoji:"💍",title:"결혼 이야기",min:26,max:45,cond:"single",text:"오래 만난 사람과 결혼 이야기가 오가요. 결혼식 비용이 만만치 않아요.",choices:[
-      C("결혼한다!",{assets:-4000,happy:15,relation:10},{marry:true}),
-      C("조금 더 미룬다",{happy:-3,assets:500})]},
-    {id:"kid",emoji:"👶",title:"아이 계획",min:28,max:44,cond:"married",text:"아이를 가질지 고민되는 시기예요. 학원비까지 생각하면 머리가 아파요.",choices:[
-      C("아이를 갖는다",{assets:-1200,happy:13,health:-5,relation:6},{kid:true}),
-      C("둘만의 시간을 즐긴다",{happy:7,assets:800})]},
-    {id:"parents",emoji:"👨‍👩‍👧",title:"부모님 용돈",min:24,max:59,cond:"any",text:"명절이 다가와요. 부모님 용돈을 얼마나 드릴까요?",choices:[
-      C("넉넉히 드린다",{assets:-200,happy:6,relation:8}),
-      C("형편껏 드린다",{assets:-60,happy:3,relation:4}),
-      C("올해는 패스…",{happy:-5,relation:-6})]},
-    {id:"gyeongjosa",emoji:"✉️",title:"경조사비 폭탄",min:25,max:50,cond:"any",text:"이번 달 결혼식만 세 개예요. 축의금이 줄줄 새요.",choices:[
-      C("다 참석해서 축하",{assets:-45,happy:4,relation:9}),
-      C("축의금만 보낸다",{assets:-30,relation:2}),
-      C("모른 척한다",{relation:-8,happy:-3})]},
-    {id:"health",emoji:"🏥",title:"건강검진 결과",min:30,max:59,cond:"any",text:"건강검진에서 수치가 살짝 안 좋게 나왔어요. 관리가 필요해요.",choices:[
-      C("PT 끊고 운동 시작",{assets:-240,health:12,happy:4}),
-      C("식단만 조절",{health:6,happy:-2}),
-      C("괜찮겠지 하고 넘긴다",{health:-9,happy:2})]},
-    {id:"saju",emoji:"🔮",title:"사주 보러 갈까?",min:20,max:59,cond:"any",text:"요즘 일이 안 풀려서 사주라도 보고 싶어요. 올해 운이 좋대요, 나쁘대요?",choices:[
-      C("사주 보고 위로받기",{assets:-10,happy:6}),
-      C("운세 앱으로 가볍게",{happy:3}),
-      C("운명은 내가 만든다",{happy:4,health:2})]},
-    {id:"color",emoji:"🎨",title:"퍼스널컬러 진단",min:20,max:45,cond:"any",text:"퍼스널컬러 진단을 받아볼 기회가 생겼어요. 옷장 대격변이 예고돼요.",choices:[
-      C("진단받고 옷장 리셋",{assets:-80,happy:8,relation:4}),
-      C("유튜브로 자가진단",{happy:4})]},
-    {id:"tetoegen",emoji:"😎",title:"테토/에겐 논쟁",min:20,max:40,cond:"any",text:"친구들 사이에서 테토냐 에겐이냐로 한창이에요. 당신은 어느 쪽?",choices:[
-      C("테토력 폭발, 주도한다",{relation:5,happy:5,health:-2}),
-      C("에겐력으로 공감한다",{relation:7,happy:5}),
-      C("반반이라 우긴다",{relation:4,happy:6})]},
-    {id:"cert",emoji:"📜",title:"자격증 공부",min:21,max:48,cond:"any",text:"자격증을 따면 연봉 협상에 유리하대요. 6개월 공부가 필요해요.",choices:[
-      C("도전한다",{assets:-120,health:-4},{chance:{p:.65,ok:{salaryMul:1.09,happy:8},fail:{happy:-5},okText:"합격! 연봉 협상에 성공했어요.",failText:"아깝게 떨어졌어요…"}}),
-      C("주말은 쉬어야지",{happy:6,health:4})]},
-    {id:"business",emoji:"🍗",title:"치킨집 창업 꿈",min:28,max:55,cond:"any",text:"퇴사하고 치킨집을 차릴까 고민돼요. 자영업은 전쟁이라는데…",choices:[
-      C("창업 도전!",{assets:-6000,health:-6},{chance:{p:.35,ok:{assets:12000,happy:12,salaryMul:1.3},fail:{assets:-7000,happy:-12},okText:"동네 맛집으로 대박 났어요!",failText:"1년 만에 폐업… 뼈아픈 경험."}}),
-      C("월급쟁이가 최고",{happy:3,assets:400})]},
-    {id:"lotto",emoji:"🎰",title:"로또 한 장",min:20,max:59,cond:"any",text:"꿈자리가 뒤숭숭해요. 로또 한 장 사볼까요?",choices:[
-      C("자동으로 한 장",{assets:-1},{chance:{p:.02,ok:{assets:30000,happy:20},fail:{happy:-1},okText:"2등 당첨!! 인생 역전이에요!",failText:"역시 꽝. 꿈은 꿈이었어요."}}),
-      C("안 사는 게 버는 거",{happy:2})]},
-    {id:"delivery",emoji:"🛵",title:"배달비 인상",min:20,max:59,cond:"any",text:"배달비가 또 올랐어요. 배달 앱을 지울까요?",choices:[
-      C("앱 삭제, 집밥 모드",{assets:240,health:5,happy:-3}),
-      C("배달은 못 끊어",{assets:-300,happy:7,health:-3})]},
-    {id:"overtime",emoji:"🌙",title:"야근 시즌",min:22,max:55,cond:"any",text:"프로젝트 마감이 코앞이라 야근이 이어져요. 수당은 짭짤해요.",choices:[
-      C("야근 수당 챙긴다",{assets:350,health:-7,happy:-4,relation:-3}),
-      C("칼퇴 사수",{happy:6,health:4,relation:2})]},
-    {id:"travel",emoji:"✈️",title:"해외여행 제안",min:21,max:59,cond:"any",text:"친구들이 해외여행을 가자고 해요. 경비가 꽤 들어요.",choices:[
-      C("떠난다!",{assets:-350,happy:13,relation:7,health:3}),
-      C("국내 여행으로 대체",{assets:-90,happy:8,relation:4}),
-      C("돈 아껴서 저축",{assets:350,happy:-4})]},
-    {id:"car",emoji:"🚗",title:"자동차 구매",min:25,max:55,cond:"any",text:"출퇴근이 너무 힘들어요. 차를 살까요, 대중교통을 버틸까요?",choices:[
-      C("차 산다",{assets:-2500,happy:9,health:2}),
-      C("중고차로 타협",{assets:-900,happy:6}),
-      C("대중교통 유지",{assets:600,health:3,happy:-2})]},
-    {id:"academy",emoji:"🎒",title:"아이 학원비",min:32,max:55,cond:"kids",text:"아이 학원비가 매달 부담이에요. 어디까지 보내야 할까요?",choices:[
-      C("인기 학원 등록",{assets:-900,happy:3,relation:4,health:-3}),
-      C("꼭 필요한 것만",{assets:-300,happy:5,relation:5}),
-      C("놀면서 크는 게 최고",{happy:8,relation:6,assets:200})]},
-    {id:"friendloan",emoji:"🤔",title:"친구의 돈 부탁",min:24,max:55,cond:"any",text:"친한 친구가 급하다며 돈을 빌려달래요. 빌려주면 못 받을 수도 있어요.",choices:[
-      C("빌려준다",{relation:4},{chance:{p:.6,ok:{assets:100,relation:6,happy:4},fail:{assets:-1000,relation:-10,happy:-8},okText:"이자까지 얹어 갚았어요!",failText:"연락이 끊겼어요…"}}),
-      C("정중히 거절",{relation:-4,happy:2})]},
-    {id:"hobby",emoji:"🎸",title:"새 취미 발견",min:20,max:59,cond:"any",text:"요즘 핫한 취미에 빠졌어요. 장비값이 만만치 않아요.",choices:[
-      C("장비 풀세트 구매",{assets:-200,happy:11,relation:4}),
-      C("중고로 가볍게 시작",{assets:-60,happy:8,relation:3}),
-      C("구경만 한다",{happy:2})]},
-    {id:"rent",emoji:"🏙️",title:"월세 인상 통보",min:22,max:45,cond:"any",text:"월세를 올려달라는 통보를 받았어요. 이사 비용도 만만치 않아요.",choices:[
-      C("인상 수용",{assets:-360,happy:-4}),
-      C("더 싼 동네로 이사",{assets:-150,happy:-2,health:-3,relation:-2}),
-      C("협상 시도",{},{chance:{p:.5,ok:{happy:6,assets:100},fail:{assets:-360,happy:-5},okText:"협상 성공! 동결했어요.",failText:"협상 실패… 결국 올랐어요."}})]},
-    {id:"bonus",emoji:"💸",title:"성과급 시즌",min:23,max:58,cond:"any",text:"올해 회사 실적이 좋았대요. 성과급이 나올까요?",choices:[
-      C("기대하며 기다린다",{},{chance:{p:.6,ok:{assets:900,happy:10},fail:{happy:-5},okText:"성과급 대박!",failText:"성과급은 없었어요…"}}),
-      C("기대 안 하면 편해",{happy:3})]},
-    {id:"burnout",emoji:"🫠",title:"번아웃이 왔어요",min:25,max:55,cond:"any",text:"아무것도 하기 싫은 번아웃이 찾아왔어요. 어떻게 할까요?",choices:[
-      C("휴직하고 쉰다",{assets:-1200,health:14,happy:12,relation:4}),
-      C("버티면서 다닌다",{health:-10,happy:-8,assets:300}),
-      C("이직으로 환경 전환",{happy:4,health:-2},{jobChange:true,chance:{p:.6,ok:{salaryMul:1.1,happy:8},fail:{happy:-5},okText:"새 회사에서 활력을 찾았어요!",failText:"어딜 가나 비슷하네요…"}})]},
-    {id:"parentshealth",emoji:"🏥",title:"부모님 병원비",min:35,max:59,cond:"any",text:"부모님이 편찮으셔서 병원비가 필요해요.",choices:[
-      C("전부 부담한다",{assets:-1500,relation:9,happy:2,health:-3}),
-      C("형제자매와 나눈다",{assets:-600,relation:6,happy:3})]},
-    {id:"pension",emoji:"👵",title:"노후 준비 점검",min:40,max:59,cond:"any",text:"은퇴가 슬슬 보여요. 연금저축을 늘릴까요?",choices:[
-      C("연금저축 증액",{assets:800,happy:4}),
-      C("지금 즐기는 게 중요",{happy:8,assets:-400})]},
-    {id:"viral",emoji:"📱",title:"SNS 떡상?!",min:20,max:45,cond:"any",text:"올린 영상이 갑자기 조회수가 폭발했어요! 협찬 문의가 와요.",choices:[
-      C("본격적으로 키워본다",{health:-4,relation:3},{chance:{p:.3,ok:{assets:5000,happy:13},fail:{assets:-300,happy:-6},okText:"인플루언서 등극! 수입이 늘었어요.",failText:"반짝하고 식었어요…"}}),
-      C("취미로만 즐긴다",{happy:7,relation:4})]},
-    {id:"friendwedding",emoji:"💐",title:"절친의 결혼식",min:25,max:42,cond:"any",text:"절친이 결혼해요. 축의금과 뒤풀이까지, 지갑이 얇아져요.",choices:[
-      C("축의금 두둑히",{assets:-50,happy:7,relation:10}),
-      C("마음만 전한다",{assets:-10,relation:3,happy:2})]},
-    {id:"studyabroad",emoji:"🌏",title:"어학연수 기회",min:20,max:32,cond:"any",text:"해외 어학연수를 다녀올 기회가 생겼어요. 비용은 들지만 스펙이 돼요.",choices:[
-      C("다녀온다",{assets:-1500,happy:10,relation:5},{chance:{p:.7,ok:{salaryMul:1.12,happy:6},fail:{happy:-3},okText:"영어 실력이 확 늘었어요!",failText:"여행만 하다 왔어요."}}),
-      C("국내에서 공부",{assets:200,happy:2})]},
-    {id:"crypto2",emoji:"🪙",title:"코인 단톡방 초대",min:22,max:50,cond:"any",text:"'확실한 정보'라는 코인 단톡방에 초대받았어요. 수상한 냄새가 나요.",choices:[
-      C("소액만 넣어본다",{},{chance:{p:.25,ok:{assets:2000,happy:9},fail:{assets:-1200,happy:-9},okText:"운 좋게 벌었어요. 그래도 조심!",failText:"역시 사기였어요…"}}),
-      C("바로 차단",{happy:4,health:2})]}
+  /* ===== 20대 ===== */
+  E("firstjob","🎉","첫 출근의 떨림",20,23,"any",["career"],"드디어 첫 출근. 사수에게 인사하는 법부터 점심 메뉴 고르기까지 모든 게 긴장돼요.",[
+    C("열정 가득, 먼저 나서기",{happy:5,relation:6,health:-2},{stat:{career:2,network:1}}),
+    C("조용히 적응부터",{happy:3,health:2},{stat:{career:1}})]),
+  E("probation","📋","수습 평가",20,25,"any",["career"],"3개월 수습 기간이 끝나가요. 평가 결과가 정규직 전환을 좌우해요.",[
+    C("밤새워 보고서 완성",{health:-4,happy:3},{stat:{career:2},chance:{p:.7,ok:{salaryMul:1.06,happy:8},fail:{happy:-4},okText:"정규직 전환 성공!",failText:"수습이 연장됐어요…"}}),
+    C("무리하지 않고 기본만",{happy:4,health:3},{chance:{p:.55,ok:{salaryMul:1.03,happy:5},fail:{happy:-3},okText:"무난히 전환됐어요.",failText:"평가가 아쉬웠어요."}})]),
+  E("oneroom","🏠","첫 자취방 구하기",20,27,"any",["home"],"회사 근처 원룸을 구해야 해요. 보증금과 월세, 거리 중 무엇을 포기할까요?",[
+    C("회사 코앞, 비싼 월세",{assets:-600,happy:6,health:3}),
+    C("멀지만 싼 방",{assets:300,happy:-2,health:-3}),
+    C("부모님 집에서 통근",{assets:900,happy:-4,relation:4},{housing:0})]),
+  E("armyfriend","🪖","군대 간 친구 면회",20,26,"any",["people"],"친구가 군대에 가서 면회 오라고 해요. 주말이 통째로 날아가요.",[
+    C("치킨 사 들고 면회 가기",{assets:-15,happy:7,relation:9},{stat:{network:2}}),
+    C("편지만 보내기",{relation:3,happy:3}),
+    C("바빠서 못 간다고 하기",{relation:-5,happy:-2})]),
+  E("gapyear","🎒","휴학하고 떠날까?",20,26,"any",["life"],"주변에서 휴학하고 워킹홀리데이를 다녀온대요. 지금 아니면 못 할 경험일지도 몰라요.",[
+    C("워킹홀리데이 도전",{assets:-1200,happy:13,relation:6},{stat:{network:2},chance:{p:.6,ok:{salaryMul:1.08,happy:5},fail:{happy:-2},okText:"영어와 경험, 둘 다 얻었어요!",failText:"돈만 쓰고 돌아온 기분…"}}),
+    C("휴학 없이 졸업·취업 직행",{assets:600,happy:2},{stat:{career:1}})]),
+  E("mt","🍻","신입 환영 회식",20,27,"any",["people"],"신입 환영 회식에서 장기자랑을 시켜요. 분위기를 띄울까요, 조용히 있을까요?",[
+    C("장기자랑으로 존재감 폭발",{happy:8,relation:9,health:-3},{stat:{network:2}}),
+    C("적당히 어울리기",{happy:5,relation:5}),
+    C("일찍 귀가",{health:4,relation:-3})]),
+  E("firstlove","💗","소개팅 제안",20,29,"single",["love"],"친구가 괜찮은 사람을 소개해준대요. 나가볼까요?",[
+    C("나가본다",{assets:-20},{chance:{p:.55,ok:{happy:11,relation:8},fail:{happy:-4},okText:"대화가 너무 잘 통해요!",failText:"어색한 침묵만 흐르다 왔어요."},marryChance:.18}),
+    C("혼자가 편해",{happy:4,health:2})]),
+  E("datingapp","📱","데이팅 앱 유혹",20,29,"single",["love"],"데이팅 앱 광고가 자꾸 떠요. 프로필을 만들어볼까요?",[
+    C("프로필 만들고 시작",{happy:3},{chance:{p:.45,ok:{happy:10,relation:7},fail:{happy:-5},okText:"좋은 사람을 만났어요!",failText:"읽씹만 잔뜩 당했어요…"},marryChance:.15}),
+    C("앱은 안 맞아",{happy:3,health:2})]),
+  E("cert20","📜","자격증 공부",21,29,"any",["career"],"자격증을 따면 연봉 협상에 유리하대요. 6개월 공부가 필요해요.",[
+    C("도전한다",{assets:-120,health:-4},{stat:{career:2},chance:{p:.65,ok:{salaryMul:1.09,happy:8},fail:{happy:-5},okText:"합격! 연봉 협상에 성공했어요.",failText:"아깝게 떨어졌어요…"}}),
+    C("주말은 쉬어야지",{happy:6,health:4})]),
+  E("studyabroad","🌏","어학연수 기회",20,29,"any",["career"],"해외 어학연수를 다녀올 기회가 생겼어요. 비용은 들지만 스펙이 돼요.",[
+    C("다녀온다",{assets:-1500,happy:10,relation:5},{stat:{career:1,network:1},chance:{p:.7,ok:{salaryMul:1.12,happy:6},fail:{happy:-3},okText:"영어 실력이 확 늘었어요!",failText:"여행만 하다 왔어요."}}),
+    C("국내에서 공부",{assets:200,happy:2})]),
+  E("firstcard","💳","첫 신용카드",20,27,"any",["money"],"신용카드를 만들면 혜택이 쏟아진대요. 할부의 유혹이 시작돼요.",[
+    C("혜택 카드 만들고 계획 소비",{assets:100,happy:4},{stat:{frugal:2}}),
+    C("할부로 노트북·폰 풀세트",{assets:-350,happy:8},{stat:{frugal:-2},pending:{years:2,ev:"cardbill"}}),
+    C("체크카드만 쓴다",{assets:200,happy:2},{stat:{frugal:3}})]),
+  E("cardbill","🧾","할부 청구서 폭탄",22,32,"any",["money"],"2년 전 긁은 할부가 아직도 빠져나가요. 카드값이 월급을 갉아먹어요.",[
+    C("비상금으로 일시불 청산",{assets:-400,happy:5},{stat:{frugal:2}}),
+    C("리볼빙으로 미루기",{assets:-150,happy:-4},{stat:{frugal:-2}})]),
+  E("gym20","🏋️","헬스장 등록",20,29,"any",["health"],"운동을 시작하려는데 헬스장 1년권이 할인 중이에요. 작심삼일이 걱정돼요.",[
+    C("1년권 끊고 꾸준히",{assets:-70,health:11,happy:5},{stat:{healthCare:3}}),
+    C("한 달만 체험",{assets:-10,health:4},{stat:{healthCare:1}}),
+    C("홈트로 충분해",{health:3,happy:2})]),
+  E("savingstart","🐷","첫 적금 만기",22,29,"any",["money"],"처음으로 적금이 만기됐어요. 목돈을 어디에 쓸까요?",[
+    C("전세 보증금으로 킵",{assets:300,happy:6},{stat:{frugal:2}}),
+    C("여행으로 보상",{assets:-250,happy:12,relation:4}),
+    C("주식 계좌 개설",{happy:4},{stat:{invest:2},portfolio:"stock"})]),
+  E("stockstart","📈","주식·코인 붐",22,29,"any",["invest"],"주변에서 다들 돈 벌었다는 소식이 들려요. 여윳돈을 넣어볼까요?",[
+    C("과감하게 투자",{health:-3},{stat:{invest:3},portfolio:"aggr",chance:{p:.45,ok:{assets:3500,happy:10},fail:{assets:-2800,happy:-9},okText:"대박! 수익 인증 각이에요.",failText:"물렸어요… 존버의 시작."}}),
+    C("적금만 고집",{assets:300,happy:2},{stat:{frugal:2},portfolio:"safe"}),
+    C("소액만 재미로",{},{stat:{invest:1},portfolio:"bal",chance:{p:.5,ok:{assets:600,happy:6},fail:{assets:-400,happy:-3},okText:"소소하게 벌었어요.",failText:"소소하게 잃었어요."}})]),
+  E("sidejob20","💻","부업 제안",23,29,"any",["money"],"퇴근 후 부업으로 월 50만 원을 벌 수 있대요. 대신 저녁 시간이 사라져요.",[
+    C("부업 시작!",{assets:600,happy:-3,health:-5,relation:-3},{stat:{career:1}}),
+    C("워라밸이 소중해",{happy:6,health:4})]),
+  E("viral20","📱","SNS 떡상?!",20,29,"any",["life"],"올린 영상이 갑자기 조회수가 폭발했어요! 협찬 문의가 와요.",[
+    C("본격적으로 키워본다",{health:-4,relation:3},{chance:{p:.3,ok:{assets:5000,happy:13},fail:{assets:-300,happy:-6},okText:"인플루언서 등극! 수입이 늘었어요.",failText:"반짝하고 식었어요…"},pending:{years:3,ev:"creatorcheck"}}),
+    C("취미로만 즐긴다",{happy:7,relation:4})]),
+  E("creatorcheck","🎥","채널의 운명",23,35,"any",["life"],"몇 년 전 시작한 채널, 구독자가 꾸준히 늘고 있어요. 전업으로 전환할까요?",[
+    C("크리에이터 전업!",{happy:8,health:-3},{jobSet:"creator",chance:{p:.4,ok:{assets:6000,happy:10},fail:{assets:-2000,happy:-8},okText:"채널이 떡상했어요!",failText:"수익이 들쭉날쭉해요…"}}),
+    C("직장 병행 유지",{assets:800,happy:5})]),
+  E("chicken20","🍗","치킨값이 또 올랐다",20,29,"any",["life"],"치킨 한 마리가 3만 원을 넘었어요. 오늘 저녁, 시킬까요 말까요?",[
+    C("그래도 치킨은 못 참지",{assets:-6,happy:7,health:-2}),
+    C("집밥으로 절약",{assets:30,happy:-2,health:3},{stat:{frugal:1}}),
+    C("친구들이랑 나눠 먹기",{assets:-3,happy:6,relation:5},{stat:{network:1}})]),
+  E("delivery20","🛵","배달비 인상",20,29,"any",["life"],"배달비가 또 올랐어요. 배달 앱을 지울까요?",[
+    C("앱 삭제, 집밥 모드",{assets:240,health:5,happy:-3},{stat:{frugal:2,healthCare:1}}),
+    C("배달은 못 끊어",{assets:-300,happy:7,health:-3})]),
+  E("color20","🎨","퍼스널컬러 진단",20,29,"any",["life"],"퍼스널컬러 진단을 받아볼 기회가 생겼어요. 옷장 대격변이 예고돼요.",[
+    C("진단받고 옷장 리셋",{assets:-80,happy:8,relation:4}),
+    C("유튜브로 자가진단",{happy:4})]),
+  E("tetoegen","😎","테토/에겐 논쟁",20,29,"any",["people"],"친구들 사이에서 테토냐 에겐이냐로 한창이에요. 당신은 어느 쪽?",[
+    C("테토력 폭발, 주도한다",{relation:5,happy:5,health:-2},{stat:{network:1}}),
+    C("에겐력으로 공감한다",{relation:7,happy:5},{stat:{network:1}}),
+    C("반반이라 우긴다",{relation:4,happy:6})]),
+  E("saju20","🔮","사주 보러 갈까?",20,29,"any",["life"],"요즘 일이 안 풀려서 사주라도 보고 싶어요. 올해 운이 좋대요, 나쁘대요?",[
+    C("사주 보고 위로받기",{assets:-10,happy:6}),
+    C("운세 앱으로 가볍게",{happy:3}),
+    C("운명은 내가 만든다",{happy:4,health:2})]),
+  E("travel20","✈️","해외여행 제안",21,29,"any",["life"],"친구들이 해외여행을 가자고 해요. 경비가 꽤 들어요.",[
+    C("떠난다!",{assets:-350,happy:13,relation:7,health:3},{stat:{network:1}}),
+    C("국내 여행으로 대체",{assets:-90,happy:8,relation:4}),
+    C("돈 아껴서 저축",{assets:350,happy:-4},{stat:{frugal:2}})]),
+  E("hobby20","🎸","새 취미 발견",20,29,"any",["life"],"요즘 핫한 취미에 빠졌어요. 장비값이 만만치 않아요.",[
+    C("장비 풀세트 구매",{assets:-200,happy:11,relation:4}),
+    C("중고로 가볍게 시작",{assets:-60,happy:8,relation:3}),
+    C("구경만 한다",{happy:2})]),
+  E("overtime20","🌙","야근 시즌",22,29,"any",["career"],"프로젝트 마감이 코앞이라 야근이 이어져요. 수당은 짭짤해요.",[
+    C("야근 수당 챙긴다",{assets:350,health:-7,happy:-4,relation:-3},{stat:{career:1}}),
+    C("칼퇴 사수",{happy:6,health:4,relation:2})]),
+  E("mentor","🧑‍🏫","좋은 사수를 만났다",20,28,"any",["career"],"실력 있는 사수가 이것저것 가르쳐줘요. 바쁘지만 배울 게 많아요.",[
+    C("붙어서 배우기",{health:-3,happy:6,relation:5},{stat:{career:3,network:1}}),
+    C("적당히 거리 두기",{happy:3,health:2})]),
+  E("badboss","😤","꼰대 상사 등장",21,29,"any",["career"],"새 상사가 퇴근 후에도 메신저를 보내요. 어떻게 대처할까요?",[
+    C("읽씹하고 경계 세우기",{happy:5,relation:-3},{stat:{career:-1}}),
+    C("참고 버티기",{health:-6,happy:-6,assets:200},{stat:{career:1}}),
+    C("이직 준비 시작",{happy:2},{pending:{years:1,ev:"offer"}})]),
+  E("offer","💼","이직 제안 도착",22,58,"any",["career"],"헤드헌터에게서 이직 제안이 왔어요. 조건을 비교해 보세요.",[
+    C("제안 수락하고 이직",{happy:3,health:-3},{offerAccept:true}),
+    C("지금 회사에 남는다",{happy:2,relation:3},{stat:{career:1}})],"offer"),
+  E("rent20","🏙️","월세 인상 통보",22,29,"rent",["home"],"월세를 올려달라는 통보를 받았어요. 이사 비용도 만만치 않아요.",[
+    C("인상 수용",{assets:-360,happy:-4}),
+    C("더 싼 동네로 이사",{assets:-150,happy:-2,health:-3,relation:-2}),
+    C("협상 시도",{},{chance:{p:.5,ok:{happy:6,assets:100},fail:{assets:-360,happy:-5},okText:"협상 성공! 동결했어요.",failText:"협상 실패… 결국 올랐어요."}})]),
+  E("lotto20","🎰","로또 한 장",20,29,"any",["life"],"꿈자리가 뒤숭숭해요. 로또 한 장 사볼까요?",[
+    C("자동으로 한 장",{assets:-1},{chance:{p:.02,ok:{assets:30000,happy:20},fail:{happy:-1},okText:"2등 당첨!! 인생 역전이에요!",failText:"역시 꽝. 꿈은 꿈이었어요."}}),
+    C("안 사는 게 버는 거",{happy:2},{stat:{frugal:1}})]),
+  E("friendloan20","🤔","친구의 돈 부탁",24,29,"any",["people"],"친한 친구가 급하다며 돈을 빌려달래요. 빌려주면 못 받을 수도 있어요.",[
+    C("빌려준다",{relation:4},{chance:{p:.6,ok:{assets:100,relation:6,happy:4},fail:{assets:-1000,relation:-10,happy:-8},okText:"이자까지 얹어 갚았어요!",failText:"연락이 끊겼어요…"}}),
+    C("정중히 거절",{relation:-4,happy:2})]),
+  E("crypto20","🪙","코인 단톡방 초대",22,29,"any",["invest"],"‘확실한 정보’라는 코인 단톡방에 초대받았어요. 수상한 냄새가 나요.",[
+    C("소액만 넣어본다",{},{stat:{invest:1},chance:{p:.25,ok:{assets:2000,happy:9},fail:{assets:-1200,happy:-9},okText:"운 좋게 벌었어요. 그래도 조심!",failText:"역시 사기였어요…"}}),
+    C("바로 차단",{happy:4,health:2},{stat:{frugal:1}})]),
+  E("parents20","👨‍👩‍👧","부모님 용돈",24,29,"any",["people"],"명절이 다가와요. 부모님 용돈을 얼마나 드릴까요?",[
+    C("넉넉히 드린다",{assets:-200,happy:6,relation:8},{stat:{network:1}}),
+    C("형편껏 드린다",{assets:-60,happy:3,relation:4}),
+    C("올해는 패스…",{happy:-5,relation:-6})]),
+  E("tax20","🧾","첫 연말정산",21,29,"any",["money"],"13월의 월급이냐, 세금 폭탄이냐. 공제 항목을 얼마나 챙겼을까요?",[
+    C("꼼꼼히 챙긴 덕에 환급!",{assets:180,happy:6},{stat:{frugal:1}}),
+    C("귀찮아서 대충 했더니 추가 납부",{assets:-220,happy:-5}),
+    C("세무사 친구에게 SOS",{assets:120,relation:3},{stat:{network:1}})]),
+  E("promotion20","🏆","첫 승진 심사",25,29,"corp",["career"],"입사 몇 년 차, 첫 승진 심사 대상에 올랐어요.",[
+    C("실적으로 승부",{health:-3},{chance:{p:.55,ok:{rankUp:true,happy:9,relation:3},fail:{happy:-6},okText:"승진 성공! 직급이 올랐어요.",failText:"아쉽게도 다음 기회에…"},stat:{career:1}}),
+    C("승진보다 정시 퇴근",{happy:5,health:3})]),
+  /* ===== 30대 ===== */
+  E("marry30","💍","결혼 이야기",26,39,"single",["love"],"오래 만난 사람과 결혼 이야기가 오가요. 결혼식 비용이 만만치 않아요.",[
+    C("결혼한다!",{assets:-4000,happy:15,relation:10},{marry:true}),
+    C("조금 더 미룬다",{happy:-3,assets:500})]),
+  E("weddingcost","👰","결혼식 규모 고민",27,39,"single",["love"],"스드메부터 예식장까지, 결혼 비용이 눈덩이처럼 불어나요.",[
+    C("작게 치르고 신혼집에 투자",{assets:-1500,happy:10,relation:6},{marry:true,stat:{frugal:2}}),
+    C("한 번뿐인 결혼식, 제대로",{assets:-6000,happy:14,relation:8},{marry:true}),
+    C("혼인신고만 하고 여행",{assets:-800,happy:11,relation:5},{marry:true})]),
+  E("kid30","👶","아이 계획",28,39,"married",["family"],"아이를 가질지 고민되는 시기예요. 학원비까지 생각하면 머리가 아파요.",[
+    C("아이를 갖는다",{assets:-1200,happy:13,health:-5,relation:6},{kid:true}),
+    C("둘만의 시간을 즐긴다",{happy:7,assets:800})]),
+  E("kid2","🍼","둘째 고민",30,39,"kids",["family"],"첫째가 동생을 갖고 싶대요. 육아 난이도가 두 배가 돼요.",[
+    C("둘째 도전",{assets:-1500,happy:12,health:-6,relation:6},{kid:true}),
+    C("하나만 잘 키우자",{happy:7,assets:600})]),
+  E("jeonse30","🏠","전세 계약 만료",30,39,"rent",["home"],"집주인이 보증금을 5천만 원 올려달래요. 전세자금대출 이자도 만만치 않은데…",[
+    C("대출 받아서 재계약",{assets:-600,happy:-4},{housing:1}),
+    C("월세로 이사 간다",{assets:800,happy:-2,health:-2}),
+    C("부모님 집으로 컴백",{assets:1500,happy:-6,relation:4})]),
+  E("cheongyak30","🎉","청약 당첨?!",27,39,"rent",["home"],"몇 년째 넣던 청약, 드디어 당첨 문자가 왔어요! 계약금부터 중도금까지 돈이 필요해요.",[
+    C("영끌해서 계약한다",{assets:-8000,happy:14,health:-4},{housing:2,chance:{p:.75,ok:{assets:15000,happy:8},fail:{assets:-6000,happy:-8},okText:"집값이 올라 자산이 크게 늘었어요!",failText:"집값이 떨어져 속이 쓰려요…"},timeline:"청약 당첨으로 내 집 마련 🏠"}),
+    C("포기하고 저축 계속",{happy:-5,assets:500})]),
+  E("buyhouse","🔑","내 집 마련 기회",30,45,"rent",["home"],"마음에 드는 집이 급매로 나왔어요. 대출을 끼면 살 수 있어요.",[
+    C("대출 받아서 산다",{assets:-12000,happy:13,health:-3},{housing:2,timeline:"내 집 마련 🔑"}),
+    C("조금 더 모으고 산다",{assets:800,happy:-2},{stat:{frugal:1}})]),
+  E("offer30","💼","스카우트 제안",30,39,"any",["career"],"경쟁사에서 스카우트 제안이 왔어요. 연봉과 안정성을 비교해 보세요.",[
+    C("제안 수락하고 이직",{happy:3,health:-3},{offerAccept:true}),
+    C("연봉 협상에 활용",{},{chance:{p:.5,ok:{salaryMul:1.1,happy:8},fail:{relation:-4,happy:-3},okText:"회사에서 연봉을 올려줬어요!",failText:"괜히 눈치만 보게 됐어요."}}),
+    C("정중히 거절",{happy:2,relation:3})],"offer"),
+  E("promotion30","🏆","승진 심사",30,39,"corp",["career"],"올해 승진 심사 대상에 올랐어요. 결과가 인생을 바꿀지도 몰라요.",[
+    C("실적 어필 총력전",{health:-4},{chance:{p:.55,ok:{rankUp:true,happy:9,relation:3},fail:{happy:-6},okText:"승진 성공! 직급이 올랐어요.",failText:"아쉽게도 다음 기회에…"},stat:{career:1}}),
+    C("승진보다 워라밸",{happy:5,health:3})]),
+  E("freelance30","🧑‍💻","프리랜서 전환 제안",28,42,"corp",["career"],"회사 생활이 답답해요. 프리랜서로 독립하면 수입은 불안정하지만 자유로워요.",[
+    C("프리랜서 독립!",{happy:9,health:2},{jobSet:"freelance",chance:{p:.5,ok:{assets:3000,happy:8},fail:{assets:-2000,happy:-6},okText:"일이 줄줄이 들어와요!",failText:"일이 끊겨 불안해요…"}}),
+    C("월급의 안정감 유지",{happy:3,assets:400})]),
+  E("business30","🍗","치킨집 창업 꿈",28,39,"any",["career"],"퇴사하고 치킨집을 차릴까 고민돼요. 자영업은 전쟁이라는데…",[
+    C("창업 도전!",{assets:-6000,health:-6},{jobSet:"business",pending:{years:3,ev:"bizcheck"},chance:{p:.35,ok:{assets:8000,happy:12},fail:{assets:-5000,happy:-10},okText:"동네 맛집으로 자리 잡았어요!",failText:"초반부터 적자예요…"},timeline:"창업 도전 🍗"}),
+    C("월급쟁이가 최고",{happy:3,assets:400})]),
+  E("bizcheck","🏪","가게 3년 차 점검",31,48,"any",["career"],"창업한 지 몇 년, 단골이 생겼지만 임대료 인상 통보가 왔어요.",[
+    C("확장 투자",{assets:-4000,health:-4},{chance:{p:.45,ok:{assets:12000,happy:12,salaryMul:1.3},fail:{assets:-6000,happy:-10},okText:"2호점까지 대박!",failText:"확장이 무리였어요…"}}),
+    C("현상 유지",{assets:1500,happy:5}),
+    C("정리하고 재취업",{happy:-2},{jobChange:true,chance:{p:.65,ok:{salaryMul:1.05,happy:6},fail:{assets:-1000,happy:-6},okText:"좋은 회사로 복귀했어요.",failText:"재취업이 쉽지 않네요."}})]),
+  E("invest30","📊","투자 포트폴리오 점검",30,39,"any",["invest"],"자산이 조금 모였어요. 예금·주식·코인 비중을 어떻게 가져갈까요?",[
+    C("예금 위주 안전형",{happy:3},{portfolio:"safe",stat:{frugal:1}}),
+    C("주식 중심 균형형",{happy:4},{portfolio:"bal",stat:{invest:2}}),
+    C("코인까지 공격형",{health:-2},{portfolio:"aggr",stat:{invest:3}})]),
+  E("stockcrash","📉","주식 시장 폭락",30,49,"any",["invest"],"시장이 크게 떨어졌어요. 계좌가 파랗게 질렸어요. 어떻게 할까요?",[
+    C("존버하며 추가 매수",{health:-4},{stat:{invest:2},chance:{p:.6,ok:{assets:5000,happy:11},fail:{assets:-4000,happy:-9},okText:"반등에 성공해 큰 수익!",failText:"더 떨어졌어요…"},pending:{years:2,ev:"rebound"}}),
+    C("손절하고 예금으로",{assets:-1500,happy:-3},{portfolio:"safe"}),
+    C("앱 삭제하고 잊기",{happy:4,health:2})]),
+  E("rebound","📈","시장 반등 소식",32,52,"any",["invest"],"몇 년 전 폭락했던 시장이 회복됐어요. 그때의 선택이 결과를 만들었어요.",[
+    C("수익 실현",{assets:3000,happy:10}),
+    C("계속 보유",{happy:5},{stat:{invest:1}})]),
+  E("car30","🚗","자동차 구매",30,39,"nocar",["life"],"출퇴근과 주말 나들이, 차가 있으면 편해요. 살까요?",[
+    C("신차 뽑는다",{assets:-2800,happy:10,health:2},{car:true}),
+    C("중고차로 타협",{assets:-900,happy:6},{car:true}),
+    C("대중교통 유지",{assets:600,health:3,happy:-2},{stat:{frugal:1}})]),
+  E("carrepair","🔧","차 수리비 폭탄",32,55,"car",["life"],"차가 고장 나서 수리비가 크게 나왔어요.",[
+    C("수리해서 계속 탄다",{assets:-350,happy:-3}),
+    C("새 차로 교체",{assets:-2500,happy:8}),
+    C("차 팔고 대중교통",{assets:800,happy:-2,health:3},{car:false})]),
+  E("health30","🏥","건강검진 결과",30,39,"any",["health"],"건강검진에서 수치가 살짝 안 좋게 나왔어요. 관리가 필요해요.",[
+    C("PT 끊고 운동 시작",{assets:-240,health:12,happy:4},{stat:{healthCare:3}}),
+    C("식단만 조절",{health:6,happy:-2},{stat:{healthCare:1}}),
+    C("괜찮겠지 하고 넘긴다",{health:-9,happy:2},{pending:{years:5,ev:"healthwarn"}})]),
+  E("healthwarn","⚠️","몸이 보내는 신호",35,55,"any",["health"],"몇 년 전 무시했던 수치가 결국 병원 신세를 지게 만들었어요.",[
+    C("치료와 생활 습관 개선",{assets:-800,health:8,happy:2},{stat:{healthCare:3}}),
+    C("약만 먹고 버티기",{assets:-200,health:-6,happy:-4})]),
+  E("burnout30","🫠","번아웃이 왔어요",30,39,"any",["career"],"아무것도 하기 싫은 번아웃이 찾아왔어요. 어떻게 할까요?",[
+    C("휴직하고 쉰다",{assets:-1200,health:14,happy:12,relation:4}),
+    C("버티면서 다닌다",{health:-10,happy:-8,assets:300}),
+    C("이직으로 환경 전환",{happy:4,health:-2},{pending:{years:1,ev:"offer"}})]),
+  E("gyeongjosa30","✉️","경조사비 폭탄",30,39,"any",["people"],"이번 달 결혼식만 세 개예요. 축의금이 줄줄 새요.",[
+    C("다 참석해서 축하",{assets:-45,happy:4,relation:9},{stat:{network:2}}),
+    C("축의금만 보낸다",{assets:-30,relation:2}),
+    C("모른 척한다",{relation:-8,happy:-3})]),
+  E("friendwedding30","💐","절친의 결혼식",30,39,"any",["people"],"절친이 결혼해요. 축의금과 뒤풀이까지, 지갑이 얇아져요.",[
+    C("축의금 두둑히",{assets:-50,happy:7,relation:10},{stat:{network:1}}),
+    C("마음만 전한다",{assets:-10,relation:3,happy:2})]),
+  E("alumni","🎓","동창회 초대",30,45,"any",["people"],"오랜만에 동창회가 열려요. 성공한 친구들 소식이 부담스러워요.",[
+    C("당당하게 참석",{assets:-30,happy:7,relation:9},{stat:{network:2}}),
+    C("바쁘다고 빠지기",{relation:-4,happy:2})]),
+  E("parents30","👨‍👩‍👧","부모님 용돈 인상",30,39,"any",["people"],"부모님이 은퇴하셨어요. 용돈을 늘려드릴까요?",[
+    C("매달 넉넉히",{assets:-500,happy:6,relation:9}),
+    C("형편껏",{assets:-200,happy:4,relation:5})]),
+  E("loan30","🏦","대출 갈아타기",30,45,"any",["money"],"금리가 내려서 대출을 갈아타면 이자를 아낄 수 있대요.",[
+    C("꼼꼼히 비교해 갈아타기",{assets:600,happy:6},{stat:{frugal:2}}),
+    C("귀찮아서 그냥 두기",{happy:1})]),
+  E("bonus30","💸","성과급 시즌",30,39,"any",["career"],"올해 회사 실적이 좋았대요. 성과급이 나올까요?",[
+    C("기대하며 기다린다",{},{chance:{p:.6,ok:{assets:1200,happy:10},fail:{happy:-5},okText:"성과급 대박!",failText:"성과급은 없었어요…"},stat:{career:1}}),
+    C("기대 안 하면 편해",{happy:3})]),
+  E("layoff30","😰","회사 위기",30,39,"corp",["career"],"회사가 어려워 구조조정 이야기가 나와요. 버틸까요, 떠날까요?",[
+    C("끝까지 버틴다",{health:-4,happy:-4},{chance:{p:.5,ok:{salaryMul:1.05,happy:5},fail:{assets:-1500,happy:-10},okText:"회사가 살아났어요!",failText:"결국 권고사직… 재취업까지 시간이 걸렸어요."}}),
+    C("먼저 이직 준비",{happy:-2},{pending:{years:1,ev:"offer"}})]),
+  E("gradschool","🎓","대학원 진학 고민",28,39,"any",["career"],"야간 대학원에 진학하면 승진에 유리하대요. 2년 학비가 부담이에요.",[
+    C("진학한다",{assets:-2000,health:-5,happy:5},{eduUp:true,stat:{career:3},chance:{p:.7,ok:{salaryMul:1.15,happy:9},fail:{happy:-4},okText:"학위와 연봉, 둘 다 잡았어요!",failText:"졸업은 했지만 효과는 글쎄요."}}),
+    C("실무 경력으로 승부",{assets:500,happy:3},{stat:{career:1}})]),
+  E("hobby30","🎾","테니스·골프 입문",30,45,"any",["life"],"주변에서 테니스와 골프를 시작해요. 인맥 관리에도 좋다는데…",[
+    C("레슨 등록하고 시작",{assets:-300,health:8,happy:8,relation:6},{stat:{healthCare:2,network:2}}),
+    C("가볍게 체험만",{assets:-50,health:3,happy:5}),
+    C("운동은 혼자 러닝",{health:6,happy:4},{stat:{healthCare:1}})]),
+  E("travel30","✈️","가족·친구 여행",30,39,"any",["life"],"오랜만에 긴 휴가를 쓸 수 있어요. 어디로 떠날까요?",[
+    C("해외여행 제대로",{assets:-500,happy:14,relation:7,health:3}),
+    C("국내 호캉스",{assets:-200,happy:10,relation:4}),
+    C("집에서 푹 쉬기",{assets:300,happy:6,health:5})]),
+  E("kidcare","🧸","육아휴직 고민",30,39,"kids",["family"],"아이와 시간을 보내고 싶어요. 육아휴직을 쓰면 수입이 줄어요.",[
+    C("육아휴직 쓴다",{assets:-1500,happy:13,relation:9,health:3},{timeline:"육아휴직으로 아이와 시간 🧸"}),
+    C("맞벌이 유지, 어린이집",{assets:600,happy:2,health:-4})]),
+  E("daycare","🏫","어린이집 대기 전쟁",30,39,"kids",["family"],"인기 어린이집 대기가 수백 번이에요. 사립으로 보낼까요?",[
+    C("사립 어린이집 등록",{assets:-700,happy:5,relation:4}),
+    C("대기하며 버티기",{happy:-3,health:-3,relation:3})]),
+  E("insurance30","🛡️","보험 점검",30,45,"any",["money"],"보험 설계사가 보장 분석을 해준대요. 과잉 보험이 있을지도 몰라요.",[
+    C("점검하고 정리",{assets:400,happy:5},{stat:{frugal:2}}),
+    C("추가로 가입",{assets:-300,happy:3,health:2}),
+    C("그대로 두기",{happy:1})]),
+  E("sidehustle30","🛍️","스마트스토어 부업",30,42,"any",["money"],"온라인 스토어로 부수입을 낼 수 있대요. 재고 부담이 있어요.",[
+    C("스토어 오픈",{health:-4},{chance:{p:.4,ok:{assets:2500,happy:10},fail:{assets:-1500,happy:-7},okText:"주문이 쏟아져요!",failText:"재고만 쌓였어요…"}}),
+    C("본업에 집중",{assets:300,happy:3},{stat:{career:1}})]),
+  /* ===== 40대 ===== */
+  E("academy40","🎒","아이 학원비",40,49,"kids",["family"],"아이 학원비가 매달 부담이에요. 어디까지 보내야 할까요?",[
+    C("인기 학원 등록",{assets:-1200,happy:3,relation:4,health:-3}),
+    C("꼭 필요한 것만",{assets:-400,happy:5,relation:5}),
+    C("놀면서 크는 게 최고",{happy:8,relation:6,assets:200})]),
+  E("parentshealth40","🏥","부모님 병원비",40,49,"any",["family"],"부모님이 편찮으셔서 병원비가 필요해요.",[
+    C("전부 부담한다",{assets:-2000,relation:9,happy:2,health:-3}),
+    C("형제자매와 나눈다",{assets:-800,relation:6,happy:3})]),
+  E("promotion40","🏆","임원 승진 경쟁",40,49,"corp",["career"],"부장 승진을 두고 동기들과 경쟁 중이에요. 정치도 실력의 일부예요.",[
+    C("실적+인맥 총동원",{health:-5,relation:3},{stat:{career:2,network:1},chance:{p:.5,ok:{rankUp:true,happy:11},fail:{happy:-8},okText:"승진 성공! 직급이 올랐어요.",failText:"동기가 먼저 올라갔어요…"}}),
+    C("경쟁에서 한발 물러나기",{happy:6,health:4})]),
+  E("offer40","💼","헤드헌터의 제안",40,49,"any",["career"],"경력을 인정받아 이직 제안이 왔어요. 마지막 큰 점프일지도 몰라요.",[
+    C("제안 수락하고 이직",{happy:3,health:-3},{offerAccept:true}),
+    C("지금 자리에서 버티기",{happy:2,relation:3})],"offer"),
+  E("health40","🩺","정밀 건강검진",40,49,"any",["health"],"40대가 되니 검진 항목이 늘었어요. 내시경까지 받아야 해요.",[
+    C("정밀 검진 풀코스",{assets:-100,health:9,happy:4},{stat:{healthCare:3}}),
+    C("기본 검진만",{health:4,happy:2},{stat:{healthCare:1}}),
+    C("미루고 또 미루기",{health:-8,happy:1},{pending:{years:4,ev:"healthwarn"}})]),
+  E("backpain","🦴","허리 통증 시작",40,55,"any",["health"],"아침에 일어날 때마다 허리가 뻐근해요.",[
+    C("도수치료+코어 운동",{assets:-200,health:10,happy:4},{stat:{healthCare:2}}),
+    C("파스로 버티기",{health:-5,happy:-2})]),
+  E("invest40","📊","자산 배분 리밸런싱",40,49,"any",["invest"],"은퇴까지 20년. 공격적으로 갈까요, 안정적으로 갈까요?",[
+    C("주식 비중 유지",{happy:4},{portfolio:"bal",stat:{invest:1}}),
+    C("채권·예금으로 이동",{happy:3},{portfolio:"safe",stat:{frugal:1}}),
+    C("코인·성장주 몰빵",{health:-3},{portfolio:"aggr",stat:{invest:2}})]),
+  E("realestate40","🏢","부동산 투자 기회",40,52,"rich",["invest"],"재개발 지역 매물이 나왔어요. 큰돈이 묶이지만 수익이 클 수 있어요.",[
+    C("투자한다",{assets:-15000,health:-3},{chance:{p:.5,ok:{assets:25000,happy:13},fail:{assets:-8000,happy:-10},okText:"재개발 확정! 자산이 뛰었어요.",failText:"사업이 표류 중이에요…"},timeline:"부동산 투자 🏢"}),
+    C("현금 보유",{assets:500,happy:2})]),
+  E("secondhouse","🏡","세컨드하우스 꿈",42,55,"own",["home"],"주말마다 갈 세컨드하우스가 갖고 싶어요. 유지비가 만만치 않아요.",[
+    C("작은 집 마련",{assets:-8000,happy:12,relation:6,health:3}),
+    C("펜션·호텔로 만족",{assets:-300,happy:8,relation:4})]),
+  E("mortgage","🏦","주택담보대출 상환",40,55,"own",["money"],"여윳돈이 생겼어요. 대출을 갚을까요, 투자할까요?",[
+    C("대출 조기 상환",{assets:-5000,happy:8},{housing:3,timeline:"대출 청산 🎉"}),
+    C("투자 유지",{happy:4},{stat:{invest:1}})]),
+  E("kidteen","🎧","사춘기 아이",40,52,"kids",["family"],"아이가 사춘기에 접어들어 대화가 줄었어요.",[
+    C("취미 함께하며 다가가기",{assets:-200,happy:8,relation:10}),
+    C("기다려 주기",{happy:4,relation:5}),
+    C("잔소리 폭격",{relation:-7,happy:-4})]),
+  E("spouse40","💑","부부 관계 점검",40,52,"married",["family"],"바쁘게 살다 보니 대화가 줄었어요. 둘만의 시간이 필요해요.",[
+    C("부부 여행 떠나기",{assets:-400,happy:12,relation:10}),
+    C("취미 같이 시작",{assets:-150,happy:9,relation:8}),
+    C("각자 생활 유지",{happy:2,relation:-3})]),
+  E("divorcewarn","💔","관계의 위기",38,52,"married",["family"],"사소한 다툼이 쌓여 큰 위기가 됐어요.",[
+    C("상담 받고 노력하기",{assets:-200,happy:6,relation:8}),
+    C("시간이 해결해 주길",{happy:-6,relation:-5},{chance:{p:.5,ok:{happy:6,relation:6},fail:{happy:-10,relation:-10},okText:"다시 가까워졌어요.",failText:"냉전이 길어져요…"}})]),
+  E("layoff40","😰","희망퇴직 공고",42,52,"corp",["career"],"회사에서 희망퇴직 신청을 받아요. 위로금은 크지만 재취업이 걱정돼요.",[
+    C("위로금 받고 퇴직",{assets:8000,happy:2,health:3},{jobChange:true,chance:{p:.55,ok:{salaryMul:0.95,happy:7},fail:{assets:-2000,happy:-9},okText:"새 직장을 구했어요.",failText:"재취업이 쉽지 않네요…"},timeline:"희망퇴직 선택"}),
+    C("끝까지 버티기",{health:-5,happy:-4,assets:500},{stat:{career:1}})]),
+  E("startup40","🚀","퇴사 후 창업",40,50,"any",["career"],"경력을 살려 창업할 마지막 기회라는 생각이 들어요.",[
+    C("창업 도전!",{assets:-8000,health:-6},{jobSet:"business",pending:{years:3,ev:"bizcheck"},chance:{p:.35,ok:{assets:10000,happy:12},fail:{assets:-7000,happy:-11},okText:"사업이 자리 잡았어요!",failText:"적자가 이어져요…"},timeline:"40대 창업 🚀"}),
+    C("안정적인 직장 유지",{happy:3,assets:500})]),
+  E("golf40","⛳","골프 접대 문화",40,52,"any",["people"],"거래처 골프 모임에 초대받았어요. 장비와 그린피가 부담돼요.",[
+    C("골프 시작하고 인맥 넓히기",{assets:-800,health:4,relation:9,happy:6},{stat:{network:3}}),
+    C("정중히 사양",{relation:-3,happy:3,assets:300})]),
+  E("parentscare","👵","부모님 요양 고민",42,55,"any",["family"],"부모님 건강이 나빠져 요양이 필요해요.",[
+    C("좋은 요양원 모시기",{assets:-2500,relation:8,happy:1,health:-2}),
+    C("집에서 직접 모시기",{assets:-800,relation:9,happy:-2,health:-6})]),
+  E("pension40","👵","노후 준비 점검",40,49,"any",["money"],"은퇴가 슬슬 보여요. 연금저축을 늘릴까요?",[
+    C("연금저축 증액",{assets:1000,happy:4},{stat:{frugal:2}}),
+    C("지금 즐기는 게 중요",{happy:8,assets:-400})]),
+  E("midlife","🌅","중년의 위기감",40,49,"any",["life"],"문득 '이렇게 사는 게 맞나' 싶어요. 인생 후반전을 어떻게 설계할까요?",[
+    C("새로운 도전 시작",{happy:10,health:3},{stat:{career:1}}),
+    C("가족과 시간 늘리기",{happy:9,relation:9}),
+    C("그냥 흘러가는 대로",{happy:-3,health:-2})]),
+  E("friend40","🍶","친구 모임의 변화",40,52,"any",["people"],"친구들 모임에서 건강과 주식 이야기만 해요.",[
+    C("정기 모임 주도하기",{assets:-100,happy:8,relation:9},{stat:{network:2}}),
+    C("가끔 얼굴 비추기",{happy:5,relation:4})]),
+  E("car40","🚙","패밀리카 교체",40,52,"car",["life"],"가족이 늘어나 큰 차가 필요해요.",[
+    C("SUV로 교체",{assets:-3500,happy:9,relation:5}),
+    C("지금 차 더 타기",{assets:800,happy:2},{stat:{frugal:1}})]),
+  E("tax40","🧾","종합소득세 신고",40,55,"any",["money"],"부수입이 늘어 종합소득세 신고 대상이 됐어요.",[
+    C("세무 대리 맡기기",{assets:-50,happy:5},{stat:{frugal:1}}),
+    C("직접 신고 도전",{health:-3},{chance:{p:.6,ok:{assets:300,happy:7},fail:{assets:-400,happy:-6},okText:"환급까지 받았어요!",failText:"가산세를 물었어요…"}})]),
+  E("bonus40","💸","성과급과 스톡옵션",40,52,"corp",["career"],"스톡옵션 행사 시기가 왔어요. 주가 흐름이 관건이에요.",[
+    C("행사해서 매도",{},{chance:{p:.55,ok:{assets:6000,happy:12},fail:{assets:-1000,happy:-6},okText:"스톡옵션 대박!",failText:"주가가 떨어졌어요…"}}),
+    C("더 기다리기",{happy:2},{pending:{years:3,ev:"stockoption2"}})]),
+  E("stockoption2","📈","스톡옵션 만기 임박",43,55,"corp",["career"],"미뤄둔 스톡옵션 만기가 다가와요.",[
+    C("지금 행사",{},{chance:{p:.5,ok:{assets:8000,happy:12},fail:{assets:-500,happy:-5},okText:"기다린 보람이 있었어요!",failText:"아쉬운 결과예요."}}),
+    C("포기",{happy:-3})]),
+  E("health40b","🏃","마라톤 도전",40,52,"any",["health"],"동료가 마라톤 풀코스를 완주했대요. 나도 도전해볼까요?",[
+    C("훈련 시작",{assets:-100,health:13,happy:9},{stat:{healthCare:3}}),
+    C("응원만 하기",{happy:4,relation:4})]),
+  E("kiduni","🎓","아이 대학 입시",45,55,"kids",["family"],"아이 입시가 코앞이에요. 학원·과외비가 마지막으로 크게 나가요.",[
+    C("전폭 지원",{assets:-2000,happy:6,relation:7,health:-3}),
+    C("아이 자율에 맡기기",{happy:7,relation:8,assets:300})]),
+  /* ===== 50대 ===== */
+  E("honorretire","📄","명예퇴직 제안",50,58,"corp",["career"],"회사에서 명예퇴직을 제안해요. 위로금은 크지만 은퇴가 앞당겨져요.",[
+    C("위로금 받고 은퇴 준비",{assets:10000,happy:5,health:5},{retireEarly:true,timeline:"명예퇴직으로 제2의 인생 시작"}),
+    C("60세까지 버티기",{health:-4,happy:-2,assets:800})]),
+  E("retireplan","🌇","은퇴 설계",50,59,"any",["money"],"은퇴 후 월 생활비를 계산해 봤어요. 연금만으로 충분할까요?",[
+    C("연금·자산 배분 최적화",{assets:1200,happy:6},{stat:{frugal:2},portfolio:"safe"}),
+    C("은퇴 후에도 일하기",{happy:5,health:2},{stat:{career:1}}),
+    C("어떻게든 되겠지",{happy:3})]),
+  E("health50","🩺","종합 건강검진",50,59,"any",["health"],"50대 검진은 항목이 더 늘었어요. 조기 발견이 중요해요.",[
+    C("정밀 검진 받기",{assets:-150,health:10,happy:5},{stat:{healthCare:3}}),
+    C("기본만 받기",{health:4,happy:2}),
+    C("검진 미루기",{health:-9},{pending:{years:3,ev:"healthwarn"}})]),
+  E("knee","🦵","무릎 관절 신호",50,59,"any",["health"],"계단을 오를 때 무릎이 시큰해요.",[
+    C("근력 운동과 치료",{assets:-250,health:10,happy:4},{stat:{healthCare:2}}),
+    C("참고 지내기",{health:-7,happy:-3})]),
+  E("kidwedding","💒","자녀 결혼 지원",50,59,"kids",["family"],"아이가 결혼한대요. 신혼집 보태줄 돈이 필요해요.",[
+    C("넉넉히 지원",{assets:-8000,happy:12,relation:11}),
+    C("형편껏 지원",{assets:-3000,happy:9,relation:8}),
+    C("스스로 해결하라고 하기",{happy:2,relation:-5,assets:1000})]),
+  E("grandkid","👶","손주 탄생",52,59,"kids",["family"],"손주가 태어났어요! 육아 지원 요청이 와요.",[
+    C("적극적으로 돌봐주기",{happy:14,relation:11,health:-4}),
+    C("용돈으로 지원",{assets:-1000,happy:10,relation:8}),
+    C("내 시간 지키기",{happy:7,health:4,relation:3})]),
+  E("parents50","🕊️","부모님과의 이별 준비",50,59,"any",["family"],"부모님 연세가 많아지셨어요. 함께할 시간이 소중해요.",[
+    C("자주 찾아뵙고 여행 가기",{assets:-600,happy:9,relation:11,health:2}),
+    C("명절에만 뵙기",{happy:2,relation:3})]),
+  E("invest50","📊","은퇴 자금 운용",50,59,"any",["invest"],"은퇴 자금, 안전하게 굴릴까요 수익을 노릴까요?",[
+    C("예금·채권 안전형",{happy:4},{portfolio:"safe"}),
+    C("배당주 균형형",{happy:5},{portfolio:"bal",stat:{invest:1}}),
+    C("마지막 승부 공격형",{health:-3},{portfolio:"aggr",chance:{p:.4,ok:{assets:10000,happy:13},fail:{assets:-9000,happy:-12},okText:"마지막 승부 대성공!",failText:"은퇴 자금이 흔들려요…"}})]),
+  E("scam50","🚨","보이스피싱 전화",50,59,"any",["money"],"검찰이라며 전화가 왔어요. 계좌가 범죄에 연루됐대요.",[
+    C("바로 끊고 신고",{happy:6,health:2},{stat:{frugal:1}}),
+    C("당황해서 듣기",{health:-5},{chance:{p:.7,ok:{happy:2},fail:{assets:-5000,happy:-14},okText:"다행히 중간에 눈치챘어요.",failText:"사기를 당했어요…"}})]),
+  E("hobby50","🎣","은퇴 후 취미 찾기",50,59,"any",["life"],"은퇴 후 뭐 하며 살지 고민이에요. 취미를 미리 만들어둘까요?",[
+    C("동호회 가입",{assets:-200,happy:11,relation:9,health:4},{stat:{network:2}}),
+    C("자격증 공부 시작",{assets:-300,happy:8},{stat:{career:1}}),
+    C("집에서 쉬는 게 최고",{happy:5,health:3})]),
+  E("travel50","✈️","부부·친구 세계여행",50,59,"any",["life"],"젊을 때 못 간 여행, 지금 떠나볼까요?",[
+    C("장기 해외여행",{assets:-1500,happy:15,relation:8,health:3}),
+    C("국내 일주",{assets:-500,happy:11,relation:6}),
+    C("돈 아끼기",{assets:800,happy:-2})]),
+  E("downsizing","🏠","집 줄이기 고민",52,59,"own",["home"],"자녀가 독립해 집이 넓게 느껴져요. 작은 집으로 옮기면 현금이 생겨요.",[
+    C("작은 집으로 이사",{assets:12000,happy:7,health:2},{housing:2,timeline:"다운사이징으로 현금 확보"}),
+    C("지금 집에서 계속",{happy:6,relation:3})]),
+  E("parttime50","🧑‍🍳","은퇴 후 일자리",53,59,"any",["career"],"은퇴 후에도 소일거리가 있으면 좋겠어요.",[
+    C("자격증 따서 재취업 준비",{assets:-200,happy:8,health:3},{stat:{career:1}}),
+    C("봉사활동으로 보람 찾기",{happy:10,relation:8,health:3}),
+    C("완전한 휴식",{happy:7,health:5})]),
+  E("friend50","🍵","오랜 친구의 소식",50,59,"any",["people"],"오랜 친구가 아프다는 소식이 들려요.",[
+    C("병문안 가고 챙기기",{assets:-100,happy:5,relation:10,health:1},{stat:{network:1}}),
+    C("연락만 하기",{relation:4,happy:2})]),
+  E("spouse50","💑","황혼의 부부 시간",50,59,"married",["family"],"자녀가 독립하고 둘만의 시간이 늘었어요.",[
+    C("함께 취미·여행",{assets:-500,happy:13,relation:11,health:3}),
+    C("각자 취미 존중",{happy:9,relation:7})]),
+  E("health50b","🚶","만보 걷기 챌린지",50,59,"any",["health"],"하루 만보 걷기가 건강에 좋대요. 시작해볼까요?",[
+    C("매일 만보 실천",{health:12,happy:8},{stat:{healthCare:3}}),
+    C("주말만 걷기",{health:6,happy:5},{stat:{healthCare:1}}),
+    C("운동은 내일부터",{health:-5,happy:2})]),
+  E("inherit","📜","상속·증여 계획",53,59,"any",["money"],"자녀에게 미리 증여하면 세금이 줄어든대요.",[
+    C("세무 상담 후 증여",{assets:-5000,happy:8,relation:9}),
+    C("아직은 내 노후 먼저",{assets:500,happy:4})]),
+  E("lastpromotion","🏆","마지막 승진 기회",50,56,"corp",["career"],"임원 승진 마지막 기회가 왔어요.",[
+    C("도전한다",{health:-5},{chance:{p:.4,ok:{rankUp:true,happy:13,assets:5000},fail:{happy:-8},okText:"임원 승진 성공!",failText:"아쉽게 무산됐어요."},stat:{career:1}}),
+    C("후배에게 양보",{happy:7,relation:8})]),
+  E("mentor50","🧑‍🏫","후배 멘토링",50,59,"any",["career"],"회사에서 후배 멘토를 맡아달래요.",[
+    C("멘토로 활약",{happy:10,relation:10},{stat:{network:2,career:1}}),
+    C("조용히 내 일만",{happy:4,health:3})]),
+  E("bucketlist","📝","버킷리스트 작성",50,59,"any",["life"],"인생 버킷리스트를 적어봤어요. 하나씩 지워나갈까요?",[
+    C("올해부터 실천",{assets:-600,happy:13,health:3}),
+    C("적어만 두기",{happy:5})]),
+  /* ===== 전 연령 공통(구간 보완) ===== */
+  E("taxcommon","🧾","연말정산 시즌",30,59,"any",["money"],"13월의 월급이냐, 세금 폭탄이냐. 공제 항목을 얼마나 챙겼을까요?",[
+    C("꼼꼼히 챙긴 덕에 환급!",{assets:220,happy:6},{stat:{frugal:1}}),
+    C("대충 했더니 추가 납부",{assets:-260,happy:-5}),
+    C("세무사 친구에게 SOS",{assets:150,relation:3},{stat:{network:1}})]),
+  E("bonuscommon","💸","성과급 시즌",30,55,"corp",["career"],"올해 회사 실적이 좋았대요. 성과급이 나올까요?",[
+    C("기대하며 기다린다",{},{chance:{p:.6,ok:{assets:1500,happy:10},fail:{happy:-5},okText:"성과급 대박!",failText:"성과급은 없었어요…"}}),
+    C("기대 안 하면 편해",{happy:3})]),
+  E("overtimecommon","🌙","야근 시즌",30,52,"corp",["career"],"프로젝트 마감이 코앞이라 야근이 이어져요.",[
+    C("야근 수당 챙긴다",{assets:450,health:-7,happy:-4,relation:-3},{stat:{career:1}}),
+    C("칼퇴 사수",{happy:6,health:4,relation:2})]),
+  E("lotto40","🎰","로또 한 장",40,59,"any",["life"],"꿈자리가 뒤숭숭해요. 로또 한 장 사볼까요?",[
+    C("자동으로 한 장",{assets:-1},{chance:{p:.02,ok:{assets:30000,happy:20},fail:{happy:-1},okText:"2등 당첨!! 인생 역전이에요!",failText:"역시 꽝. 꿈은 꿈이었어요."}}),
+    C("안 사는 게 버는 거",{happy:2},{stat:{frugal:1}})]),
+  E("delivery40","🛵","배달 앱과의 전쟁",30,49,"any",["life"],"배달비가 또 올랐어요. 배달 앱을 지울까요?",[
+    C("앱 삭제, 집밥 모드",{assets:300,health:5,happy:-3},{stat:{frugal:2,healthCare:1}}),
+    C("배달은 못 끊어",{assets:-400,happy:7,health:-3})]),
+  E("chicken40","🍗","치킨값 인상",30,59,"any",["life"],"치킨 한 마리가 3만 원을 넘었어요. 오늘 저녁, 시킬까요 말까요?",[
+    C("그래도 치킨은 못 참지",{assets:-6,happy:7,health:-2}),
+    C("집밥으로 절약",{assets:30,happy:-2,health:3},{stat:{frugal:1}}),
+    C("가족과 나눠 먹기",{assets:-4,happy:7,relation:6})]),
+  E("friendloan40","🤔","지인의 투자 권유",35,55,"any",["invest"],"지인이 확실한 투자처가 있다며 돈을 넣어보래요.",[
+    C("소액만 넣어본다",{},{chance:{p:.3,ok:{assets:3000,happy:10},fail:{assets:-3000,happy:-11,relation:-6},okText:"운 좋게 수익이 났어요.",failText:"원금을 잃었어요…"},stat:{invest:1}}),
+    C("정중히 거절",{relation:-3,happy:3},{stat:{frugal:1}})]),
+  E("reunion","🎉","오랜 친구 재회",28,55,"any",["people"],"10년 만에 옛 친구를 우연히 만났어요.",[
+    C("술 한잔하며 회포 풀기",{assets:-50,happy:11,relation:10},{stat:{network:2}}),
+    C("연락처만 교환",{happy:6,relation:5})]),
+  E("pet","🐶","반려동물 입양",24,50,"any",["life"],"반려동물을 키우고 싶어요. 비용과 책임이 따라와요.",[
+    C("입양한다",{assets:-400,happy:13,relation:6,health:3},{timeline:"반려동물 가족 맞이 🐶"}),
+    C("아직은 시기상조",{happy:2,assets:200})]),
+  E("movejob","🏙️","지방 발령",26,45,"corp",["career"],"지방 지사로 발령이 났어요. 수당은 있지만 생활이 바뀌어요.",[
+    C("발령 수용",{assets:800,happy:-3,relation:-4,health:2},{stat:{career:2}}),
+    C("이직으로 회피",{happy:2},{pending:{years:1,ev:"offer"}})]),
+  E("startupside","💡","사이드 프로젝트",26,45,"any",["career"],"퇴근 후 사이드 프로젝트를 시작해볼까요?",[
+    C("본격 시작",{health:-4,happy:6},{chance:{p:.35,ok:{assets:4000,happy:11},fail:{assets:-500,happy:-4},okText:"프로젝트가 수익을 냈어요!",failText:"조용히 접었어요."},stat:{career:1}}),
+    C("휴식이 먼저",{happy:6,health:5})]),
+  E("inflation","🛒","물가 폭등 체감",28,59,"any",["money"],"장바구니 물가가 무섭게 올랐어요. 생활비를 줄여야 해요.",[
+    C("가계부 쓰고 절약 모드",{assets:500,happy:-2},{stat:{frugal:3}}),
+    C("수입을 늘리는 쪽으로",{health:-3,happy:3},{pending:{years:1,ev:"offer"}}),
+    C("그냥 산다",{assets:-500,happy:4})]),
+  E("weddingguest","💐","결혼식 하객 시즌",26,42,"any",["people"],"봄·가을 결혼식 시즌, 하객으로 불려 다녀요.",[
+    C("축하하러 다 다니기",{assets:-60,happy:7,relation:9},{stat:{network:2}}),
+    C("축의금만 보내기",{assets:-40,relation:3})]),
+  E("babyborn","👶","조카·친구 아이 탄생",26,45,"any",["people"],"가까운 사람이 아이를 낳았어요. 축하 선물을 준비해요.",[
+    C("선물 들고 방문",{assets:-80,happy:9,relation:9}),
+    C("축하 메시지 전송",{happy:5,relation:4})]),
+  E("diet","🥗","다이어트 결심",24,55,"any",["health"],"건강검진 수치를 보고 다이어트를 결심했어요.",[
+    C("식단+운동 병행",{assets:-150,health:11,happy:6},{stat:{healthCare:3}}),
+    C("간헐적 단식 도전",{health:7,happy:2},{stat:{healthCare:1}}),
+    C("내일부터 시작",{health:-3,happy:4})]),
+  E("sleep","😴","수면 부족 경고",24,55,"any",["health"],"스마트워치가 수면 점수 최하를 알려줘요.",[
+    C("수면 루틴 만들기",{health:10,happy:6},{stat:{healthCare:2}}),
+    C("커피로 버티기",{health:-6,happy:-2,assets:200})]),
+  E("networking","🤝","업계 모임 초대",26,52,"any",["people"],"업계 네트워킹 모임에 초대받았어요. 인맥이 기회가 될 수 있어요.",[
+    C("참석해 명함 돌리기",{assets:-50,happy:6,relation:8},{stat:{network:3},pending:{years:2,ev:"offer"}}),
+    C("집에서 쉬기",{happy:5,health:4})]),
+  E("volunteer","🌱","봉사활동 시작",24,59,"any",["life"],"주말 봉사활동을 시작해볼까요?",[
+    C("정기 봉사 시작",{happy:11,relation:9,health:3},{stat:{network:1}}),
+    C("기부로 대신",{assets:-200,happy:7,relation:4})]),
+  E("bookclub","📚","독서 모임",24,55,"any",["life"],"독서 모임에 초대받았어요. 책 한 권 읽을 시간이 필요해요.",[
+    C("참여하기",{happy:8,relation:7,health:2}),
+    C("혼자 읽기",{happy:6,health:2})])
   ];
   var ENDINGS=[
     {title:"👑 파이어족 달성",desc:"자산이 일하게 만든 인생. 이제 시간은 온전히 내 것."},
@@ -573,118 +933,240 @@
     {title:"🌱 무난한 평범러",desc:"큰 굴곡 없이 평온하게 흘러간 인생."},
     {title:"💸 카드값 롤러코스터",desc:"쓰는 재미로 살았지만 통장은 울고 있는 인생."},
     {title:"🫠 번아웃 생존자",desc:"힘들었지만 끝까지 버텨낸 인생. 이제 쉬어도 돼요."},
-    {title:"🔥 테토력 만렙 인생",desc:"추진력 하나로 여기까지 온 인생."}
+    {title:"🔥 테토력 만렙 인생",desc:"추진력 하나로 여기까지 온 인생."},
+    {title:"🏢 임원 출신 인생",desc:"조직의 정점까지 올라간 커리어 인생."},
+    {title:"🧑‍💻 자유로운 프리랜서",desc:"내 시간은 내가 정하는 인생."},
+    {title:"🌇 황혼의 여유",desc:"노후 준비까지 마친 평온한 인생."},
+    {title:"🎓 배움의 인생",desc:"끊임없이 배우며 성장한 인생."}
   ];
+  var PORTFOLIOS={
+    safe:{name:"안전형(예금 위주)",ret:function(r){return 0.02;}},
+    bal:{name:"균형형(주식 중심)",ret:function(r){return -0.06+r*0.20;}},
+    stock:{name:"주식형",ret:function(r){return -0.10+r*0.28;}},
+    aggr:{name:"공격형(코인 포함)",ret:function(r){return -0.22+r*0.55;}}
+  };
   /* ===== 로직 ===== */
   function mulberry32(seed){var a=seed>>>0;return function(){a|=0;a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
   function clamp(v){return Math.max(3,Math.min(100,Math.round(v)));}
   function pickIdx(rand,arr){return Math.floor(rand()*arr.length);}
+  function jobPool(edu,exclude){return JOBS.map(function(j,i){return i;}).filter(function(i){return JOBS[i].edu<=edu&&!JOBS[i].special&&i!==exclude;});}
   function newGame(rand){
     var fam=pickIdx(rand,FAMILIES), tal=pickIdx(rand,TALENTS), edu=pickIdx(rand,EDUS), sty=pickIdx(rand,STYLES);
     var col=COLORS[pickIdx(rand,COLORS)], saju=SAJU[pickIdx(rand,SAJU)];
-    var pool=JOBS.map(function(j,i){return i;}).filter(function(i){return JOBS[i].edu<=edu;});
+    var pool=jobPool(edu,-1);
     var jobIdx=pool[pickIdx(rand,pool)];
     var job=JOBS[jobIdx];
     return {
-      v:1,phase:"start",age:20,family:fam,talent:tal,edu:edu,style:sty,color:col,saju:saju,
-      jobIdx:jobIdx,salary:Math.round(job.salary*(0.9+rand()*0.25)),
+      v:2,phase:"start",age:20,family:fam,talent:tal,edu:edu,style:sty,color:col,saju:saju,
+      jobIdx:jobIdx,rank:0,salary:Math.round(job.salary*(0.9+rand()*0.25)),
       assets:FAMILIES[fam].assets,happy:clamp(58+FAMILIES[fam].happy),health:clamp(72+(tal===1?8:0)),
       relation:clamp(55+(tal===3?10:0)),married:false,kids:0,rerollLeft:5,
-      seed:Math.floor(rand()*1e9),eventId:null,lastResult:"",history:[],timeline:[],usedEvents:[]
+      housing:0,car:false,portfolio:"safe",retired:false,
+      stats:{invest:0,healthCare:0,network:tal===3?2:0,career:0,frugal:0},
+      seed:Math.floor(rand()*1e9),eventId:null,offer:null,decadeMsg:"",
+      lastResult:"",history:[],timeline:[],usedEvents:[],pending:[]
     };
+  }
+  function migrate(s){
+    if(!s)return null;
+    if(s.v===2)return s;
+    if(s.v===1){
+      s.v=2;s.rank=s.rank||0;s.housing=s.housing||0;s.car=!!s.car;
+      s.portfolio=s.portfolio||"safe";s.retired=false;
+      s.stats=s.stats||{invest:0,healthCare:0,network:0,career:0,frugal:0};
+      s.pending=s.pending||[];s.offer=null;s.decadeMsg="";
+      if(s.rerollLeft===undefined)s.rerollLeft=s.rerollUsed?4:5;
+      return s;
+    }
+    return null;
   }
   function randOf(state){state.seed=(state.seed+1)>>>0;return mulberry32(state.seed*2654435761>>>0)();}
   function livingCost(state){
     var base=1950+Math.max(0,state.age-20)*16;
     if(state.married)base+=820;
     base+=state.kids*560;
+    if(state.housing===0)base+=420;          /* 월세 */
+    else if(state.housing===1)base+=180;     /* 전세 대출이자 */
+    else if(state.housing===2)base+=520;     /* 주담대 상환 */
+    if(state.car)base+=260;                  /* 유지비 */
     return Math.round(base*Math.pow(1.012,state.age-20)+state.salary*0.20);
   }
   function settleYear(state){
     var job=JOBS[state.jobIdx];
-    var interest=state.assets>0?Math.round(state.assets*0.02):Math.round(state.assets*0.07);
-    var takeHome=Math.round(state.salary*0.88);
+    var income=state.salary;
+    if(job.track==="free"&&!state.retired){
+      income=Math.round(state.salary*(0.7+randOf(state)*0.7)); /* 프리·자영업 변동 */
+    }
+    if(state.retired)income=Math.round(state.salary*0.45); /* 연금성 수입 */
+    var ret=0;
+    if(state.assets>0)ret=Math.round(state.assets*PORTFOLIOS[state.portfolio].ret(randOf(state)));
+    else ret=Math.round(state.assets*0.07);
+    var takeHome=Math.round(income*0.88);
     var living=livingCost(state);
-    var saved=takeHome-living+interest;
-    state.assets=Math.max(-30000,state.assets+saved);
-    state.history.push({age:state.age,salary:state.salary,living:living,saved:saved,assets:state.assets});
-    var growth=(job.growth+(state.talent===0?0.01:0))*(state.age>=55?0:state.age>=48?0.4:1);
-    state.salary=Math.min(25000,Math.round(state.salary*(1+growth)));
-    /* 나이 들수록 건강·행복 자연 변화 */
-    if(state.age>=45)state.health=clamp(state.health-(state.talent===1?1:2));
-    state.happy=clamp(state.happy+(state.talent===2?1:0));
-    if(state.talent===3)state.relation=clamp(state.relation+1);
+    var saved=takeHome-living+ret;
+    state.assets=Math.max(-40000,state.assets+saved);
+    state.history.push({age:state.age,salary:income,living:living,saved:saved,assets:state.assets});
+    var growth=(job.growth+(state.talent===0?0.01:0)+state.rank*0.004)*(state.age>=55?0:state.age>=48?0.4:1);
+    if(!state.retired)state.salary=Math.min(30000,Math.round(state.salary*(1+growth)));
+    if(state.age>=45)state.health=clamp(state.health-(state.talent===1?1:2)-(state.stats.healthCare>=6?1:0));
+    if(state.stats.healthCare>=8&&state.age<55)state.health=clamp(state.health+1);
+    state.happy=clamp(state.happy+(state.talent===2?1:0)+Math.round((52-state.happy)*0.09));
+    state.relation=clamp(state.relation+(state.talent===3?1:0)+Math.round((55-state.relation)*0.07));
     state.age+=1;
+    if(state.age===30||state.age===40||state.age===50){
+      var label=state.age===30?"🌱 30대 시작":state.age===40?"🌳 40대 시작":"🌇 50대, 인생 후반전";
+      var sub=state.age===30?"결혼·전세·청약·이직, 큰 선택들이 몰려와요.":
+              state.age===40?"학원비·부모님·승진 경쟁, 책임이 무거워지는 시기예요.":
+              "명예퇴직·노후 준비·건강, 마무리를 설계할 때예요.";
+      state.decadeMsg=label+" — "+sub;
+      state.timeline.push(state.age+"세 "+label);
+    }
     return saved;
   }
-  function eligibleEvents(state){
-    return EVENTS.filter(function(e){
-      if(state.age<e.min||state.age>e.max)return false;
-      if(e.cond==="single"&&state.married)return false;
-      if(e.cond==="married"&&!state.married)return false;
-      if(e.cond==="kids"&&state.kids===0)return false;
-      return true;
-    });
+  function condOk(state,cond){
+    switch(cond){
+      case "single":return !state.married;
+      case "married":return state.married;
+      case "kids":return state.kids>0;
+      case "rent":return state.housing<2;
+      case "own":return state.housing>=2;
+      case "car":return state.car;
+      case "nocar":return !state.car;
+      case "corp":return JOBS[state.jobIdx].track==="corp"&&!state.retired;
+      case "rich":return state.assets>=30000;
+      default:return true;
+    }
+  }
+  function eventWeight(state,e){
+    var w=1;
+    var st=state.stats;
+    if(e.tags.indexOf("invest")>=0)w+=Math.max(0,st.invest)*0.25;
+    if(e.tags.indexOf("people")>=0)w+=Math.max(0,st.network)*0.2;
+    if(e.tags.indexOf("health")>=0)w+=Math.max(0,st.healthCare)*0.15;
+    if(e.tags.indexOf("career")>=0)w+=Math.max(0,st.career)*0.2;
+    if(e.tags.indexOf("money")>=0)w+=Math.max(0,st.frugal)*0.15;
+    return w;
+  }
+  function findEvent(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return null;}
+  function makeOffer(state){
+    var pool=jobPool(state.edu,state.jobIdx);
+    var idx=pool[Math.floor(randOf(state)*pool.length)];
+    var job=JOBS[idx];
+    var salary=Math.round(Math.max(job.salary,state.salary)*(0.95+randOf(state)*0.35));
+    state.offer={jobIdx:idx,salary:salary};
   }
   function pickEvent(state){
-    var pool=eligibleEvents(state);
-    var fresh=pool.filter(function(e){return state.usedEvents.indexOf(e.id)<0;});
-    if(fresh.length)pool=fresh;
-    var e=pool[Math.floor(randOf(state)*pool.length)];
-    state.eventId=e.id;
-    state.usedEvents.push(e.id);
-    if(state.usedEvents.length>14)state.usedEvents.shift();
-    return e;
+    /* 연쇄 사건 우선 */
+    for(var i=0;i<state.pending.length;i++){
+      var p=state.pending[i];
+      if(state.age>=p.atAge){
+        var pev=findEvent(p.ev);
+        if(pev&&state.usedEvents.indexOf(pev.id)<0&&condOk(state,pev.cond)&&state.age>=pev.min&&state.age<=pev.max+6){
+          state.pending.splice(i,1);
+          state.eventId=pev.id;state.usedEvents.push(pev.id);
+          if(pev.type==="offer")makeOffer(state);else state.offer=null;
+          return pev;
+        }
+        if(state.age>p.atAge+6)state.pending.splice(i,1);
+      }
+    }
+    var pool=EVENTS.filter(function(e){
+      return state.age>=e.min&&state.age<=e.max&&condOk(state,e.cond)&&state.usedEvents.indexOf(e.id)<0;
+    });
+    if(!pool.length){ /* 안전망: 구간 내 미사용 사건이 없을 때만 가장 가까운 구간에서 */
+      pool=EVENTS.filter(function(e){return condOk(state,e.cond)&&state.usedEvents.indexOf(e.id)<0;});
+    }
+    var total=0,weights=pool.map(function(e){var w=eventWeight(state,e);total+=w;return w;});
+    var r=randOf(state)*total,chosen=pool[pool.length-1];
+    for(var j=0;j<pool.length;j++){r-=weights[j];if(r<=0){chosen=pool[j];break;}}
+    state.eventId=chosen.id;
+    state.usedEvents.push(chosen.id);
+    if(chosen.type==="offer")makeOffer(state);else state.offer=null;
+    return chosen;
   }
   function applyFx(state,fx){
     if(!fx)return;
-    if(fx.assets)state.assets=Math.max(-30000,state.assets+fx.assets);
+    if(fx.assets)state.assets=Math.max(-40000,state.assets+fx.assets);
     if(fx.happy)state.happy=clamp(state.happy+fx.happy);
     if(fx.health)state.health=clamp(state.health+fx.health);
     if(fx.relation)state.relation=clamp(state.relation+fx.relation);
-    if(fx.salaryMul)state.salary=Math.min(25000,Math.round(state.salary*fx.salaryMul));
+    if(fx.salaryMul)state.salary=Math.min(30000,Math.round(state.salary*fx.salaryMul));
     if(fx.salaryAdd)state.salary+=fx.salaryAdd;
+    if(fx.rankUp&&JOBS[state.jobIdx].track==="corp"){
+      state.rank=Math.min(RANKS.length-1,state.rank+1);
+      state.salary=Math.min(30000,Math.round(state.salary*1.14));
+      state.timeline.push(state.age+"세 "+RANKS[state.rank]+" 승진 🏆");
+    }
+    if(fx.housing!==undefined)state.housing=fx.housing;
+    if(fx.car!==undefined)state.car=fx.car;
   }
   function applyChoice(state,choiceIdx){
-    var ev=null;
-    for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===state.eventId)ev=EVENTS[i];
+    var ev=findEvent(state.eventId);
     if(!ev)return "";
     var ch=ev.choices[choiceIdx]||ev.choices[0];
     applyFx(state,ch.fx);
     var result="";
-    if(ch.jobChange){
-      var pool=JOBS.map(function(j,i){return i;}).filter(function(i){return JOBS[i].edu<=state.edu&&i!==state.jobIdx;});
+    if(ch.stat)for(var k in ch.stat)state.stats[k]=(state.stats[k]||0)+ch.stat[k];
+    if(ch.portfolio)state.portfolio=ch.portfolio;
+    if(ch.housing!==undefined)state.housing=ch.housing;
+    if(ch.car!==undefined)state.car=ch.car;
+    if(ch.eduUp)state.edu=Math.min(3,state.edu+1);
+    if(ch.retireEarly){state.retired=true;state.timeline.push(state.age+"세 명예퇴직 🌇");}
+    if(ch.jobSet){
+      var map={freelance:24,business:25,creator:26};
+      state.jobIdx=map[ch.jobSet];state.rank=0;
+      state.salary=Math.round(JOBS[state.jobIdx].salary*(0.9+randOf(state)*0.3));
+      state.timeline.push(state.age+"세 "+JOBS[state.jobIdx].name+"(으)로 전환");
+      result+="새 길: "+JOBS[state.jobIdx].name+". ";
+    }
+    if(ch.offerAccept&&state.offer){
+      state.jobIdx=state.offer.jobIdx;state.salary=state.offer.salary;state.rank=Math.max(0,state.rank-0);
+      state.timeline.push(state.age+"세 "+JOBS[state.jobIdx].name+"(으)로 이직 💼");
+      result+="이직 성공! "+JOBS[state.jobIdx].name+" 연봉 "+fmtMoney(state.salary)+". ";
+      state.offer=null;
+    }else if(ch.jobChange){
+      var pool=jobPool(state.edu,state.jobIdx);
       state.jobIdx=pool[Math.floor(randOf(state)*pool.length)];
       result+="새 직업: "+JOBS[state.jobIdx].name+". ";
     }
     if(ch.chance){
       var p=ch.chance.p+(state.talent===4?0.08:0);
+      if(ev.tags.indexOf("career")>=0)p+=Math.min(0.12,Math.max(0,state.stats.career)*0.015);
+      if(ev.tags.indexOf("invest")>=0)p+=Math.min(0.08,Math.max(0,state.stats.invest)*0.01);
       if(randOf(state)<p){applyFx(state,ch.chance.ok);result+=ch.chance.okText;}
       else{applyFx(state,ch.chance.fail);result+=ch.chance.failText;}
     }
     if(ch.marry&&!state.married){state.married=true;state.timeline.push(state.age+"세 결혼 💍");}
     if(ch.marryChance&&!state.married&&randOf(state)<ch.marryChance){state.married=true;state.happy=clamp(state.happy+8);state.timeline.push(state.age+"세 결혼 💍");result+=" 그리고 결혼까지 골인!";}
     if(ch.kid){state.kids+=1;state.timeline.push(state.age+"세 아이 탄생 👶");}
-    if((Math.abs((ch.fx&&ch.fx.assets)||0)>=3000||ch.jobChange)&&ev.id!=="marry")state.timeline.push(state.age+"세 "+ev.title);
+    if(ch.pending)state.pending.push({atAge:state.age+ch.pending.years,ev:ch.pending.ev});
+    if(ch.timeline)state.timeline.push(state.age+"세 "+ch.timeline);
+    else if(Math.abs((ch.fx&&ch.fx.assets)||0)>=5000)state.timeline.push(state.age+"세 "+ev.title);
     state.lastResult=result||"선택 완료. 한 해가 흘렀어요.";
+    state.decadeMsg="";
     settleYear(state);
     if(state.age>=60){state.phase="end";}
     else pickEvent(state);
     return state.lastResult;
   }
   function endingFor(state){
-    var assetScore=Math.max(0,Math.min(100,state.assets/1800));
+    var assetScore=Math.max(0,Math.min(100,state.assets/2400));
     var score=Math.round(assetScore*0.45+state.happy*0.25+state.health*0.15+state.relation*0.15);
     var grade=score>=80?"S":score>=65?"A":score>=50?"B":score>=35?"C":"D";
     var title;
-    if(state.assets>=250000)title=ENDINGS[0];
-    else if(state.assets>=100000&&state.happy>=55)title=ENDINGS[1];
+    if(state.assets>=300000)title=ENDINGS[0];
+    else if(state.rank>=4&&score>=55)title=ENDINGS[14];
+    else if(state.housing>=2&&state.assets>=120000&&state.happy>=55)title=ENDINGS[1];
     else if(state.assets<0)title=ENDINGS[11];
-    else if(state.happy>=82)title=ENDINGS[4];
-    else if(state.health>=85)title=ENDINGS[7];
-    else if(state.relation>=85)title=ENDINGS[6];
+    else if(JOBS[state.jobIdx].name==="자영업 사장"&&state.assets>=30000)title=ENDINGS[3];
+    else if(JOBS[state.jobIdx].track==="free"&&state.happy>=72&&state.assets<80000)title=ENDINGS[15];
+    else if(state.health>=88)title=ENDINGS[7];
+    else if(state.relation>=90)title=ENDINGS[6];
+    else if(state.edu>=3&&state.stats.career>=6)title=ENDINGS[17];
     else if(state.happy>=68&&state.health>=65)title=ENDINGS[5];
+    else if(state.assets>=60000&&state.happy>=60)title=ENDINGS[16];
     else if(state.assets>=30000)title=ENDINGS[8];
+    else if(state.happy>=85)title=ENDINGS[4];
     else if(state.style===0&&score>=55)title=ENDINGS[13];
     else if(state.health<=35)title=ENDINGS[12];
     else if(score>=45&&score<60)title=ENDINGS[10];
@@ -701,8 +1183,14 @@
     else s=s.trim()+" 원";
     return (neg?"-":"")+s.trim();
   }
+  function jobLabel(state){
+    var j=JOBS[state.jobIdx];
+    if(state.retired)return j.name+" (은퇴)";
+    if(j.track==="corp")return j.name+" "+RANKS[state.rank];
+    return j.name;
+  }
   if(typeof module!=="undefined"&&module.exports){
-    module.exports={JOBS:JOBS,EVENTS:EVENTS,ENDINGS:ENDINGS,newGame:newGame,settleYear:settleYear,livingCost:livingCost,pickEvent:pickEvent,applyChoice:applyChoice,endingFor:endingFor,fmtMoney:fmtMoney,mulberry32:mulberry32,eligibleEvents:eligibleEvents};
+    module.exports={JOBS:JOBS,EVENTS:EVENTS,ENDINGS:ENDINGS,RANKS:RANKS,HOUSING:HOUSING,newGame:newGame,migrate:migrate,settleYear:settleYear,livingCost:livingCost,pickEvent:pickEvent,applyChoice:applyChoice,endingFor:endingFor,fmtMoney:fmtMoney,mulberry32:mulberry32,condOk:condOk,findEvent:findEvent};
   }
   if(typeof document==="undefined")return;
   /* ===== UI ===== */
@@ -728,24 +1216,50 @@
     $("draw-grid").innerHTML=cards.map(function(c,i){
       return '<div class="draw-card" style="animation-delay:'+(i*0.18)+'s"><div class="d-lab">'+c[0]+'</div><div class="d-val">'+esc(c[1])+'</div><div class="d-desc">'+esc(c[2])+"</div></div>";
     }).join("");
-    $("start-job").textContent="첫 직업: "+JOBS[state.jobIdx].name+" · 연봉 "+fmtMoney(state.salary)+" · 시작 자산 "+fmtMoney(state.assets);
+    $("start-job").textContent="첫 직업: "+jobLabel(state)+" · 연봉 "+fmtMoney(state.salary)+" · 시작 자산 "+fmtMoney(state.assets);
     $("reroll-btn").disabled=!(state.rerollLeft>0);
-    $("reroll-btn").textContent=state.rerollUsed?"다시 뽑기 사용 완료":"운명 다시 뽑기 (5회 남음)";
+    $("reroll-btn").textContent=state.rerollLeft>0?("운명 다시 뽑기 ("+state.rerollLeft+"회 남음)"):"다시 뽑기 사용 완료";
+  }
+  function profileChips(){
+    var chips=["🏠 "+HOUSING[state.housing],state.car?"🚗 자동차 있음":"🚇 대중교통","📊 "+PORTFOLIOS[state.portfolio].name];
+    if(state.married)chips.push("💍 기혼");
+    if(state.kids)chips.push("👶 아이 "+state.kids+"명");
+    var st=state.stats,tags=[];
+    if(st.invest>=4)tags.push("투자 성향");
+    if(st.healthCare>=4)tags.push("건강 관리파");
+    if(st.network>=4)tags.push("인맥 부자");
+    if(st.career>=4)tags.push("커리어 지향");
+    if(st.frugal>=4)tags.push("알뜰파");
+    return chips.concat(tags.map(function(t){return "✨ "+t;})).map(function(c){
+      return '<span class="chip">'+esc(c)+"</span>";
+    }).join("");
   }
   function renderPlay(){
     $("start-card").hidden=true;$("play-card").hidden=false;$("end-card").hidden=true;$("ledger-card").hidden=false;
     $("p-age").textContent=state.age+"세";
-    $("p-job").textContent=JOBS[state.jobIdx].name+(state.married?" · 기혼":"")+(state.kids?" · 아이 "+state.kids:"");
+    $("p-job").textContent=jobLabel(state);
     $("p-salary").textContent=fmtMoney(state.salary);
     $("p-assets").textContent=fmtMoney(state.assets);
     $("p-assets").style.color=state.assets<0?"var(--red)":"";
+    $("profile-chips").innerHTML=profileChips();
     $("stat-bars").innerHTML=statBar("행복","😊",state.happy,"#F5B84C")+statBar("건강","💪",state.health,"#12B76A")+statBar("관계","🤝",state.relation,"#7C5CFC");
     $("life-progress").style.width=Math.min(100,(state.age-20)/40*100)+"%";
-    var ev=null;
-    for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===state.eventId)ev=EVENTS[i];
+    var banner=$("decade-banner");
+    if(state.decadeMsg){banner.hidden=false;banner.textContent=state.decadeMsg;}
+    else banner.hidden=true;
+    var ev=findEvent(state.eventId);
     if(ev){
       $("ev-title").textContent=ev.emoji+" "+state.age+"세 · "+ev.title;
       $("ev-text").textContent=ev.text;
+      var offerBox=$("offer-box");
+      if(ev.type==="offer"&&state.offer){
+        var oj=JOBS[state.offer.jobIdx];
+        offerBox.hidden=false;
+        offerBox.innerHTML=
+          '<div class="offer-col"><div class="o-lab">지금 직장</div><div class="o-val">'+esc(jobLabel(state))+'</div><div class="o-sub">연봉 '+fmtMoney(state.salary)+' · 안정성 '+Math.round(JOBS[state.jobIdx].stab*100)+'%</div></div>'+
+          '<div class="offer-vs">VS</div>'+
+          '<div class="offer-col hot"><div class="o-lab">이직 제안</div><div class="o-val">'+esc(oj.name)+'</div><div class="o-sub">연봉 '+fmtMoney(state.offer.salary)+' · 안정성 '+Math.round(oj.stab*100)+'%</div></div>';
+      }else offerBox.hidden=true;
       $("ev-choices").innerHTML="";
       ev.choices.forEach(function(ch,idx){
         var b=document.createElement("button");
@@ -759,15 +1273,18 @@
   }
   function renderLedger(){
     var rows=state.history.slice(-8);
-    if(!rows.length){$("ledger-body").innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--sub2)">아직 정산 기록이 없어요</td></tr>';$("asset-chart").innerHTML="";return;}
+    if(!rows.length){$("ledger-body").innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--sub2)">아직 정산 기록이 없어요</td></tr>';$("asset-chart").innerHTML="";$("chart-labels").innerHTML="";return;}
     $("ledger-body").innerHTML=rows.map(function(h){
       return "<tr><td class='num'>"+h.age+"세</td><td class='num'>"+h.salary.toLocaleString()+"</td><td class='num'>"+h.living.toLocaleString()+"</td><td class='num' style='color:"+(h.saved<0?"var(--red)":"var(--green)")+"'>"+(h.saved>0?"+":"")+h.saved.toLocaleString()+"</td><td class='num'><b>"+h.assets.toLocaleString()+"</b></td></tr>";
     }).join("");
     var max=Math.max.apply(null,state.history.map(function(h){return Math.abs(h.assets);}).concat([1000]));
+    var peak=state.history.reduce(function(a,h){return h.assets>a.assets?h:a;},state.history[0]);
     $("asset-chart").innerHTML=state.history.map(function(h){
       var pct=Math.max(3,Math.abs(h.assets)/max*100);
-      return '<span class="chart-bar'+(h.assets<0?" neg":"")+'" style="height:'+pct+'%" title="'+h.age+"세 "+fmtMoney(h.assets)+'"></span>';
+      var cls="chart-bar"+(h.assets<0?" neg":h===peak?" peak":"");
+      return '<span class="'+cls+'" style="height:'+pct+'%" title="'+h.age+"세 "+fmtMoney(h.assets)+'"></span>';
     }).join("");
+    $("chart-labels").innerHTML="<span>20세</span><span>최고 "+peak.age+"세 "+fmtMoney(peak.assets)+"</span><span>"+state.history[state.history.length-1].age+"세</span>";
   }
   function renderEnd(){
     $("start-card").hidden=true;$("play-card").hidden=true;$("end-card").hidden=false;$("ledger-card").hidden=false;
@@ -778,7 +1295,8 @@
     $("e-summary").innerHTML=
       '<div class="lucky-box"><div class="l-label">최종 자산</div><div class="l-value num">'+fmtMoney(state.assets)+"</div></div>"+
       '<div class="lucky-box"><div class="l-label">행복 / 건강 / 관계</div><div class="l-value num">'+state.happy+" / "+state.health+" / "+state.relation+"</div></div>"+
-      '<div class="lucky-box"><div class="l-label">마지막 직업</div><div class="l-value">'+esc(JOBS[state.jobIdx].name)+"</div></div>";
+      '<div class="lucky-box"><div class="l-label">마지막 직업</div><div class="l-value">'+esc(jobLabel(state))+"</div></div>"+
+      '<div class="lucky-box"><div class="l-label">주거</div><div class="l-value">'+esc(HOUSING[state.housing])+"</div></div>";
     var tl=state.timeline.length?state.timeline:["큰 굴곡 없이 흘러간 인생"];
     $("e-timeline").innerHTML=tl.map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
     renderLedger();
@@ -794,8 +1312,8 @@
     state=newGame(Math.random);
     save();render();
   }
-  var saved=load();
-  if(saved&&saved.v===1){state=saved;if(state.rerollLeft===undefined)state.rerollLeft=state.rerollUsed?4:5;render();}
+  var saved=migrate(load());
+  if(saved){state=saved;if(state.phase==="play"&&!findEvent(state.eventId))pickEvent(state);render();}
   else freshGame();
   $("reroll-btn").addEventListener("click",function(){
     if(!(state.rerollLeft>0))return;
@@ -806,14 +1324,13 @@
   });
   $("start-btn").addEventListener("click",function(){
     state.phase="play";
-    state.timeline.push("20세 "+JOBS[state.jobIdx].name+"으로 사회생활 시작");
+    state.timeline.push("20세 "+jobLabel(state)+"으로 사회생활 시작");
     pickEvent(state);
     save();render();
   });
   $("fast-btn").addEventListener("click",function(){
     for(var i=0;i<5&&state.phase==="play";i++){
-      var ev=null;
-      for(var j=0;j<EVENTS.length;j++)if(EVENTS[j].id===state.eventId)ev=EVENTS[j];
+      var ev=findEvent(state.eventId);
       var idx=ev?Math.floor(Math.random()*ev.choices.length):0;
       applyChoice(state,idx);
     }
