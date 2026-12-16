@@ -287,6 +287,39 @@
   html[data-theme="dark"] .chip{background:var(--surface2)}
   html[data-theme="dark"] .offer-col{background:var(--surface)}
   html[data-theme="dark"] .offer-col.hot{background:var(--violet-weak)}
+
+  /* life-game polish v3: 피드백·몰입 */
+  .result-banner{background:var(--surface2,#F7F8FA);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 12px;animation:resultin .35s ease both}
+  @keyframes resultin{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+  .result-banner .r-text{font-size:13.5px;font-weight:800;line-height:1.5}
+  .delta-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .delta{font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;background:var(--surface,#fff);border:1px solid var(--line)}
+  .delta.up{color:var(--green);border-color:#BDE8D2;background:var(--green-weak,#E7F8F0)}
+  .delta.down{color:var(--red);border-color:#F3C2C2;background:#FDECEC}
+  .event-card{animation:cardin .38s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes cardin{0%{opacity:0;transform:translateY(14px) scale(.985)}100%{opacity:1;transform:none}}
+  .choice{display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .08s,border-color .15s,background .15s}
+  .choice:active{transform:scale(.985)}
+  .choice .c-hint{flex:none;font-size:12px;font-weight:900;letter-spacing:.01em;opacity:.85}
+  .age-pop{animation:agepop .4s ease both;display:inline-block}
+  @keyframes agepop{0%{transform:scale(1.35)}100%{transform:none}}
+  .status .s-value{font-size:15px;white-space:nowrap}
+  .play-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .play-head .job{font-size:14px;font-weight:900;min-width:0}
+  .play-head .age-lab{flex:none;font-size:12px;font-weight:800;color:var(--sub2)}
+  .char-line{text-align:center;font-size:14.5px;font-weight:800;line-height:1.6;margin:2px 0 12px}
+  .char-line b{color:var(--violet,#7C5CFC)}
+  .grade-badge{width:74px;height:74px;margin:2px auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;background:linear-gradient(145deg,#9D84FF,#6D4DF0);box-shadow:0 6px 18px rgba(124,92,252,.35);animation:agepop .5s ease both}
+  .grade-badge.gS{background:linear-gradient(145deg,#F5B84C,#E8930C);box-shadow:0 6px 18px rgba(232,147,12,.4)}
+  .grade-badge.gD{background:linear-gradient(145deg,#ADB5BD,#868E96);box-shadow:none}
+  .e-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .e-grid .lucky-box{padding:13px 8px}
+  .e-grid .l-value{font-size:16px;word-break:keep-all}
+  details.ledger-fold{border:0;padding:0}
+  details.ledger-fold summary{font-size:13px;color:var(--sub);padding:10px 22px 10px 0}
+  html[data-theme="dark"] .delta{background:var(--surface)}
+  html[data-theme="dark"] .delta.up{background:var(--green-weak);border-color:#1E4A38}
+  html[data-theme="dark"] .delta.down{background:#3A1717;border-color:#5C2626}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
@@ -294,7 +327,7 @@
 <div class="wrap">
 <div class="theme-row"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙 다크</button></div>
 <nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="../">홈</a><a href="https://lsh0575.github.io/welfare-calculator/">복지 지원금</a><a href="../salary-calculator/">연봉·실수령액</a><a href="../cheongyak-calculator/">청약 가점</a><a href="../eitc-calculator/">근로·자녀장려금</a><a href="../loan-calculator/">대출·DSR</a><a href="../severance-calculator/">퇴직금·실업급여</a><a href="../acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="../magic-number-calculator/">매직넘버</a><a href="../winrate-calculator/">승률·상대전적</a><a href="../reaction-test/">반응속도 테스트</a><a href="../number-code/">숫자 코드 추리</a><a href="../memory-test/">기억력 테스트</a><a href="../personality-test/">성격 유형 테스트</a><a href="../daily-fortune/">오늘의 운세</a><a href="./" aria-current="page">랜덤 인생 게임</a></div></nav>
-  <header class="hero">
+  <header class="hero" id="hero">
     <span class="tagline"><i></i>무료 웹게임 · 한 판 3~6분</span>
     <h1>랜덤 인생 게임</h1>
     <p class="lead">집안·재능·학력·성향까지 랜덤으로 뽑고, 20세부터 60세 은퇴까지 한국 생활 밀착 사건들을 선택하며 살아보는 인생 시뮬레이션입니다. 전세·청약·연말정산·치킨값까지, 당신의 인생은 어떻게 흘러갈까요?</p>
@@ -303,6 +336,7 @@
 
   <section class="card" id="start-card" aria-label="인생 출발 조건 뽑기">
     <h2>🎲 당신의 출발 조건</h2>
+    <p class="char-line" id="char-line"></p>
     <div class="draw-grid" id="draw-grid"></div>
     <p class="body" id="start-job" style="text-align:center;font-weight:800;color:var(--text)"></p>
     <button type="button" class="btn primary" id="start-btn">이 인생으로 시작하기</button>
@@ -313,16 +347,19 @@
   </section>
 
   <section class="card" id="play-card" aria-label="인생 진행" hidden>
+    <div class="play-head"><span class="job" id="p-job"></span><span class="age-lab" id="p-age-lab"></span></div>
     <div class="status-row">
       <div class="status"><div class="s-label">나이</div><div class="s-value num" id="p-age"></div></div>
       <div class="status"><div class="s-label">연봉</div><div class="s-value num" id="p-salary"></div></div>
       <div class="status"><div class="s-label">자산</div><div class="s-value num" id="p-assets"></div></div>
     </div>
-    <p class="body" id="p-job" style="text-align:center;font-weight:800;color:var(--text);margin-bottom:10px"></p>
     <div class="progress-wrap"><div class="progress-bar" id="life-progress"></div></div>
     <div class="chip-row" id="profile-chips"></div>
     <div id="stat-bars"></div>
-    <p class="game-msg" id="last-result" role="status" style="text-align:left;font-size:13px;color:var(--sub);font-weight:700;min-height:20px"></p>
+    <div class="result-banner" id="result-banner" role="status" hidden>
+      <div class="r-text" id="last-result"></div>
+      <div class="delta-row" id="delta-row"></div>
+    </div>
     <p class="decade-banner" id="decade-banner" hidden></p>
     <div class="event-card">
       <p class="q-count">올해의 사건</p>
@@ -339,12 +376,13 @@
   </section>
 
   <section class="card" id="end-card" aria-label="인생 엔딩" hidden>
+    <div class="grade-badge" id="e-badge">?</div>
     <p class="q-count" id="e-grade" style="text-align:center"></p>
     <div class="type-hero">
-      <p class="type-nick" id="e-title" style="font-size:26px"></p>
+      <p class="type-nick" id="e-title" style="font-size:27px"></p>
       <p class="body" id="e-desc"></p>
     </div>
-    <div class="lucky-row" id="e-summary"></div>
+    <div class="e-grid" id="e-summary"></div>
     <h2 style="margin-top:18px">인생 타임라인</h2>
     <ul class="timeline" id="e-timeline"></ul>
     <div class="btn-row">
@@ -358,12 +396,15 @@
     <h2>📊 인생 가계부 (단위: 만 원)</h2>
     <div class="asset-chart" id="asset-chart" aria-hidden="true"></div>
     <div class="chart-labels" id="chart-labels"></div>
+    <details class="ledger-fold">
+      <summary>연도별 정산표 보기</summary>
     <div class="table-wrap">
       <table class="ledger">
         <thead><tr><th>나이</th><th>연봉</th><th>생활비</th><th>저축</th><th>자산</th></tr></thead>
         <tbody id="ledger-body"></tbody>
       </table>
     </div>
+    </details>
     <p class="body" style="font-size:12px;color:var(--sub2)">실수령은 연봉의 88%, 자산에는 연 2% 수익(빚은 7% 이자)이 붙는 게임 속 계산입니다.</p>
   </section>
 
@@ -974,7 +1015,7 @@
       s.v=2;s.rank=s.rank||0;s.housing=s.housing||0;s.car=!!s.car;
       s.portfolio=s.portfolio||"safe";s.retired=false;
       s.stats=s.stats||{invest:0,healthCare:0,network:0,career:0,frugal:0};
-      s.pending=s.pending||[];s.offer=null;s.decadeMsg="";
+      s.pending=s.pending||[];s.offer=null;s.decadeMsg="";s.lastDelta=s.lastDelta||null;
       if(s.rerollLeft===undefined)s.rerollLeft=s.rerollUsed?4:5;
       return s;
     }
@@ -1100,9 +1141,12 @@
     if(fx.housing!==undefined)state.housing=fx.housing;
     if(fx.car!==undefined)state.car=fx.car;
   }
+  function snapshot(state){return {assets:state.assets,happy:state.happy,health:state.health,relation:state.relation,salary:state.salary};}
   function applyChoice(state,choiceIdx){
+    if(state.phase!=="play")return "";
     var ev=findEvent(state.eventId);
     if(!ev)return "";
+    var before=snapshot(state);
     var ch=ev.choices[choiceIdx]||ev.choices[0];
     applyFx(state,ch.fx);
     var result="";
@@ -1142,9 +1186,11 @@
     if(ch.pending)state.pending.push({atAge:state.age+ch.pending.years,ev:ch.pending.ev});
     if(ch.timeline)state.timeline.push(state.age+"세 "+ch.timeline);
     else if(Math.abs((ch.fx&&ch.fx.assets)||0)>=5000)state.timeline.push(state.age+"세 "+ev.title);
-    state.lastResult=result||"선택 완료. 한 해가 흘렀어요.";
     state.decadeMsg="";
     settleYear(state);
+    var after=snapshot(state);
+    state.lastDelta={assets:after.assets-before.assets,happy:after.happy-before.happy,health:after.health-before.health,relation:after.relation-before.relation,salary:after.salary-before.salary};
+    state.lastResult=result||"선택 완료. 한 해가 흘렀어요.";
     if(state.age>=60){state.phase="end";}
     else pickEvent(state);
     return state.lastResult;
@@ -1179,8 +1225,8 @@
     var eok=Math.floor(v/10000), rest=v%10000;
     var s="";
     if(eok>0)s+=eok+"억 ";
-    if(rest>0||eok===0)s+=rest.toLocaleString("ko-KR")+"만 원";
-    else s=s.trim()+" 원";
+    if(rest>0||eok===0)s+=rest.toLocaleString("ko-KR")+"만";
+    else s=s.trim();
     return (neg?"-":"")+s.trim();
   }
   function jobLabel(state){
@@ -1204,6 +1250,7 @@
     return '<div class="stat-row"><span class="stat-lab">'+emoji+" "+label+'</span><span class="stat-track"><span class="stat-fill" style="width:'+val+"%;background:"+color+'"></span></span><span class="stat-val num">'+val+"</span></div>";
   }
   function renderStart(){
+    $("hero").hidden=false;
     $("start-card").hidden=false;$("play-card").hidden=true;$("end-card").hidden=true;$("ledger-card").hidden=true;
     var cards=[
       ["집안 형편",FAMILIES[state.family].emoji+" "+FAMILIES[state.family].name,FAMILIES[state.family].desc],
@@ -1216,9 +1263,34 @@
     $("draw-grid").innerHTML=cards.map(function(c,i){
       return '<div class="draw-card" style="animation-delay:'+(i*0.18)+'s"><div class="d-lab">'+c[0]+'</div><div class="d-val">'+esc(c[1])+'</div><div class="d-desc">'+esc(c[2])+"</div></div>";
     }).join("");
+    $("char-line").innerHTML="<b>"+esc(FAMILIES[state.family].name)+"</b>에서 태어난 <b>"+esc(TALENTS[state.talent].name)+"</b>의 "+esc(EDUS[state.edu].name)+",<br>20세의 당신은 어떤 인생을 살까요?";
     $("start-job").textContent="첫 직업: "+jobLabel(state)+" · 연봉 "+fmtMoney(state.salary)+" · 시작 자산 "+fmtMoney(state.assets);
     $("reroll-btn").disabled=!(state.rerollLeft>0);
     $("reroll-btn").textContent=state.rerollLeft>0?("운명 다시 뽑기 ("+state.rerollLeft+"회 남음)"):"다시 뽑기 사용 완료";
+  }
+  function choiceHint(ch){
+    var fx=ch.fx||{},parts=[];
+    function dir(v){return v>0?"↑":v<0?"↓":"";}
+    if(fx.assets)parts.push("💰"+dir(fx.assets));
+    if(fx.happy)parts.push("😊"+dir(fx.happy));
+    if(fx.health)parts.push("💪"+dir(fx.health));
+    if(fx.relation)parts.push("🤝"+dir(fx.relation));
+    if(ch.chance)parts.push("🎲");
+    if(ch.marry||ch.marryChance)parts.push("💍");
+    if(ch.kid)parts.push("👶");
+    return parts.slice(0,4).join(" ");
+  }
+  function deltaChips(d){
+    if(!d)return "";
+    var out=[];
+    function chip(label,val,fmt){
+      if(!val)return;
+      out.push('<span class="delta '+(val>0?"up":"down")+'">'+label+" "+(val>0?"+":"−")+(fmt?fmt(Math.abs(val)):Math.abs(val))+"</span>");
+    }
+    chip("자산",d.assets,function(v){return fmtMoney(v);});
+    chip("연봉",d.salary,function(v){return fmtMoney(v);});
+    chip("행복",d.happy);chip("건강",d.health);chip("관계",d.relation);
+    return out.join("");
   }
   function profileChips(){
     var chips=["🏠 "+HOUSING[state.housing],state.car?"🚗 자동차 있음":"🚇 대중교통","📊 "+PORTFOLIOS[state.portfolio].name];
@@ -1235,9 +1307,11 @@
     }).join("");
   }
   function renderPlay(){
+    $("hero").hidden=true;
     $("start-card").hidden=true;$("play-card").hidden=false;$("end-card").hidden=true;$("ledger-card").hidden=false;
-    $("p-age").textContent=state.age+"세";
+    $("p-age").innerHTML='<span class="age-pop">'+state.age+"세</span>";
     $("p-job").textContent=jobLabel(state);
+    $("p-age-lab").textContent=state.age+"세 · 은퇴까지 "+Math.max(0,60-state.age)+"년";
     $("p-salary").textContent=fmtMoney(state.salary);
     $("p-assets").textContent=fmtMoney(state.assets);
     $("p-assets").style.color=state.assets<0?"var(--red)":"";
@@ -1263,12 +1337,19 @@
       $("ev-choices").innerHTML="";
       ev.choices.forEach(function(ch,idx){
         var b=document.createElement("button");
-        b.type="button";b.className="choice";b.textContent=ch.label;
+        b.type="button";b.className="choice";
+        var hint=choiceHint(ch);
+        b.innerHTML="<span>"+esc(ch.label)+"</span>"+(hint?'<span class="c-hint">'+hint+"</span>":"");
         b.addEventListener("click",function(){applyChoice(state,idx);save();render();});
         $("ev-choices").appendChild(b);
       });
     }
-    $("last-result").textContent=state.lastResult||"";
+    var banner=$("result-banner");
+    if(state.lastResult){
+      banner.hidden=false;
+      $("last-result").textContent=state.lastResult;
+      $("delta-row").innerHTML=deltaChips(state.lastDelta);
+    }else banner.hidden=true;
     renderLedger();
   }
   function renderLedger(){
@@ -1287,8 +1368,10 @@
     $("chart-labels").innerHTML="<span>20세</span><span>최고 "+peak.age+"세 "+fmtMoney(peak.assets)+"</span><span>"+state.history[state.history.length-1].age+"세</span>";
   }
   function renderEnd(){
+    $("hero").hidden=true;
     $("start-card").hidden=true;$("play-card").hidden=true;$("end-card").hidden=false;$("ledger-card").hidden=false;
     var e=endingFor(state);
+    var badge=$("e-badge");badge.textContent=e.grade;badge.className="grade-badge"+(e.grade==="S"?" gS":e.grade==="D"?" gD":"");
     $("e-grade").textContent=e.grade+"등급 · 인생 점수 "+e.score+"점";
     $("e-title").textContent=e.title;
     $("e-desc").textContent=e.desc;
@@ -1329,11 +1412,14 @@
     save();render();
   });
   $("fast-btn").addEventListener("click",function(){
+    var before=snapshot(state);
     for(var i=0;i<5&&state.phase==="play";i++){
       var ev=findEvent(state.eventId);
       var idx=ev?Math.floor(Math.random()*ev.choices.length):0;
       applyChoice(state,idx);
     }
+    var after=snapshot(state);
+    state.lastDelta={assets:after.assets-before.assets,happy:after.happy-before.happy,health:after.health-before.health,relation:after.relation-before.relation,salary:after.salary-before.salary};
     state.lastResult="5년이 후다닥 지나갔어요. (선택은 랜덤)";
     save();render();
   });
