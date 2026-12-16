@@ -132,5 +132,12 @@
       <pubDate>Wed, 16 Dec 2026 13:05:00 +0900</pubDate>
       <description>랜덤 인생 게임 | 20세부터 은퇴까지 인생 시뮬레이션</description>
     </item>
+    <item>
+      <title>힛 or 스테이 | AI 상대 카드 베팅 게임</title>
+      <link>https://lsh0575.github.io/hit-stay/</link>
+      <guid isPermaLink="true">https://lsh0575.github.io/hit-stay/</guid>
+      <pubDate>Wed, 16 Dec 2026 18:30:00 +0900</pubDate>
+      <description>힛 or 스테이 | AI 상대 카드 베팅 게임</description>
+    </item>
   </channel>
 </rss>
