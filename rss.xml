@@ -111,5 +111,19 @@
       <pubDate>Wed, 16 Dec 2026 09:50:00 +0900</pubDate>
       <description>기억력 테스트 | 타일 위치 기억 게임·레벨 도전</description>
     </item>
+    <item>
+      <title>성격 유형 테스트 | 12문항 16가지 유형 결과</title>
+      <link>https://lsh0575.github.io/personality-test/</link>
+      <guid isPermaLink="true">https://lsh0575.github.io/personality-test/</guid>
+      <pubDate>Wed, 16 Dec 2026 10:55:00 +0900</pubDate>
+      <description>성격 유형 테스트 | 12문항 16가지 유형 결과</description>
+    </item>
+    <item>
+      <title>오늘의 운세 | 총운 점수·행운 숫자·색상 매일 확인</title>
+      <link>https://lsh0575.github.io/daily-fortune/</link>
+      <guid isPermaLink="true">https://lsh0575.github.io/daily-fortune/</guid>
+      <pubDate>Wed, 16 Dec 2026 10:55:00 +0900</pubDate>
+      <description>오늘의 운세 | 총운 점수·행운 숫자·색상 매일 확인</description>
+    </item>
   </channel>
 </rss>
