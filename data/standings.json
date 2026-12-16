@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -10,10 +10,10 @@
      "rank": 1,
      "name": "안양 정관장",
      "win": 15,
-     "loss": 6,
+     "loss": 7,
      "draw": 0,
-     "played": 21,
-     "remaining": 33
+     "played": 22,
+     "remaining": 32
     },
     {
      "rank": 2,
@@ -62,21 +62,21 @@
     },
     {
      "rank": 7,
+     "name": "부산 KCC",
+     "win": 10,
+     "loss": 12,
+     "draw": 0,
+     "played": 22,
+     "remaining": 32
+    },
+    {
+     "rank": 8,
      "name": "수원 KT",
      "win": 9,
      "loss": 11,
      "draw": 0,
      "played": 20,
      "remaining": 34
-    },
-    {
-     "rank": 8,
-     "name": "부산 KCC",
-     "win": 9,
-     "loss": 12,
-     "draw": 0,
-     "played": 21,
-     "remaining": 33
     },
     {
      "rank": 9,
@@ -107,11 +107,11 @@
     {
      "rank": 1,
      "name": "신한은행 에스버드",
-     "win": 7,
+     "win": 8,
      "loss": 5,
      "draw": 0,
-     "played": 12,
-     "remaining": 18
+     "played": 13,
+     "remaining": 17
     },
     {
      "rank": 2,
@@ -144,10 +144,10 @@
      "rank": 5,
      "name": "우리은행 우리WON",
      "win": 6,
-     "loss": 6,
+     "loss": 7,
      "draw": 0,
-     "played": 12,
-     "remaining": 18
+     "played": 13,
+     "remaining": 17
     },
     {
      "rank": 6,
@@ -214,20 +214,20 @@
     {
      "rank": 6,
      "name": "OK저축은행",
-     "win": 3,
+     "win": 4,
      "loss": 8,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 7,
      "name": "KB손해보험",
      "win": 2,
-     "loss": 9,
+     "loss": 10,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     }
    ]
   },
@@ -277,19 +277,19 @@
      "rank": 5,
      "name": "흥국생명",
      "win": 5,
-     "loss": 6,
+     "loss": 7,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 6,
      "name": "정관장",
-     "win": 4,
+     "win": 5,
      "loss": 7,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 7,
