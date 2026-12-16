@@ -238,7 +238,7 @@
     <p class="lead">승무패를 넣으면 승률을, 두 팀 전적을 넣으면 어느 팀이 상대에게 강한지를 바로 보여 드립니다. 목표 승률까지 필요한 연승과 요일별 승률도 함께 계산합니다.</p>
     <p class="updated">입력값은 브라우저 안에서만 계산되고 저장되지 않습니다</p>
   </header>
-  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 45승 35패의 승률(무승부 제외)은 56.3%입니다.</noscript>
+  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 예시로 45승 35패의 승률(무승부 제외)은 56.3%입니다.</noscript>
   <div class="ad-slot" aria-hidden="true"></div>
 
 
@@ -256,13 +256,13 @@
   <section class="card" aria-labelledby="rate-title">
     <h2 id="rate-title">승률 계산<span class="h2-sub">입력 즉시 결과가 바뀝니다</span></h2>
     <div class="team-grid has-draw">
-      <div class="mini"><label for="w">승</label><div class="input-row"><input id="w" type="text" inputmode="numeric" autocomplete="off" value="45"><span class="unit">승</span></div></div>
-      <div class="mini"><label for="d">무</label><div class="input-row"><input id="d" type="text" inputmode="numeric" autocomplete="off" value="2"><span class="unit">무</span></div></div>
-      <div class="mini"><label for="l">패</label><div class="input-row"><input id="l" type="text" inputmode="numeric" autocomplete="off" value="35"><span class="unit">패</span></div></div>
+      <div class="mini"><label for="w">승</label><div class="input-row"><input id="w" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="d">무</label><div class="input-row"><input id="d" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">무</span></div></div>
+      <div class="mini"><label for="l">패</label><div class="input-row"><input id="l" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">패</span></div></div>
     </div>
     <div class="grid2" style="margin-top:10px">
-      <div class="mini"><label for="recent-w">최근 10경기 승 (선택)</label><div class="input-row"><input id="recent-w" type="text" inputmode="numeric" autocomplete="off" value="7"><span class="unit">승</span></div></div>
-      <div class="mini"><label for="recent-l">최근 10경기 패 (선택)</label><div class="input-row"><input id="recent-l" type="text" inputmode="numeric" autocomplete="off" value="3"><span class="unit">패</span></div></div>
+      <div class="mini"><label for="recent-w">최근 10경기 승 (선택)</label><div class="input-row"><input id="recent-w" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="recent-l">최근 10경기 패 (선택)</label><div class="input-row"><input id="recent-l" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">패</span></div></div>
     </div>
     <p class="ratio-title" style="margin-top:20px">승률 (무승부 제외)</p>
     <p class="ratio-big num" id="rate-excl">-</p>
@@ -284,15 +284,15 @@
     </div>
     <p class="label">통산 상대전적</p>
     <div class="team-grid has-draw">
-      <div class="mini"><label for="h-a" id="h-a-label">A팀 승</label><div class="input-row"><input id="h-a" type="text" inputmode="numeric" autocomplete="off" value="125"><span class="unit">승</span></div></div>
-      <div class="mini"><label for="h-d">무</label><div class="input-row"><input id="h-d" type="text" inputmode="numeric" autocomplete="off" value="10"><span class="unit">무</span></div></div>
-      <div class="mini"><label for="h-b" id="h-b-label">B팀 승</label><div class="input-row"><input id="h-b" type="text" inputmode="numeric" autocomplete="off" value="100"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="h-a" id="h-a-label">A팀 승</label><div class="input-row"><input id="h-a" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="h-d">무</label><div class="input-row"><input id="h-d" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">무</span></div></div>
+      <div class="mini"><label for="h-b" id="h-b-label">B팀 승</label><div class="input-row"><input id="h-b" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
     </div>
     <p class="label" style="margin-top:16px">올 시즌 상대전적</p>
     <div class="team-grid has-draw">
-      <div class="mini"><label for="s-a" id="s-a-label">A팀 승</label><div class="input-row"><input id="s-a" type="text" inputmode="numeric" autocomplete="off" value="6"><span class="unit">승</span></div></div>
-      <div class="mini"><label for="s-d">무</label><div class="input-row"><input id="s-d" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="unit">무</span></div></div>
-      <div class="mini"><label for="s-b" id="s-b-label">B팀 승</label><div class="input-row"><input id="s-b" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="s-a" id="s-a-label">A팀 승</label><div class="input-row"><input id="s-a" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
+      <div class="mini"><label for="s-d">무</label><div class="input-row"><input id="s-d" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">무</span></div></div>
+      <div class="mini"><label for="s-b" id="s-b-label">B팀 승</label><div class="input-row"><input id="s-b" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
     </div>
     <div class="split" aria-hidden="true">
       <div class="split-track"><div class="split-a" id="split-a" style="width:50%"></div><div class="split-b" id="split-b" style="width:50%"></div></div>
@@ -319,44 +319,44 @@
 
       <div class="day-row">
         <span class="day-name">월</span>
-        <input id="day-w-0" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="월요일 승">
-        <input id="day-l-0" type="text" inputmode="numeric" autocomplete="off" value="4" aria-label="월요일 패">
+        <input id="day-w-0" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="월요일 승">
+        <input id="day-l-0" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="월요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-0" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-0">-</span></span>
       </div>
       <div class="day-row">
         <span class="day-name">화</span>
-        <input id="day-w-1" type="text" inputmode="numeric" autocomplete="off" value="8" aria-label="화요일 승">
-        <input id="day-l-1" type="text" inputmode="numeric" autocomplete="off" value="3" aria-label="화요일 패">
+        <input id="day-w-1" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="화요일 승">
+        <input id="day-l-1" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="화요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-1" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-1">-</span></span>
       </div>
       <div class="day-row">
         <span class="day-name">수</span>
-        <input id="day-w-2" type="text" inputmode="numeric" autocomplete="off" value="5" aria-label="수요일 승">
-        <input id="day-l-2" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="수요일 패">
+        <input id="day-w-2" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="수요일 승">
+        <input id="day-l-2" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="수요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-2" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-2">-</span></span>
       </div>
       <div class="day-row">
         <span class="day-name">목</span>
-        <input id="day-w-3" type="text" inputmode="numeric" autocomplete="off" value="7" aria-label="목요일 승">
-        <input id="day-l-3" type="text" inputmode="numeric" autocomplete="off" value="4" aria-label="목요일 패">
+        <input id="day-w-3" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="목요일 승">
+        <input id="day-l-3" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="목요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-3" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-3">-</span></span>
       </div>
       <div class="day-row">
         <span class="day-name">금</span>
-        <input id="day-w-4" type="text" inputmode="numeric" autocomplete="off" value="9" aria-label="금요일 승">
-        <input id="day-l-4" type="text" inputmode="numeric" autocomplete="off" value="2" aria-label="금요일 패">
+        <input id="day-w-4" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금요일 승">
+        <input id="day-l-4" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-4" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-4">-</span></span>
       </div>
       <div class="day-row">
         <span class="day-name">토</span>
-        <input id="day-w-5" type="text" inputmode="numeric" autocomplete="off" value="11" aria-label="토요일 승">
-        <input id="day-l-5" type="text" inputmode="numeric" autocomplete="off" value="5" aria-label="토요일 패">
+        <input id="day-w-5" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="토요일 승">
+        <input id="day-l-5" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="토요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-5" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-5">-</span></span>
       </div>
       <div class="day-row">
         <span class="day-name">일</span>
-        <input id="day-w-6" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="일요일 승">
-        <input id="day-l-6" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="일요일 패">
+        <input id="day-w-6" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="일요일 승">
+        <input id="day-l-6" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="일요일 패">
         <span class="day-bar"><span class="track"><span class="fill" id="day-fill-6" style="display:block;width:0%"></span></span><span class="pct num" id="day-pct-6">-</span></span>
       </div>
     <div class="verdict" id="day-verdict"><span class="vdot"></span><span id="day-verdict-text"></span></div>
@@ -443,10 +443,10 @@
     var w = num("w"), d = num("d"), l = num("l");
     var r = winRates(w, d, l);
     $("rate-excl").textContent = pct(r.excl);
-    $("rate-sub").textContent = w + "승 " + d + "무 " + l + "패 · 전체 " + (w + d + l) + "경기";
+    $("rate-sub").textContent = (w + d + l) === 0 ? "팀을 선택하거나 승·무·패를 입력해 주세요" : w + "승 " + d + "무 " + l + "패 · 전체 " + (w + d + l) + "경기";
     $("rate-incl").textContent = pct(r.incl);
-    $("points").textContent = r.points + "점";
-    $("margin").textContent = (r.margin > 0 ? "+" : "") + r.margin;
+    $("points").textContent = (w + d + l) === 0 ? "-" : r.points + "점";
+    $("margin").textContent = (w + d + l) === 0 ? "-" : (r.margin > 0 ? "+" : "") + r.margin;
     var rw = num("recent-w"), rl = num("recent-l");
     var recent = (rw + rl) > 0 ? rw / (rw + rl) : null;
     $("recent-rate").textContent = pct(recent);
@@ -504,7 +504,9 @@
     var goal = neededStreak(w, l, target, remaining);
     var gv = $("goal-verdict"), gvt = $("goal-verdict-text");
     gv.className = "verdict";
-    if (goal.already){
+    if ((w + l) === 0){
+      gvt.textContent = "위 승률 계산에 승·패를 입력하면 필요한 연승을 보여 드립니다.";
+    } else if (goal.already){
       gv.classList.add("is-good");
       gvt.textContent = "이미 목표 승률 " + target + "%를 달성한 상태입니다. 현재 승률 " + pct(r.excl) + "입니다.";
     } else if (!goal.possible && goal.streak === null){
@@ -520,15 +522,23 @@
     }
 
     var days = DAY_NAMES.map(function(_, i){ return { w: num("day-w-" + i), l: num("day-l-" + i) }; });
-    var ds = dayStats(days);
+    var entered = days.map(function(dy, i){
+      return $("day-w-" + i).value.trim() !== "" || $("day-l-" + i).value.trim() !== "";
+    });
+    var enteredCount = entered.filter(function(x){ return x; }).length;
+    var ds = dayStats(days.map(function(dy, i){ return entered[i] ? dy : { w: 0, l: 0 }; }));
     ds.rates.forEach(function(rate, i){
+      var bar = $("day-fill-" + i).parentNode.parentNode;
+      bar.style.visibility = entered[i] ? "visible" : "hidden";
       $("day-fill-" + i).style.width = rate === null ? "0%" : (rate * 100) + "%";
-      $("day-pct-" + i).textContent = pct(rate);
+      $("day-pct-" + i).textContent = entered[i] ? pct(rate) : "-";
     });
     var dv = $("day-verdict"), dvt = $("day-verdict-text");
     dv.className = "verdict";
-    if (ds.best === -1){
-      dvt.textContent = "요일별 승패를 입력하면 강한 요일과 약한 요일을 보여 드립니다.";
+    if (enteredCount === 0){
+      dvt.textContent = "요일별 승/패를 입력하면 계산됩니다.";
+    } else if (enteredCount < 2 || ds.best === -1){
+      dvt.textContent = "요일을 2개 이상 입력하면 가장 강한 요일과 약한 요일을 보여 드립니다.";
     } else {
       dv.classList.add("is-good");
       dvt.textContent = "가장 강한 요일은 " + DAY_NAMES[ds.best] + "요일 (" + pct(ds.rates[ds.best]) + "), 가장 약한 요일은 " + DAY_NAMES[ds.worst] + "요일 (" + pct(ds.rates[ds.worst]) + ")입니다.";

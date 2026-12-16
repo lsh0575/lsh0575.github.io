@@ -238,7 +238,7 @@
     <p class="lead">우리 팀과 경쟁팀의 승패, 남은 경기만 넣으면 1위 확정까지 남은 매직넘버와 탈락까지의 트래직넘버, 승차, 경우의 수 표를 바로 보여 드립니다.</p>
     <p class="updated">KBO·KBL·V리그 프리셋 제공 · 입력값은 브라우저 안에서만 계산됩니다</p>
   </header>
-  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 우리 팀 80승, 경쟁팀 78승에 남은 경기 4경기씩이면 매직넘버는 3입니다.</noscript>
+  <noscript>이 계산기는 자바스크립트로 동작합니다. 참고로 예시로 우리 팀 80승, 경쟁팀 78승에 남은 경기 4경기씩이면 매직넘버는 3입니다.</noscript>
   <div class="ad-slot" aria-hidden="true"></div>
 
 
@@ -277,21 +277,21 @@
     <div class="team-box">
       <p class="team-name"><span class="dot"></span>우리 팀 (1위)</p>
       <div class="team-grid has-draw" id="our-grid">
-        <div class="mini"><label for="our-w">승</label><div class="input-row"><input id="our-w" type="text" inputmode="numeric" autocomplete="off" value="80"><span class="unit">승</span></div></div>
-        <div class="mini draw-field"><label for="our-d">무</label><div class="input-row"><input id="our-d" type="text" inputmode="numeric" autocomplete="off" value="5"><span class="unit">무</span></div></div>
-        <div class="mini"><label for="our-l">패</label><div class="input-row"><input id="our-l" type="text" inputmode="numeric" autocomplete="off" value="55"><span class="unit">패</span></div></div>
+        <div class="mini"><label for="our-w">승</label><div class="input-row"><input id="our-w" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
+        <div class="mini draw-field"><label for="our-d">무</label><div class="input-row"><input id="our-d" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">무</span></div></div>
+        <div class="mini"><label for="our-l">패</label><div class="input-row"><input id="our-l" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">패</span></div></div>
       </div>
-      <div class="mini" style="margin-top:10px"><label for="our-rem">남은 경기</label><div class="input-row"><input id="our-rem" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">경기</span></div></div>
+      <div class="mini" style="margin-top:10px"><label for="our-rem">남은 경기</label><div class="input-row"><input id="our-rem" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">경기</span></div></div>
     </div>
 
     <div class="team-box">
       <p class="team-name rival"><span class="dot"></span>경쟁팀 (2위)</p>
       <div class="team-grid has-draw" id="rival-grid">
-        <div class="mini"><label for="rival-w">승</label><div class="input-row"><input id="rival-w" type="text" inputmode="numeric" autocomplete="off" value="78"><span class="unit">승</span></div></div>
-        <div class="mini draw-field"><label for="rival-d">무</label><div class="input-row"><input id="rival-d" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">무</span></div></div>
-        <div class="mini"><label for="rival-l">패</label><div class="input-row"><input id="rival-l" type="text" inputmode="numeric" autocomplete="off" value="58"><span class="unit">패</span></div></div>
+        <div class="mini"><label for="rival-w">승</label><div class="input-row"><input id="rival-w" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">승</span></div></div>
+        <div class="mini draw-field"><label for="rival-d">무</label><div class="input-row"><input id="rival-d" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">무</span></div></div>
+        <div class="mini"><label for="rival-l">패</label><div class="input-row"><input id="rival-l" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">패</span></div></div>
       </div>
-      <div class="mini" style="margin-top:10px"><label for="rival-rem">남은 경기</label><div class="input-row"><input id="rival-rem" type="text" inputmode="numeric" autocomplete="off" value="4"><span class="unit">경기</span></div></div>
+      <div class="mini" style="margin-top:10px"><label for="rival-rem">남은 경기</label><div class="input-row"><input id="rival-rem" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">경기</span></div></div>
     </div>
     <p class="help">남은 경기는 총 경기 수에서 치른 경기를 뺀 값으로 자동 입력됩니다. 우천 취소 등으로 다르면 직접 고쳐 주세요.</p>
   </section>
@@ -299,7 +299,7 @@
   <section class="card" aria-labelledby="result-title">
     <h2 id="result-title">계산 결과</h2>
     <p class="ratio-title">매직넘버</p>
-    <p class="ratio-big num" id="magic-big">3</p>
+    <p class="ratio-big num" id="magic-big">-</p>
     <p class="ratio-sub" id="magic-sub">우리 승리 + 경쟁팀 패배 합계</p>
     <div class="verdict is-good" id="verdict"><span class="vdot"></span><span id="verdict-text"></span></div>
     <div class="badges">
@@ -391,8 +391,10 @@
 
   function autoRemaining(){
     var total = num("total-games");
-    if (!manualOurRem) $("our-rem").value = Math.max(0, total - num("our-w") - (drawOn ? num("our-d") : 0) - num("our-l"));
-    if (!manualRivalRem) $("rival-rem").value = Math.max(0, total - num("rival-w") - (drawOn ? num("rival-d") : 0) - num("rival-l"));
+    var ourHas = ["our-w","our-d","our-l"].some(function(id){ return $(id).value.trim() !== ""; });
+    var rivalHas = ["rival-w","rival-d","rival-l"].some(function(id){ return $(id).value.trim() !== ""; });
+    if (!manualOurRem) $("our-rem").value = ourHas ? Math.max(0, total - num("our-w") - (drawOn ? num("our-d") : 0) - num("our-l")) : "";
+    if (!manualRivalRem) $("rival-rem").value = rivalHas ? Math.max(0, total - num("rival-w") - (drawOn ? num("rival-d") : 0) - num("rival-l")) : "";
   }
 
   function render(){
@@ -400,6 +402,18 @@
     var o = { ourW: num("our-w"), ourL: num("our-l"), ourRem: num("our-rem"),
               rivalW: num("rival-w"), rivalL: num("rival-l"), rivalRem: num("rival-rem") };
     var r = magicCalc(o);
+    var hasInput = ["our-w","our-l","rival-w","rival-l"].some(function(id){ return $(id).value.trim() !== ""; });
+    if (!hasInput){
+      $("magic-big").textContent = "-";
+      $("magic-sub").textContent = "팀을 선택하거나 승·패를 입력해 주세요";
+      var ev = $("verdict"); ev.className = "verdict";
+      $("verdict-text").textContent = "우리 팀과 경쟁팀의 승·패를 입력하면 매직넘버와 경우의 수를 보여 드립니다.";
+      $("tragic").textContent = "-"; $("gb").textContent = "-"; $("gb-note").textContent = "-";
+      $("our-rate").textContent = "-"; $("our-final").textContent = "-";
+      $("rival-rate").textContent = "-"; $("rival-max").textContent = "-";
+      $("scenario-body").innerHTML = '<tr><td colspan="4">승·패를 입력하면 경우의 수 표가 표시됩니다.</td></tr>';
+      return;
+    }
     $("magic-big").textContent = r.clinched ? "0" : r.magic;
     $("magic-sub").textContent = r.clinched
       ? "경쟁팀이 전승해도 우리 팀을 넘을 수 없습니다"
