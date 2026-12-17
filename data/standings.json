@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -44,7 +44,7 @@
     },
     {
      "rank": 5,
-     "name": "창원 LG",
+     "name": "원주 DB",
      "win": 11,
      "loss": 10,
      "draw": 0,
@@ -52,13 +52,13 @@
      "remaining": 33
     },
     {
-     "rank": 6,
-     "name": "원주 DB",
-     "win": 10,
+     "rank": 5,
+     "name": "창원 LG",
+     "win": 11,
      "loss": 10,
      "draw": 0,
-     "played": 20,
-     "remaining": 34
+     "played": 21,
+     "remaining": 33
     },
     {
      "rank": 7,
@@ -91,10 +91,10 @@
      "rank": 10,
      "name": "울산 현대모비스",
      "win": 5,
-     "loss": 15,
+     "loss": 16,
      "draw": 0,
-     "played": 20,
-     "remaining": 34
+     "played": 21,
+     "remaining": 33
     }
    ]
   },
@@ -186,21 +186,21 @@
     },
     {
      "rank": 3,
-     "name": "삼성화재",
+     "name": "대한항공",
      "win": 7,
-     "loss": 4,
+     "loss": 5,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 4,
-     "name": "대한항공",
-     "win": 6,
+     "name": "삼성화재",
+     "win": 7,
      "loss": 5,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 5,
@@ -239,21 +239,21 @@
    "teams": [
     {
      "rank": 1,
-     "name": "한국도로공사",
-     "win": 8,
-     "loss": 4,
+     "name": "GS칼텍스",
+     "win": 9,
+     "loss": 3,
      "draw": 0,
      "played": 12,
      "remaining": 24
     },
     {
      "rank": 2,
-     "name": "GS칼텍스",
+     "name": "한국도로공사",
      "win": 8,
-     "loss": 3,
+     "loss": 4,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 3,
@@ -295,10 +295,10 @@
      "rank": 7,
      "name": "SOOP",
      "win": 2,
-     "loss": 9,
+     "loss": 10,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     }
    ]
   }
