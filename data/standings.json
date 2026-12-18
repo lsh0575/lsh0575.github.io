@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18",
+ "updatedAt": "2026-12-19",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -19,10 +19,10 @@
      "rank": 2,
      "name": "서울 삼성",
      "win": 13,
-     "loss": 7,
+     "loss": 8,
      "draw": 0,
-     "played": 20,
-     "remaining": 34
+     "played": 21,
+     "remaining": 33
     },
     {
      "rank": 3,
@@ -71,7 +71,7 @@
     },
     {
      "rank": 8,
-     "name": "수원 KT",
+     "name": "고양 소노",
      "win": 9,
      "loss": 11,
      "draw": 0,
@@ -79,13 +79,13 @@
      "remaining": 34
     },
     {
-     "rank": 9,
-     "name": "고양 소노",
-     "win": 8,
+     "rank": 8,
+     "name": "수원 KT",
+     "win": 9,
      "loss": 11,
      "draw": 0,
-     "played": 19,
-     "remaining": 35
+     "played": 20,
+     "remaining": 34
     },
     {
      "rank": 10,
@@ -115,15 +115,6 @@
     },
     {
      "rank": 2,
-     "name": "삼성생명 블루밍스",
-     "win": 7,
-     "loss": 6,
-     "draw": 0,
-     "played": 13,
-     "remaining": 17
-    },
-    {
-     "rank": 2,
      "name": "BNK 썸",
      "win": 7,
      "loss": 6,
@@ -141,6 +132,15 @@
      "remaining": 17
     },
     {
+     "rank": 4,
+     "name": "삼성생명 블루밍스",
+     "win": 7,
+     "loss": 7,
+     "draw": 0,
+     "played": 14,
+     "remaining": 16
+    },
+    {
      "rank": 5,
      "name": "우리은행 우리WON",
      "win": 6,
@@ -152,11 +152,11 @@
     {
      "rank": 6,
      "name": "하나은행",
-     "win": 4,
+     "win": 5,
      "loss": 9,
      "draw": 0,
-     "played": 13,
-     "remaining": 17
+     "played": 14,
+     "remaining": 16
     }
    ]
   },
@@ -168,7 +168,7 @@
    "teams": [
     {
      "rank": 1,
-     "name": "현대캐피탈",
+     "name": "한국전력",
      "win": 8,
      "loss": 4,
      "draw": 0,
@@ -177,12 +177,12 @@
     },
     {
      "rank": 2,
-     "name": "한국전력",
-     "win": 7,
+     "name": "현대캐피탈",
+     "win": 8,
      "loss": 4,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 3,
@@ -206,10 +206,10 @@
      "rank": 5,
      "name": "우리카드",
      "win": 6,
-     "loss": 5,
+     "loss": 6,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 6,
@@ -248,7 +248,7 @@
     },
     {
      "rank": 2,
-     "name": "한국도로공사",
+     "name": "IBK기업은행",
      "win": 8,
      "loss": 4,
      "draw": 0,
@@ -257,21 +257,21 @@
     },
     {
      "rank": 3,
-     "name": "IBK기업은행",
-     "win": 7,
+     "name": "한국도로공사",
+     "win": 8,
      "loss": 4,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 4,
      "name": "현대건설",
      "win": 5,
-     "loss": 6,
+     "loss": 7,
      "draw": 0,
-     "played": 11,
-     "remaining": 25
+     "played": 12,
+     "remaining": 24
     },
     {
      "rank": 5,
