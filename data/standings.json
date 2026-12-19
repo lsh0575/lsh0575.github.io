@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-20",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -27,14 +27,23 @@
     {
      "rank": 3,
      "name": "서울 SK",
-     "win": 10,
+     "win": 11,
      "loss": 9,
      "draw": 0,
-     "played": 19,
-     "remaining": 35
+     "played": 20,
+     "remaining": 34
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "name": "창원 LG",
+     "win": 12,
+     "loss": 10,
+     "draw": 0,
+     "played": 22,
+     "remaining": 32
+    },
+    {
+     "rank": 5,
      "name": "대구 한국가스공사",
      "win": 10,
      "loss": 9,
@@ -43,34 +52,16 @@
      "remaining": 35
     },
     {
-     "rank": 5,
+     "rank": 6,
      "name": "원주 DB",
      "win": 11,
-     "loss": 10,
-     "draw": 0,
-     "played": 21,
-     "remaining": 33
-    },
-    {
-     "rank": 5,
-     "name": "창원 LG",
-     "win": 11,
-     "loss": 10,
-     "draw": 0,
-     "played": 21,
-     "remaining": 33
-    },
-    {
-     "rank": 7,
-     "name": "부산 KCC",
-     "win": 10,
-     "loss": 12,
+     "loss": 11,
      "draw": 0,
      "played": 22,
      "remaining": 32
     },
     {
-     "rank": 8,
+     "rank": 7,
      "name": "고양 소노",
      "win": 9,
      "loss": 11,
@@ -80,21 +71,30 @@
     },
     {
      "rank": 8,
+     "name": "부산 KCC",
+     "win": 10,
+     "loss": 13,
+     "draw": 0,
+     "played": 23,
+     "remaining": 31
+    },
+    {
+     "rank": 9,
      "name": "수원 KT",
      "win": 9,
-     "loss": 11,
+     "loss": 12,
      "draw": 0,
-     "played": 20,
-     "remaining": 34
+     "played": 21,
+     "remaining": 33
     },
     {
      "rank": 10,
      "name": "울산 현대모비스",
-     "win": 5,
+     "win": 6,
      "loss": 16,
      "draw": 0,
-     "played": 21,
-     "remaining": 33
+     "played": 22,
+     "remaining": 32
     }
    ]
   },
@@ -108,31 +108,22 @@
      "rank": 1,
      "name": "신한은행 에스버드",
      "win": 8,
-     "loss": 5,
-     "draw": 0,
-     "played": 13,
-     "remaining": 17
-    },
-    {
-     "rank": 2,
-     "name": "BNK 썸",
-     "win": 7,
      "loss": 6,
      "draw": 0,
-     "played": 13,
-     "remaining": 17
+     "played": 14,
+     "remaining": 16
     },
     {
-     "rank": 2,
+     "rank": 1,
      "name": "KB스타즈",
-     "win": 7,
+     "win": 8,
      "loss": 6,
      "draw": 0,
-     "played": 13,
-     "remaining": 17
+     "played": 14,
+     "remaining": 16
     },
     {
-     "rank": 4,
+     "rank": 3,
      "name": "삼성생명 블루밍스",
      "win": 7,
      "loss": 7,
@@ -141,13 +132,22 @@
      "remaining": 16
     },
     {
-     "rank": 5,
+     "rank": 3,
      "name": "우리은행 우리WON",
-     "win": 6,
+     "win": 7,
      "loss": 7,
      "draw": 0,
-     "played": 13,
-     "remaining": 17
+     "played": 14,
+     "remaining": 16
+    },
+    {
+     "rank": 3,
+     "name": "BNK 썸",
+     "win": 7,
+     "loss": 7,
+     "draw": 0,
+     "played": 14,
+     "remaining": 16
     },
     {
      "rank": 6,
@@ -168,16 +168,16 @@
    "teams": [
     {
      "rank": 1,
-     "name": "한국전력",
-     "win": 8,
+     "name": "현대캐피탈",
+     "win": 9,
      "loss": 4,
      "draw": 0,
-     "played": 12,
-     "remaining": 24
+     "played": 13,
+     "remaining": 23
     },
     {
      "rank": 2,
-     "name": "현대캐피탈",
+     "name": "한국전력",
      "win": 8,
      "loss": 4,
      "draw": 0,
@@ -224,10 +224,10 @@
      "rank": 7,
      "name": "KB손해보험",
      "win": 2,
-     "loss": 10,
+     "loss": 11,
      "draw": 0,
-     "played": 12,
-     "remaining": 24
+     "played": 13,
+     "remaining": 23
     }
    ]
   },
@@ -239,6 +239,15 @@
    "teams": [
     {
      "rank": 1,
+     "name": "한국도로공사",
+     "win": 9,
+     "loss": 4,
+     "draw": 0,
+     "played": 13,
+     "remaining": 23
+    },
+    {
+     "rank": 2,
      "name": "GS칼텍스",
      "win": 9,
      "loss": 3,
@@ -247,17 +256,8 @@
      "remaining": 24
     },
     {
-     "rank": 2,
-     "name": "IBK기업은행",
-     "win": 8,
-     "loss": 4,
-     "draw": 0,
-     "played": 12,
-     "remaining": 24
-    },
-    {
      "rank": 3,
-     "name": "한국도로공사",
+     "name": "IBK기업은행",
      "win": 8,
      "loss": 4,
      "draw": 0,
@@ -277,10 +277,10 @@
      "rank": 5,
      "name": "흥국생명",
      "win": 5,
-     "loss": 7,
+     "loss": 8,
      "draw": 0,
-     "played": 12,
-     "remaining": 24
+     "played": 13,
+     "remaining": 23
     },
     {
      "rank": 6,
