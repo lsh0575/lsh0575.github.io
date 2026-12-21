@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -35,21 +35,21 @@
     },
     {
      "rank": 4,
+     "name": "창원 LG",
+     "win": 13,
+     "loss": 10,
+     "draw": 0,
+     "played": 23,
+     "remaining": 31
+    },
+    {
+     "rank": 5,
      "name": "대구 한국가스공사",
      "win": 11,
      "loss": 9,
      "draw": 0,
      "played": 20,
      "remaining": 34
-    },
-    {
-     "rank": 5,
-     "name": "창원 LG",
-     "win": 12,
-     "loss": 10,
-     "draw": 0,
-     "played": 22,
-     "remaining": 32
     },
     {
      "rank": 6,
@@ -62,21 +62,21 @@
     },
     {
      "rank": 7,
-     "name": "부산 KCC",
-     "win": 10,
-     "loss": 13,
-     "draw": 0,
-     "played": 23,
-     "remaining": 31
-    },
-    {
-     "rank": 8,
      "name": "고양 소노",
      "win": 9,
      "loss": 12,
      "draw": 0,
      "played": 21,
      "remaining": 33
+    },
+    {
+     "rank": 8,
+     "name": "부산 KCC",
+     "win": 10,
+     "loss": 14,
+     "draw": 0,
+     "played": 24,
+     "remaining": 30
     },
     {
      "rank": 9,
@@ -107,14 +107,14 @@
     {
      "rank": 1,
      "name": "신한은행 에스버드",
-     "win": 8,
+     "win": 9,
      "loss": 6,
      "draw": 0,
-     "played": 14,
-     "remaining": 16
+     "played": 15,
+     "remaining": 15
     },
     {
-     "rank": 1,
+     "rank": 2,
      "name": "KB스타즈",
      "win": 8,
      "loss": 6,
@@ -153,10 +153,10 @@
      "rank": 6,
      "name": "하나은행",
      "win": 5,
-     "loss": 9,
+     "loss": 10,
      "draw": 0,
-     "played": 14,
-     "remaining": 16
+     "played": 15,
+     "remaining": 15
     }
    ]
   },
