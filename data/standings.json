@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-23",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -8,7 +8,7 @@
    "teams": [
     {
      "rank": 1,
-     "name": "안양 정관장",
+     "name": "서울 삼성",
      "win": 15,
      "loss": 8,
      "draw": 0,
@@ -16,13 +16,13 @@
      "remaining": 31
     },
     {
-     "rank": 2,
-     "name": "서울 삼성",
-     "win": 14,
+     "rank": 1,
+     "name": "안양 정관장",
+     "win": 15,
      "loss": 8,
      "draw": 0,
-     "played": 22,
-     "remaining": 32
+     "played": 23,
+     "remaining": 31
     },
     {
      "rank": 3,
@@ -91,10 +91,10 @@
      "rank": 10,
      "name": "울산 현대모비스",
      "win": 6,
-     "loss": 16,
+     "loss": 17,
      "draw": 0,
-     "played": 22,
-     "remaining": 32
+     "played": 23,
+     "remaining": 31
     }
    ]
   },
@@ -170,10 +170,10 @@
      "rank": 1,
      "name": "현대캐피탈",
      "win": 9,
-     "loss": 4,
+     "loss": 5,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     },
     {
      "rank": 2,
@@ -186,7 +186,7 @@
     },
     {
      "rank": 3,
-     "name": "삼성화재",
+     "name": "대한항공",
      "win": 8,
      "loss": 5,
      "draw": 0,
@@ -195,12 +195,12 @@
     },
     {
      "rank": 4,
-     "name": "대한항공",
-     "win": 7,
+     "name": "삼성화재",
+     "win": 8,
      "loss": 5,
      "draw": 0,
-     "played": 12,
-     "remaining": 24
+     "played": 13,
+     "remaining": 23
     },
     {
      "rank": 5,
@@ -240,20 +240,20 @@
     {
      "rank": 1,
      "name": "한국도로공사",
-     "win": 9,
+     "win": 10,
      "loss": 4,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     },
     {
      "rank": 2,
      "name": "GS칼텍스",
      "win": 9,
-     "loss": 3,
+     "loss": 4,
      "draw": 0,
-     "played": 12,
-     "remaining": 24
+     "played": 13,
+     "remaining": 23
     },
     {
      "rank": 3,
