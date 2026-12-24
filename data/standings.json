@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -8,16 +8,16 @@
    "teams": [
     {
      "rank": 1,
-     "name": "서울 삼성",
-     "win": 15,
+     "name": "안양 정관장",
+     "win": 16,
      "loss": 8,
      "draw": 0,
-     "played": 23,
-     "remaining": 31
+     "played": 24,
+     "remaining": 30
     },
     {
-     "rank": 1,
-     "name": "안양 정관장",
+     "rank": 2,
+     "name": "서울 삼성",
      "win": 15,
      "loss": 8,
      "draw": 0,
@@ -55,10 +55,10 @@
      "rank": 6,
      "name": "원주 DB",
      "win": 11,
-     "loss": 11,
+     "loss": 12,
      "draw": 0,
-     "played": 22,
-     "remaining": 32
+     "played": 23,
+     "remaining": 31
     },
     {
      "rank": 7,
@@ -72,20 +72,20 @@
     {
      "rank": 8,
      "name": "부산 KCC",
-     "win": 10,
+     "win": 11,
      "loss": 14,
      "draw": 0,
-     "played": 24,
-     "remaining": 30
+     "played": 25,
+     "remaining": 29
     },
     {
      "rank": 9,
      "name": "수원 KT",
      "win": 9,
-     "loss": 13,
+     "loss": 14,
      "draw": 0,
-     "played": 22,
-     "remaining": 32
+     "played": 23,
+     "remaining": 31
     },
     {
      "rank": 10,
@@ -197,10 +197,10 @@
      "rank": 4,
      "name": "삼성화재",
      "win": 8,
-     "loss": 5,
+     "loss": 6,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     },
     {
      "rank": 5,
@@ -223,11 +223,11 @@
     {
      "rank": 7,
      "name": "KB손해보험",
-     "win": 2,
+     "win": 3,
      "loss": 11,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     }
    ]
   },
@@ -275,6 +275,15 @@
     },
     {
      "rank": 5,
+     "name": "흥국생명",
+     "win": 6,
+     "loss": 8,
+     "draw": 0,
+     "played": 14,
+     "remaining": 22
+    },
+    {
+     "rank": 6,
      "name": "정관장",
      "win": 6,
      "loss": 7,
@@ -283,22 +292,13 @@
      "remaining": 23
     },
     {
-     "rank": 6,
-     "name": "흥국생명",
-     "win": 5,
-     "loss": 8,
-     "draw": 0,
-     "played": 13,
-     "remaining": 23
-    },
-    {
      "rank": 7,
      "name": "SOOP",
      "win": 2,
-     "loss": 11,
+     "loss": 12,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     }
    ]
   }
