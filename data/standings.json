@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -19,46 +19,46 @@
      "rank": 2,
      "name": "서울 삼성",
      "win": 16,
-     "loss": 8,
+     "loss": 9,
      "draw": 0,
-     "played": 24,
-     "remaining": 30
-    },
-    {
-     "rank": 3,
-     "name": "서울 SK",
-     "win": 12,
-     "loss": 10,
-     "draw": 0,
-     "played": 22,
-     "remaining": 32
+     "played": 25,
+     "remaining": 29
     },
     {
      "rank": 3,
      "name": "대구 한국가스공사",
-     "win": 12,
+     "win": 13,
      "loss": 10,
      "draw": 0,
-     "played": 22,
-     "remaining": 32
+     "played": 23,
+     "remaining": 31
+    },
+    {
+     "rank": 4,
+     "name": "서울 SK",
+     "win": 12,
+     "loss": 11,
+     "draw": 0,
+     "played": 23,
+     "remaining": 31
     },
     {
      "rank": 5,
      "name": "창원 LG",
      "win": 13,
-     "loss": 11,
+     "loss": 12,
      "draw": 0,
-     "played": 24,
-     "remaining": 30
+     "played": 25,
+     "remaining": 29
     },
     {
      "rank": 6,
      "name": "고양 소노",
-     "win": 11,
+     "win": 12,
      "loss": 12,
      "draw": 0,
-     "played": 23,
-     "remaining": 31
+     "played": 24,
+     "remaining": 30
     },
     {
      "rank": 7,
@@ -90,11 +90,11 @@
     {
      "rank": 10,
      "name": "울산 현대모비스",
-     "win": 6,
+     "win": 7,
      "loss": 18,
      "draw": 0,
-     "played": 24,
-     "remaining": 30
+     "played": 25,
+     "remaining": 29
     }
    ]
   },
@@ -106,6 +106,15 @@
    "teams": [
     {
      "rank": 1,
+     "name": "KB스타즈",
+     "win": 10,
+     "loss": 7,
+     "draw": 0,
+     "played": 17,
+     "remaining": 13
+    },
+    {
+     "rank": 2,
      "name": "삼성생명 블루밍스",
      "win": 9,
      "loss": 7,
@@ -114,22 +123,13 @@
      "remaining": 14
     },
     {
-     "rank": 1,
+     "rank": 3,
      "name": "신한은행 에스버드",
      "win": 9,
-     "loss": 7,
+     "loss": 8,
      "draw": 0,
-     "played": 16,
-     "remaining": 14
-    },
-    {
-     "rank": 1,
-     "name": "KB스타즈",
-     "win": 9,
-     "loss": 7,
-     "draw": 0,
-     "played": 16,
-     "remaining": 14
+     "played": 17,
+     "remaining": 13
     },
     {
      "rank": 4,
@@ -186,7 +186,7 @@
     },
     {
      "rank": 3,
-     "name": "현대캐피탈",
+     "name": "삼성화재",
      "win": 9,
      "loss": 6,
      "draw": 0,
@@ -195,21 +195,21 @@
     },
     {
      "rank": 4,
-     "name": "삼성화재",
-     "win": 8,
+     "name": "현대캐피탈",
+     "win": 9,
      "loss": 6,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 5,
      "name": "우리카드",
      "win": 6,
-     "loss": 7,
+     "loss": 8,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     },
     {
      "rank": 6,
@@ -268,10 +268,10 @@
      "rank": 4,
      "name": "현대건설",
      "win": 6,
-     "loss": 7,
+     "loss": 8,
      "draw": 0,
-     "played": 13,
-     "remaining": 23
+     "played": 14,
+     "remaining": 22
     },
     {
      "rank": 5,
@@ -294,11 +294,11 @@
     {
      "rank": 7,
      "name": "SOOP",
-     "win": 2,
+     "win": 3,
      "loss": 12,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     }
    ]
   }
