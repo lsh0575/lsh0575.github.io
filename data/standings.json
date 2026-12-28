@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -64,28 +64,28 @@
      "rank": 7,
      "name": "원주 DB",
      "win": 11,
-     "loss": 13,
+     "loss": 14,
      "draw": 0,
-     "played": 24,
-     "remaining": 30
+     "played": 25,
+     "remaining": 29
     },
     {
-     "rank": 8,
+     "rank": 7,
+     "name": "수원 KT",
+     "win": 11,
+     "loss": 14,
+     "draw": 0,
+     "played": 25,
+     "remaining": 29
+    },
+    {
+     "rank": 9,
      "name": "부산 KCC",
      "win": 11,
      "loss": 15,
      "draw": 0,
      "played": 26,
      "remaining": 28
-    },
-    {
-     "rank": 9,
-     "name": "수원 KT",
-     "win": 10,
-     "loss": 14,
-     "draw": 0,
-     "played": 24,
-     "remaining": 30
     },
     {
      "rank": 10,
@@ -117,13 +117,13 @@
      "rank": 2,
      "name": "삼성생명 블루밍스",
      "win": 9,
-     "loss": 7,
+     "loss": 8,
      "draw": 0,
-     "played": 16,
-     "remaining": 14
+     "played": 17,
+     "remaining": 13
     },
     {
-     "rank": 3,
+     "rank": 2,
      "name": "신한은행 에스버드",
      "win": 9,
      "loss": 8,
@@ -152,11 +152,11 @@
     {
      "rank": 6,
      "name": "하나은행",
-     "win": 6,
+     "win": 7,
      "loss": 10,
      "draw": 0,
-     "played": 16,
-     "remaining": 14
+     "played": 17,
+     "remaining": 13
     }
    ]
   },
