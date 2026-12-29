@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -9,11 +9,11 @@
     {
      "rank": 1,
      "name": "안양 정관장",
-     "win": 17,
+     "win": 18,
      "loss": 8,
      "draw": 0,
-     "played": 25,
-     "remaining": 29
+     "played": 26,
+     "remaining": 28
     },
     {
      "rank": 2,
@@ -44,21 +44,21 @@
     },
     {
      "rank": 5,
-     "name": "창원 LG",
-     "win": 13,
-     "loss": 12,
-     "draw": 0,
-     "played": 25,
-     "remaining": 29
-    },
-    {
-     "rank": 6,
      "name": "고양 소노",
      "win": 12,
      "loss": 12,
      "draw": 0,
      "played": 24,
      "remaining": 30
+    },
+    {
+     "rank": 5,
+     "name": "창원 LG",
+     "win": 13,
+     "loss": 13,
+     "draw": 0,
+     "played": 26,
+     "remaining": 28
     },
     {
      "rank": 7,
@@ -179,10 +179,10 @@
      "rank": 2,
      "name": "대한항공",
      "win": 9,
-     "loss": 5,
+     "loss": 6,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 3,
@@ -223,11 +223,11 @@
     {
      "rank": 7,
      "name": "KB손해보험",
-     "win": 3,
+     "win": 4,
      "loss": 11,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     }
    ]
   },
@@ -249,11 +249,11 @@
     {
      "rank": 2,
      "name": "GS칼텍스",
-     "win": 10,
+     "win": 11,
      "loss": 4,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 3,
@@ -277,10 +277,10 @@
      "rank": 5,
      "name": "흥국생명",
      "win": 6,
-     "loss": 8,
+     "loss": 9,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 6,
