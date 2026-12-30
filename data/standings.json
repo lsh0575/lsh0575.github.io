@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -27,11 +27,11 @@
     {
      "rank": 3,
      "name": "대구 한국가스공사",
-     "win": 13,
+     "win": 14,
      "loss": 10,
      "draw": 0,
-     "played": 23,
-     "remaining": 31
+     "played": 24,
+     "remaining": 30
     },
     {
      "rank": 4,
@@ -91,10 +91,10 @@
      "rank": 10,
      "name": "울산 현대모비스",
      "win": 7,
-     "loss": 18,
+     "loss": 19,
      "draw": 0,
-     "played": 25,
-     "remaining": 29
+     "played": 26,
+     "remaining": 28
     }
    ]
   },
@@ -123,13 +123,13 @@
      "remaining": 13
     },
     {
-     "rank": 2,
+     "rank": 3,
      "name": "신한은행 에스버드",
      "win": 9,
-     "loss": 8,
+     "loss": 9,
      "draw": 0,
-     "played": 17,
-     "remaining": 13
+     "played": 18,
+     "remaining": 12
     },
     {
      "rank": 4,
@@ -143,11 +143,11 @@
     {
      "rank": 5,
      "name": "BNK 썸",
-     "win": 7,
+     "win": 8,
      "loss": 9,
      "draw": 0,
-     "played": 16,
-     "remaining": 14
+     "played": 17,
+     "remaining": 13
     },
     {
      "rank": 6,
@@ -169,11 +169,11 @@
     {
      "rank": 1,
      "name": "한국전력",
-     "win": 10,
+     "win": 11,
      "loss": 4,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 2,
@@ -215,10 +215,10 @@
      "rank": 6,
      "name": "OK저축은행",
      "win": 4,
-     "loss": 10,
+     "loss": 11,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 7,
@@ -258,11 +258,11 @@
     {
      "rank": 3,
      "name": "IBK기업은행",
-     "win": 8,
+     "win": 9,
      "loss": 6,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 4,
@@ -286,10 +286,10 @@
      "rank": 6,
      "name": "정관장",
      "win": 6,
-     "loss": 8,
+     "loss": 9,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 7,
