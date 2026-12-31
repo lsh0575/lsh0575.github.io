@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "leagues": {
   "kbl": {
    "label": "KBL",
@@ -9,20 +9,20 @@
     {
      "rank": 1,
      "name": "안양 정관장",
-     "win": 18,
+     "win": 19,
      "loss": 8,
      "draw": 0,
-     "played": 26,
-     "remaining": 28
+     "played": 27,
+     "remaining": 27
     },
     {
      "rank": 2,
      "name": "서울 삼성",
      "win": 16,
-     "loss": 9,
+     "loss": 10,
      "draw": 0,
-     "played": 25,
-     "remaining": 29
+     "played": 26,
+     "remaining": 28
     },
     {
      "rank": 3,
@@ -44,15 +44,6 @@
     },
     {
      "rank": 5,
-     "name": "고양 소노",
-     "win": 12,
-     "loss": 12,
-     "draw": 0,
-     "played": 24,
-     "remaining": 30
-    },
-    {
-     "rank": 5,
      "name": "창원 LG",
      "win": 13,
      "loss": 13,
@@ -61,10 +52,10 @@
      "remaining": 28
     },
     {
-     "rank": 7,
-     "name": "원주 DB",
-     "win": 11,
-     "loss": 14,
+     "rank": 6,
+     "name": "고양 소노",
+     "win": 12,
+     "loss": 13,
      "draw": 0,
      "played": 25,
      "remaining": 29
@@ -72,6 +63,15 @@
     {
      "rank": 7,
      "name": "수원 KT",
+     "win": 12,
+     "loss": 14,
+     "draw": 0,
+     "played": 26,
+     "remaining": 28
+    },
+    {
+     "rank": 8,
+     "name": "원주 DB",
      "win": 11,
      "loss": 14,
      "draw": 0,
@@ -177,6 +177,15 @@
     },
     {
      "rank": 2,
+     "name": "현대캐피탈",
+     "win": 10,
+     "loss": 6,
+     "draw": 0,
+     "played": 16,
+     "remaining": 20
+    },
+    {
+     "rank": 3,
      "name": "대한항공",
      "win": 9,
      "loss": 6,
@@ -185,17 +194,8 @@
      "remaining": 21
     },
     {
-     "rank": 3,
-     "name": "삼성화재",
-     "win": 9,
-     "loss": 6,
-     "draw": 0,
-     "played": 15,
-     "remaining": 21
-    },
-    {
      "rank": 4,
-     "name": "현대캐피탈",
+     "name": "삼성화재",
      "win": 9,
      "loss": 6,
      "draw": 0,
@@ -206,10 +206,10 @@
      "rank": 5,
      "name": "우리카드",
      "win": 6,
-     "loss": 8,
+     "loss": 9,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 6,
@@ -240,11 +240,11 @@
     {
      "rank": 1,
      "name": "한국도로공사",
-     "win": 11,
+     "win": 12,
      "loss": 4,
      "draw": 0,
-     "played": 15,
-     "remaining": 21
+     "played": 16,
+     "remaining": 20
     },
     {
      "rank": 2,
@@ -268,10 +268,10 @@
      "rank": 4,
      "name": "현대건설",
      "win": 6,
-     "loss": 8,
+     "loss": 9,
      "draw": 0,
-     "played": 14,
-     "remaining": 22
+     "played": 15,
+     "remaining": 21
     },
     {
      "rank": 5,
